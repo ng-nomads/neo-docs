@@ -47,17 +47,17 @@ test('a note with no offset and no wire is empty', () => {
 
 test('the text is stable: sorted keys, one line per note, fixed wire field order', () => {
   const shuffled = { start: 'right', bend: { dy: -16, dx: 0 }, tip: { at: 0.4, edge: 'top' } };
-  const text = formatLayout({ zed: {}, 'acme-button': { 'say-what-it-does': { dy: 0, dx: 8, wire: shuffled }, 'add-an-icon': { dx: 0, dy: 24 } } });
+  const text = formatLayout({ zed: {}, 'nn-button': { 'say-what-it-does': { dy: 0, dx: 8, wire: shuffled }, 'add-an-icon': { dx: 0, dy: 24 } } });
   assert.equal(text, [
     '{',
-    '  "acme-button": {',
+    '  "nn-button": {',
     '    "add-an-icon": { "dx": 0, "dy": 24 },',
     '    "say-what-it-does": { "dx": 8, "dy": 0, "wire": { "tip": { "edge": "top", "at": 0.4 }, "bend": { "dx": 0, "dy": -16 }, "start": "right" } }',
     '  }',
     '}',
     '',
   ].join('\n'));
-  assert.deepEqual(JSON.parse(text)['acme-button']['say-what-it-does'].wire, WIRE);
+  assert.deepEqual(JSON.parse(text)['nn-button']['say-what-it-does'].wire, WIRE);
   assert.equal(formatLayout(JSON.parse(text)), text);
 });
 
@@ -65,12 +65,12 @@ test('the file round-trips, and a file over the size limit is refused', () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'neo-layout-'));
   const file = path.join(folder, 'neo-docs.layout.json');
   try {
-    const layout = { 'acme-button': { 'say-what-it-does': { dx: 8, dy: 0, wire: WIRE } } };
+    const layout = { 'nn-button': { 'say-what-it-does': { dx: 8, dy: 0, wire: WIRE } } };
     writeLayout(file, layout);
     assert.deepEqual(readLayout(file), layout);
     fs.writeFileSync(file, `{"a": {}, "pad": "${'x'.repeat(LIMITS.fileBytes)}"}`);
     assert.throws(() => readLayout(file), /larger than/);
-    fs.writeFileSync(file, JSON.stringify({ 'acme-button': { a: { dx: 0, dy: 0, wire: { tip: { edge: 'top', at: 2 } } } } }));
+    fs.writeFileSync(file, JSON.stringify({ 'nn-button': { a: { dx: 0, dy: 0, wire: { tip: { edge: 'top', at: 2 } } } } }));
     assert.throws(() => readLayout(file), /from 0 to 1/);
   } finally {
     fs.rmSync(folder, { recursive: true, force: true });

@@ -38,14 +38,14 @@ Review only. No file in `prototype/` or in the library repo was changed.
 
 - `js/codegen.js:6-13` `changedInputs()` emits only inputs that differ from the default. A required input with no default has the value `''` (`util.js:44`), so it is never emitted.
 - ngc result, default state: `NG8008 Required input ... must be specified` for 18 components, for example:
-  - `acme-dialog-title-bar` (`title`), `acme-tile-button` (`title`, `message`), `acme-button-overlay-tab` (`id`, `label`), `acme-menu-item` (`label`), `acme-sort-button` (`options`), `acme-editor-toolbar` (`editor`, `editorOptions`).
+  - `nn-dialog-title-bar` (`title`), `nn-tile-button` (`title`, `message`), `nn-button-overlay-tab` (`id`, `label`), `nn-menu-item` (`label`), `nn-sort-button` (`options`), `nn-editor-toolbar` (`editor`, `editorOptions`).
 - **Fix:** in `changedInputs`, keep every input with `i.required === true`. When it has no value, emit a sample by type (`'Text'`, `0`, `false`, the first option). For a non-primitive type, emit `[x]="x"` and add a typed field `protected readonly x: Type = /* TODO */;` to the host class. This is the same rule as PLAN §5.3 line 523. Apply it to the code viewer and to `get_usage` too.
 
 ### B3. Inputs with object types get a text box and a static string attribute
 
 - `js/util.js:52-57` `inputKind()` returns `'text'` for every type that is not boolean, number or options. `codegen.js:20` then writes `name="value"`.
 - ngc errors in the "inputs changed" state (152 in total), for example:
-  - `acme-text-input`: `error="x"` → `Type 'string' is not assignable to type 'Info'`; `errorStateMatcher="x"` → `... 'ErrorStateMatcher'`.
+  - `nn-text-input`: `error="x"` → `Type 'string' is not assignable to type 'Info'`; `errorStateMatcher="x"` → `... 'ErrorStateMatcher'`.
   - 54 × `TemplateRef<...>`, 6 × `RteStyleOption[]`, plus `SortState`, `EmptyStateData`, function types.
 - **Fix:** `inputKind` returns `'text'` only when the type text includes `string` (or is a string-literal union). For every other type return `'none'`: show no control, and do not emit the input. The product plan already has `ControlHint` `json` and `none` (PLAN §6.2); the prototype must follow it.
 
@@ -58,7 +58,7 @@ Review only. No file in `prototype/` or in the library repo was changed.
 | Class not in the public API, imported anyway | `ColorPickerComponent`, `TimePickerComponent`, `TooltipDirective`, `SnackbarDemoComponent` | 20 entries |
 | Generic type parameter leaks into the handler | `ButtonToggleGroupComponent<T>`: `onChange(event: T)` → `Cannot find name 'T'` | 7 entries |
 | Type from another package imported from the library | `MatSlideToggleChange`, `StepperSelectionEvent` (`@angular/cdk/stepper`) | 2 entries |
-| Wrapper type not stripped (multi-line) | `acme-auto-complete`: `OutputEmitterRef<{\n action ... }>` → imports `OutputEmitterRef` from the library | 1 entry |
+| Wrapper type not stripped (multi-line) | `nn-auto-complete`: `OutputEmitterRef<{\n action ... }>` → imports `OutputEmitterRef` from the library | 1 entry |
 
 - **Fix (prototype):**
   1. When `!entry.isPublic`, do not show an import that cannot compile. Show only the note with the file path, or hide the Copy button.
@@ -68,9 +68,9 @@ Review only. No file in `prototype/` or in the library repo was changed.
 - **Fix (product):** add `imports: { name: string; module: string }[]` to `TypeRef` (PLAN §3.3 line 240) and `typeParameters: string[]` to `DirectiveEntity`.
 - **Library issue (not neo-docs):** `atoms/tooltip/public-api.ts` exists but the root `src/public-api.ts` does not export it. `TooltipDirective` cannot be imported by consumers. The extractor is right here. Report it to the library owner.
 
-### B5. The flagship `acme-text-input` snippet does not compile
+### B5. The flagship `nn-text-input` snippet does not compile
 
-- Default state: `NG8001: 'acme-error' is not a known element`. The preset content (`js/mocks.js:5`) uses `<acme-error>`, which is the directive `AcmeErrorDirective`. `tsFor` imports only the target class.
+- Default state: `NG8001: 'nn-error' is not a known element`. The preset content (`js/mocks.js:5`) uses `<nn-error>`, which is the directive `NnErrorDirective`. `tsFor` imports only the target class.
 - **Fix:** in `tsFor`, parse the content (the same `<template>` parse as `projectContent`), match each element against the selectors of all entries, and add the matched public classes to `imports` and to the import line.
 - Also missing for this component: it is a `ControlValueAccessor`, so real usage needs `[formControl]` (or `[(ngModel)]`) and `ReactiveFormsModule`. The snippet shows no value binding at all.
 
@@ -82,26 +82,26 @@ Review only. No file in `prototype/` or in the library repo was changed.
 
 | # | Miss | Where | Evidence | Fix |
 | --- | --- | --- | --- | --- |
-| 1 | `inputs: [...]` / `outputs: [...]` in decorator metadata are not read | `extract.cjs:188-207` reads only members | `TooltipDirective` (`[acmeTooltip]`) has **0 inputs**; the source has 7 aliased inputs (`message` → `acmeTooltip`, `position` → `acmeTooltipPosition`, ...) | Read `objProp(meta, 'inputs')`, accept strings `'a: b'` and objects `{ name, alias, required, transform }`. Types of inherited external members need the `.d.ts` (PLAN §2.4). |
-| 2 | Type aliases and enums are keyed by bare name, last one wins | `extract.cjs:38-49` | Two `BadgeSize` aliases exist: `atoms/buttons/button/button.model.ts:166` (`'small' \| 'medium'`) and `models/enumeration.model.ts:86` (`'small' \| 'medium' \| 'large'`). `acme-button` gets 3 options; ngc: `Type '"large"' is not assignable to type 'BadgeSize'`. Same for `BadgePosition` (`"after above"`). | Resolve the type through the import of the file that uses it (or use `ts.createProgram` + `checker.getTypeAtLocation`). The `classes` map (`:189`) has the same risk. |
-| 3 | `model()` has no `<name>Change` output | `extract.cjs:156`; `codegen.js:35-36` | 69 models in the library; `showEditor` on `acme-text-input` gives `[showEditor]="true"`, never `[(showEditor)]`. | Add an output `{ name: name + 'Change', fromModel: name }`. In codegen, emit `[(x)]="x"` and a `protected readonly x = signal(value)` field. |
+| 1 | `inputs: [...]` / `outputs: [...]` in decorator metadata are not read | `extract.cjs:188-207` reads only members | `TooltipDirective` (`[nnTooltip]`) has **0 inputs**; the source has 7 aliased inputs (`message` → `nnTooltip`, `position` → `nnTooltipPosition`, ...) | Read `objProp(meta, 'inputs')`, accept strings `'a: b'` and objects `{ name, alias, required, transform }`. Types of inherited external members need the `.d.ts` (PLAN §2.4). |
+| 2 | Type aliases and enums are keyed by bare name, last one wins | `extract.cjs:38-49` | Two `BadgeSize` aliases exist: `atoms/buttons/button/button.model.ts:166` (`'small' \| 'medium'`) and `models/enumeration.model.ts:86` (`'small' \| 'medium' \| 'large'`). `nn-button` gets 3 options; ngc: `Type '"large"' is not assignable to type 'BadgeSize'`. Same for `BadgePosition` (`"after above"`). | Resolve the type through the import of the file that uses it (or use `ts.createProgram` + `checker.getTypeAtLocation`). The `classes` map (`:189`) has the same risk. |
+| 3 | `model()` has no `<name>Change` output | `extract.cjs:156`; `codegen.js:35-36` | 69 models in the library; `showEditor` on `nn-text-input` gives `[showEditor]="true"`, never `[(showEditor)]`. | Add an output `{ name: name + 'Change', fromModel: name }`. In codegen, emit `[(x)]="x"` and a `protected readonly x = signal(value)` field. |
 | 4 | Write type of a transform is lost | `extract.cjs:143,154` | `maxFileSize = input<number, number \| string>(0, { transform: parseFileSize })` → type `number`; the binding also accepts `'5MB'`. | Keep `call.typeArguments[1]` as `writeType`; for `booleanAttribute` / `numberAttribute` set `unknown`. |
 | 5 | Declared type regex breaks on nested generics | `extract.cjs:154` | `(.*?)(,.*)?` cuts `InputSignal<Map<string, number>>` to `Map<string`. | Use the checker, or a bracket-depth split. |
-| 6 | Directive where the input name equals the selector attribute | `codegen.js:24-31` | `mat-calendar[acmeWeekNumberColumn]` with `acmeWeekNumberColumn: boolean`: `<mat-calendar acmeWeekNumberColumn>` binds `''` → `Type 'string' is not assignable to type 'boolean'`. The host `mat-calendar` is also not imported. | When an input matches the selector attribute and its type has no `string`, emit `[attr]="true"`. Record the host element and its import for element-qualified selectors. |
-| 7 | Content queries are not reported | — | `acme-stepper` reports 0 slots; it uses `contentChildren(StepLabelDirective)` and `contentChildren(StepContentDirective)`. A reader cannot learn how to fill it. | Read `contentChild(ren)` calls and `@ContentChild(ren)`; show them with the slots (PLAN §2.3 already plans this). |
+| 6 | Directive where the input name equals the selector attribute | `codegen.js:24-31` | `mat-calendar[nnWeekNumberColumn]` with `nnWeekNumberColumn: boolean`: `<mat-calendar nnWeekNumberColumn>` binds `''` → `Type 'string' is not assignable to type 'boolean'`. The host `mat-calendar` is also not imported. | When an input matches the selector attribute and its type has no `string`, emit `[attr]="true"`. Record the host element and its import for element-qualified selectors. |
+| 7 | Content queries are not reported | — | `nn-stepper` reports 0 slots; it uses `contentChildren(StepLabelDirective)` and `contentChildren(StepContentDirective)`. A reader cannot learn how to fill it. | Read `contentChild(ren)` calls and `@ContentChild(ren)`; show them with the slots (PLAN §2.3 already plans this). |
 | 8 | Slots in HTML comments are counted | `extract.cjs:159-169` | Regex scan; `<!-- <ng-content select="x"> -->` becomes a slot. | Strip comments first, or use `parseTemplate` (PLAN §2.2). |
 | 9 | Public API: renamed and namespace exports | `extract.cjs:221-236` | `export { A as B }` stores `B` (class is `A`); `export * as ns` is ignored; local `import {X}; export {X}` is ignored. Not hit by this library today. | Use `checker.getExportsOfModule` (PLAN §2.2 step 5). |
 | 10 | `hostDirectives` not read | — | `DialogTitleBarComponent` (`MatDialogTitle`), `DialogActionsComponent` (`MatDialogActions`). No exposed inputs today, so no data is lost now. | Read `hostDirectives[].inputs/outputs` (PLAN §2.3 has it). |
 | 11 | Uses the internal `node.jsDoc` property | `extract.cjs:75-79` | Not public TypeScript API; `sf` parameter is unused. | `ts.getJSDocCommentsAndTags(node)`. |
 
-Correct on spot checks: `acme-text-input` (31 signal inputs + 1 model, 5 outputs, slot `acme-error, [errorMessage]`, enum default `InputTextMode.WRITE_ONLY` → `WRITE_ONLY`), `acme-button-overlay-tabbed` (inherits 27 inputs and 2 outputs from `ButtonOverlayBase`, marked `inheritedFrom`), `acmeChangeFontSize` (legacy `@Input()` including a setter), `acmeFallbackImage` (signal alias `acmeFallbackImage`), `acme-stepper` (`transform: booleanAttribute`, type `boolean`), `acme-button-overlay-tab` (inline template, `<ng-content />` inside `<ng-template>`), `input.required` (33 found).
+Correct on spot checks: `nn-text-input` (31 signal inputs + 1 model, 5 outputs, slot `nn-error, [errorMessage]`, enum default `InputTextMode.WRITE_ONLY` → `WRITE_ONLY`), `nn-button-overlay-tabbed` (inherits 27 inputs and 2 outputs from `ButtonOverlayBase`, marked `inheritedFrom`), `nnChangeFontSize` (legacy `@Input()` including a setter), `nnFallbackImage` (signal alias `nnFallbackImage`), `nn-stepper` (`transform: booleanAttribute`, type `boolean`), `nn-button-overlay-tab` (inline template, `<ng-content />` inside `<ng-template>`), `input.required` (33 found).
 
 ### I2. Code viewer: smaller correctness problems
 
 - `codegen.js:61-72`: content goes into a TypeScript template literal with no escaping. A backtick or `${` in the content editor breaks the TS file. Escape `` ` ``, `\` and `${`.
 - `codegen.js:20`: a static attribute value with `{{ }}` becomes an interpolation in Angular. Use `[x]="'...'"` when the value has `{{`.
 - `codegen.js:36` and `:56-58`: a handler name is `on` + output name. An output alias with a dash (allowed by Angular) gives an invalid method name. Convert to camel case.
-- `codegen.js:57`: `event: unknown` is fine, but `any` payloads (8 outputs, e.g. `acmeDragDropFile`) give `event: any`, which fails `noImplicitAny`-style lint rules in many apps. Use `unknown`.
+- `codegen.js:57`: `event: unknown` is fine, but `any` payloads (8 outputs, e.g. `nnDragDropFile`) give `event: any`, which fails `noImplicitAny`-style lint rules in many apps. Use `unknown`.
 
 ### I3. Copy to clipboard reports success when it fails
 
@@ -128,7 +128,7 @@ Correct on spot checks: `acme-text-input` (31 signal inputs + 1 model, 5 outputs
 - **The prototype config is unsafe.** `js/ai.js:2` tells users to run `npx neo-docs mcp`. The package is `@ng-nomads/neo-docs`. When it is not installed locally, `npx neo-docs` downloads the unrelated npm package named `neo-docs` and runs it. **Fix:** `npx -y @ng-nomads/neo-docs mcp --data <path or URL to data/>`, and add the `--data` argument to the plan (the server must know which library and which version).
 - `get_usage` returns the same code as the code viewer, so it has all the B2–B5 bugs. An assistant will copy code that does not compile. Add an acceptance test: every `get_usage` result for every entity compiles with `strictTemplates` (the scratch harness used for this review does that in about one minute).
 - Missing tools: `get_type(name)` (an assistant needs `Info`, `InputTextMode`, `ButtonOverlayTabChange<T>` to write correct code), and optionally `check_usage(template)` that runs the template type-check.
-- Size: `get_component` for a large entity can be big (`acme-button-overlay-tabbed` has 34 inputs). Add a `fields` filter or a short and a full form; give limits.
+- Size: `get_component` for a large entity can be big (`nn-button-overlay-tabbed` has 34 inputs). Add a `fields` filter or a short and a full form; give limits.
 - Tool annotations: mark all tools `readOnlyHint: true`. Give each tool an input JSON Schema in the plan.
 - Prompt injection: `get_docs` returns library markdown written by any contributor. Return plain text (no HTML), and say in the tool description that the text is reference data, not instructions.
 - Versions: say which library version the server serves, and add `library_info` (name, version, Angular version, import name).
@@ -148,7 +148,7 @@ Correct on spot checks: `acme-text-input` (31 signal inputs + 1 model, 5 outputs
 | `package.json` read twice | `extract.cjs:239` and `:294` | no duplication | Read once. |
 | Unclear expression | `extract.cjs:280` `segs.slice(1, -2)` | names say what | Name it: `const subFolder = ...` with a one-line why comment. |
 | Abbreviations and vague names | `btn`, `val`, `tmp`, `el`, `ts`, `obj`, `str`, `errText`, `item` (checker WARN list) | STE names | `button`, `value`, `scratch`, `element`, `typescript`, `objectLiteral`, `stringValue`, `errorText`, `entry`. |
-| Library-specific values in shared code | `js/app.js:2` (`DEFAULT_ID = 'acme-text-input'`), `js/util.js:5-11` (`CATEGORY`), `js/playground.js:23` (`entry.id === 'acme-text-input'`) | site values in one config file | Move to `js/site-config.js`. |
+| Library-specific values in shared code | `js/app.js:2` (`DEFAULT_ID = 'nn-text-input'`), `js/util.js:5-11` (`CATEGORY`), `js/playground.js:23` (`entry.id === 'nn-text-input'`) | site values in one config file | Move to `js/site-config.js`. |
 | Inline styles in markup strings | `page.js:77-78`, `playground.js` (`#evList`), `mocks.js:70` | CSS in CSS files | Move to `page.css` / `stage.css`. |
 | No dead functions found | all `js/*.js` | — | — |
 
@@ -221,7 +221,7 @@ The 20 entries that the package does not export are compiled through an import f
 | Issue | Where | Effect in the docs |
 | --- | --- | --- |
 | 20 classes are not exported from `src/public-api.ts`, among them `TooltipDirective` (`atoms/tooltip/public-api.ts` exists but the root does not export it), `ColorPickerComponent`, `TimePickerComponent`, `SlideToggleComponent`, `LinkButtonComponent`, `ProgressSpinnerComponent`, and two demo components (`SnackbarDemoComponent`, `SnackbarUsageExampleComponent`). Full list: output of the compile check. | `src/public-api.ts` | "Internal" label in the tree, "Not exported. Apps cannot import it." on the TypeScript tab, no Copy. |
-| Enums used by public inputs are not exported: `OverlayCardOpenState` (`acme-overlay-card-alert` `menuState`), `MultiLineViewMode`. | `src/public-api.ts` | The code shows a comment "… is not exported, so apps cannot set …" instead of a binding. |
+| Enums used by public inputs are not exported: `OverlayCardOpenState` (`nn-overlay-card-alert` `menuState`), `MultiLineViewMode`. | `src/public-api.ts` | The code shows a comment "… is not exported, so apps cannot set …" instead of a binding. |
 | Two `BadgeSize` and two `BadgePosition` types with different members. | `button.model.ts`, `models/enumeration.model.ts` | None now: the checker resolves the one each file imports. A naming risk for consumers. |
 | The library's own templates have 29 errors under `strictTemplates` (669 with `strict` on), for example `checkbox.component.html` NG8007, `list-item.component.html` TS2345, `radio-button.component.html` TS2339. | library templates | None for the snippets (counted apart). Apps with `strictTemplates` do not see them, because they use the built package. |
 
@@ -234,14 +234,14 @@ The 20 entries that the package does not export are compiled through an import f
 | B3 object inputs | Fixed | The extractor gives each input a `control` from the checker type: `boolean`, `number`, `text` (a plain string fits), `options` (literal union or enum), `json` (plain data, with a sample), `none`. No object gets a text box. Static attribute only when the write type takes a string and the value has no `{{`. |
 | B4 imports | Fixed | Class imports only from the public API (with its export name). Types are imported from the module the library imports them from (`StepperSelectionEvent` from `@angular/cdk/stepper`), never guessed from capital letters. A type with a name the package does not export is read through the class (`ReturnType<Class['input']>`) or becomes `unknown`. Class type parameters become `unknown` with "T is generic. Use your type." `OutputEmitterRef` is unwrapped by the checker. |
 | B4 library issue `TooltipDirective` | Library issue | See the table above. |
-| B5 `acme-text-input` | Fixed | Projected content is matched against all selectors: `<acme-error>` imports `AcmeErrorDirective`. A form control (ControlValueAccessor) gets `[formControl]="control"`, a `FormControl` field and `ReactiveFormsModule`. |
+| B5 `nn-text-input` | Fixed | Projected content is matched against all selectors: `<nn-error>` imports `NnErrorDirective`. A form control (ControlValueAccessor) gets `[formControl]="control"`, a `FormControl` field and `ReactiveFormsModule`. |
 | I1 #1 metadata inputs/outputs (E1) | Fixed | String and object forms; types from the checker, also for an external base (`TooltipDirective`: 7 inputs). |
-| I1 #2 duplicate type names (E3) | Fixed | Types come from `ts.createProgram` + checker. `acme-button` `badgeSize`: `small`, `medium`. |
+| I1 #2 duplicate type names (E3) | Fixed | Types come from `ts.createProgram` + checker. `nn-button` `badgeSize`: `small`, `medium`. |
 | I1 #3 `model()` change output (E6) | Fixed | `xChange` output (`api: 'model'`, `fromModel`). Code: `[(x)]="x"` and `protected readonly x = signal<Type>(value)`. |
 | I1 #4 write type (E4) | Fixed | Read and write types from the `InputSignalWithTransform` brands; decorator transforms from the first parameter. `maxFileSize`: `number`, accepts `string \| number`. |
 | I1 #5 nested generics (E7) | Fixed | All types are printed by the checker. No regex split. |
-| I1 #6 selector input `[attr]` | Fixed | `mat-calendar[acmeWeekNumberColumn]` gives `<mat-calendar [acmeWeekNumberColumn]="true">` and imports `MatDatepickerModule` (from `SITE.externalElements`). |
-| I1 #7 content queries (E5) | Fixed | `contentChild(ren)` and `@ContentChild(ren)`, with predicate, `descendants`, and the selector of a library predicate. Shown in the Slots tab ("Fill with `[acmeStepLabel]`, one or more"). 32 queries found. |
+| I1 #6 selector input `[attr]` | Fixed | `mat-calendar[nnWeekNumberColumn]` gives `<mat-calendar [nnWeekNumberColumn]="true">` and imports `MatDatepickerModule` (from `SITE.externalElements`). |
+| I1 #7 content queries (E5) | Fixed | `contentChild(ren)` and `@ContentChild(ren)`, with predicate, `descendants`, and the selector of a library predicate. Shown in the Slots tab ("Fill with `[nnStepLabel]`, one or more"). 32 queries found. |
 | I1 #8 slots in comments | Fixed | Comments are removed before the scan. |
 | I1 #9 renamed exports (E9) | Fixed, partly | `checker.getExportsOfModule` gives the export name of each declaration. Members of `export * as ns` are not marked public (not used by this library). |
 | I1 #10 `hostDirectives` (E2) | Fixed | Exposed inputs and outputs are read with their aliases; `hostDirectives` lists the classes (`DialogTitleBarComponent`: `MatDialogTitle`). |
@@ -276,4 +276,4 @@ The 20 entries that the package does not export are compiled through an import f
 
 ### Screens
 
-`node tools/shots.cjs` ran with no page errors. `overview-hero.png`, `playground.png` and `overview-docs.png` match the earlier shots (only change: the "Internal" label in the tree). `code.png` shows the corrected `acme-text-input` TypeScript: `FormControl` and `ReactiveFormsModule`, `AcmeErrorDirective` in the imports, typed handlers for `InputTextChangeEvent` and `InputTextRejectEvent`.
+`node tools/shots.cjs` ran with no page errors. `overview-hero.png`, `playground.png` and `overview-docs.png` match the earlier shots (only change: the "Internal" label in the tree). `code.png` shows the corrected `nn-text-input` TypeScript: `FormControl` and `ReactiveFormsModule`, `NnErrorDirective` in the imports, typed handlers for `InputTextChangeEvent` and `InputTextRejectEvent`.

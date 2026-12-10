@@ -1,7 +1,7 @@
 /*
  * The selector index: every library component and directive selector (element, attribute and
  * complex selectors), every library pipe name, and the Angular built-ins. Matching uses Angular's own
- * `SelectorMatcher`, so `ng-template[acmeOverlayRow]` or `[ngFor][ngForOf]` match exactly as in a build.
+ * `SelectorMatcher`, so `ng-template[nnOverlayRow]` or `[ngFor][ngForOf]` match exactly as in a build.
  *
  * A target is { source: 'library' | 'built-in', name, from, isPublic, kind, entryId? }.
  */

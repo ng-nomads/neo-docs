@@ -70,7 +70,7 @@ export const folderLabel = (folder) => (folder.charAt(0).toUpperCase() + folder.
  */
 export function displayName(entry) {
   if (entry.title) return entry.title;
-  const words = entry.className.replace(/(Component|Directive)$/, '').replace(/^ACME(?=[A-Z])/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(' ');
+  const words = entry.className.replace(/(Component|Directive)$/, '').replace(/^NN(?=[A-Z])/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(' ');
   return words.map((word, index) => (index === 0 || /^[A-Z]{2,}$/.test(word) ? word : word.toLowerCase())).join(' ');
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@acme/ui-charts",
+  "name": "@ng-nomads/ui-charts",
   "version": "2.0.0-next.1",
   "peerDependencies": { "@angular/core": ">=20.0.0" }
 }

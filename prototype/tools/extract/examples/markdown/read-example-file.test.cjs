@@ -35,7 +35,7 @@ test('fence info: language, flags and attributes with quotes', () => {
 
 test('title = nearest heading, description = prose before the block, ts block pairs with html', () => {
   const doc = read(['---', 'component: TextInputComponent', 'variants: [appearance, mode]', '---', '# Text input', '', '## Required with an error', 'Use `required` when', 'the value is needed.', '',
-    `${FENCE}html example`, '<acme-text-input required />', FENCE, `${FENCE}ts example`, 'email = 1;', FENCE, '', 'Second prose.', '', `${FENCE}html example`, '<p></p>', FENCE].join('\n'));
+    `${FENCE}html example`, '<nn-text-input required />', FENCE, `${FENCE}ts example`, 'email = 1;', FENCE, '', 'Second prose.', '', `${FENCE}html example`, '<p></p>', FENCE].join('\n'));
   assert.deepStrictEqual(doc.frontMatter, { component: 'TextInputComponent', variants: ['appearance', 'mode'] });
   assert.strictEqual(doc.title, 'Text input');
   const [first, second] = doc.examples;

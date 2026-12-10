@@ -1,11 +1,11 @@
 /*
  * Stable entity ids: `<kind>:<slug>` (docs/PLAN.md 3.2). The slug is the name in kebab case without
  * the kind suffix (`FieldHistoryService` -> `service:field-history`). A component or directive that
- * has a docs entry uses the entry id as its slug (`component:acme-button`), so the shell links the two.
+ * has a docs entry uses the entry id as its slug (`component:nn-button`), so the shell links the two.
  * When two declarations give the same id, the one with the first path keeps it and the next one gets
  * its file name added; a counter is the last way out. Sorted by path first, so ids do not move.
  * A declaration of the primary entry point comes before one of a secondary entry point, and the
- * secondary one gets its sub-path first (`interface:acme-svg-icon-icons`, docs/MULTI-LIBRARY.md 4.2).
+ * secondary one gets its sub-path first (`interface:nn-svg-icon-icons`, docs/MULTI-LIBRARY.md 4.2).
  */
 
 const KIND_SUFFIXES = {
@@ -19,7 +19,7 @@ const KIND_SUFFIXES = {
   module: 'Module',
 };
 
-/** `ACMEButtonNav` -> `acme-button-nav`, `DATE_PICKER_SIZE` -> `date-picker-size`. */
+/** `NNButtonNav` -> `nn-button-nav`, `DATE_PICKER_SIZE` -> `date-picker-size`. */
 function kebabCase(name) {
   return name
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')

@@ -1,6 +1,6 @@
 /*
- * Simple reads of an Angular selector: `acme-tab-item`, `[acmeStepLabel]`, `ng-template[acmeOverlayRow]`,
- * `mat-calendar[acmeWeekNumberColumn]`, lists with commas. `:not(...)` parts are ignored.
+ * Simple reads of an Angular selector: `nn-tab-item`, `[nnStepLabel]`, `ng-template[nnOverlayRow]`,
+ * `mat-calendar[nnWeekNumberColumn]`, lists with commas. `:not(...)` parts are ignored.
  * Also finds if a template uses a selector (an element with that tag and those attributes).
  */
 

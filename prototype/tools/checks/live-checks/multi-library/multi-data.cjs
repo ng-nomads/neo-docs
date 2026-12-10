@@ -15,28 +15,28 @@ async function searchRows(page) {
 async function checkSearch(page, { base, report }) {
   const loaded = [];
   page.on('request', (request) => { const match = request.url().match(SEARCH_INDEX); if (match) loaded.push(match[1]); });
-  await openPage(page, `${base}#/ui-core/acme-button/overview`);
+  await openPage(page, `${base}#/ui-core/nn-button/overview`);
   await page.click('#searchOpen');
-  await page.keyboard.type('acme');
+  await page.keyboard.type('nn');
   const own = await searchRows(page);
   const facet = await page.textContent('#facet-library').catch(() => '');
-  report.check('the search covers the library on screen by default', own.length > 0 && own.every((row) => row.startsWith('@acme/ui-core')) && /@acme\/ui-core/.test(facet || ''), `${own.length} rows; ${facet}`);
+  report.check('the search covers the library on screen by default', own.length > 0 && own.every((row) => row.startsWith('@ng-nomads/ui-core')) && /@ng-nomads\/ui-core/.test(facet || ''), `${own.length} rows; ${facet}`);
   report.check('no other search index loads by default', loaded.length === 0, loaded.join(', ') || 'none');
   await page.click('#facet-library');
   await page.click('.facet-option[data-value="ui-forms"]');
   const two = await searchRows(page);
-  report.check('the Library filter adds a library and loads its index then', loaded.join() === 'ui-forms' && two.some((row) => row.startsWith('@acme/ui-forms')) && !two.some((row) => row.startsWith('@acme/ui-charts')), `loaded ${loaded.join(', ')}; ${two.length} rows`);
+  report.check('the Library filter adds a library and loads its index then', loaded.join() === 'ui-forms' && two.some((row) => row.startsWith('@ng-nomads/ui-forms')) && !two.some((row) => row.startsWith('@ng-nomads/ui-charts')), `loaded ${loaded.join(', ')}; ${two.length} rows`);
   if (!(await page.isVisible('.facet-option[data-value="*"]'))) await page.click('#facet-library');
   await page.click('.facet-option[data-value="*"]');
   const all = await searchRows(page);
-  report.check('"All libraries" searches every library', all.some((row) => row.startsWith('@acme/ui-charts')) && loaded.includes('ui-charts'), `${all.length} rows`);
+  report.check('"All libraries" searches every library', all.some((row) => row.startsWith('@ng-nomads/ui-charts')) && loaded.includes('ui-charts'), `${all.length} rows`);
   await page.keyboard.press('Escape');
 }
 
 async function checkSiteDashboard(page, { base, report }) {
   await openPage(page, `${base}#/dashboard`);
   const rows = await page.$$eval('.lib-table tbody tr', (all) => all.map((row) => [...row.cells].map((cell) => cell.textContent.trim())));
-  const core = rows.find((cells) => cells[0].startsWith('@acme/ui-core')) || [];
+  const core = rows.find((cells) => cells[0].startsWith('@ng-nomads/ui-core')) || [];
   report.check('the all-libraries dashboard has one row per library', rows.length === 3, rows.map((cells) => cells[0].split(' ')[0]).join(', '));
   report.check('the dashboard counts the use from other libraries', core[core.length - 1] === '3', core.join(' | '));
   const boxes = await page.$$eval('.lib-deps-card a, .lib-panels svg a', (all) => all.map((one) => one.getAttribute('href') || one.getAttribute('xlink:href')));
@@ -44,10 +44,10 @@ async function checkSiteDashboard(page, { base, report }) {
 }
 
 async function checkCrossLinks(page, { base, report }) {
-  await openPage(page, `${base}#/ui-core/dashboard/item/component:acme-button`);
+  await openPage(page, `${base}#/ui-core/dashboard/item/component:nn-button`);
   await page.waitForSelector('.access-line');
   const access = await page.textContent('.access-line');
-  report.check('the item names its entry point and the re-export', /@acme\/ui-core/.test(access || '') && /also from @acme\/ui-forms/.test(access || ''), access);
+  report.check('the item names its entry point and the re-export', /@ng-nomads\/ui-core/.test(access || '') && /also from @ng-nomads\/ui-forms/.test(access || ''), access);
   const link = await page.$('a[href^="#/ui-forms/dashboard/item/"]');
   report.check('the relations link to an entity of another library', !!link);
   if (!link) return;

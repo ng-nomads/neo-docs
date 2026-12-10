@@ -1,7 +1,7 @@
 /*
  * The URL name of each library (docs/MULTI-LIBRARY.md 4.1). Default: the last part of the package
- * name (`@acme/ui-core` -> `ui-core`). When two libraries get the same default, both use the full
- * name in kebab case (`@acme/core` -> `acme-core`). The config can set `slug` per library; the
+ * name (`@ng-nomads/ui-core` -> `ui-core`). When two libraries get the same default, both use the full
+ * name in kebab case (`@ng-nomads/core` -> `ng-nomads-core`). The config can set `slug` per library; the
  * config checks (config/validate-libraries.cjs) stop a reserved, a wrong or a duplicate slug.
  */
 
@@ -9,7 +9,7 @@
 const RESERVED_SLUGS = Object.freeze(['guides', 'dashboard', 'examples', 'search', 'all', 'api', 'components', 'libraries', 'preview', 'assets', 'data']);
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
-/** `@Acme/UI_Core` -> `acme-ui-core`. */
+/** `@Nn/UI_Core` -> `nn-ui-core`. */
 const kebabName = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 /** The default slug: the last part of the package name. */

@@ -7,7 +7,7 @@ const test = require('node:test');
 const { previewGroups, angularCoreOf, previewPathsBySlug, groupOutput } = require('./preview-groups.cjs');
 const { libraryProfiles } = require('./library-profiles.cjs');
 
-const library = (slug, extra = {}) => ({ slug, name: `@acme/${slug}`, rootDir: `/w/${slug}`, dependsOn: [], settings: {}, ...extra });
+const library = (slug, extra = {}) => ({ slug, name: `@ng-nomads/${slug}`, rootDir: `/w/${slug}`, dependsOn: [], settings: {}, ...extra });
 
 test('libraries that resolve one @angular/core share the default group; another core gets its own group', () => {
   const cores = { '/w/ui-core': '/a/core/package.json', '/w/ui-forms': '/a/core/package.json', '/w/legacy': '/b/core/package.json' };

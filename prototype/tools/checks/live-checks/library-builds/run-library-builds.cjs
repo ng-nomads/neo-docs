@@ -45,7 +45,7 @@ function runBuilds() {
   const again = runBuild(['--config', config, '--out', path.join(FOLDER, 'split-cached'), '--split', '--cache', cache]);
   const changed = differentFiles(path.join(FOLDER, 'split'), path.join(FOLDER, 'split-cached'));
   report.check('--cache: the second run takes every site from the cache, with the bytes of a fresh build', /from the cache: ui-core, ui-forms, ui-charts/.test(again.output) && !changed.length, changed.slice(0, 3).join(' ') || `${again.seconds.toFixed(1)} s`);
-  const grouped = writeCheckConfig(FOLDER, 'grouped', { '@acme/ui-charts': { preview: { split: true } } });
+  const grouped = writeCheckConfig(FOLDER, 'grouped', { '@ng-nomads/ui-charts': { preview: { split: true } } });
   runBuild(['--config', grouped, '--out', path.join(FOLDER, 'grouped')]);
   const groupedSite = readJson(path.join(FOLDER, 'grouped/data/site.json'));
   const previews = Object.fromEntries(groupedSite.libraries.map((library) => [library.slug, library.preview]));

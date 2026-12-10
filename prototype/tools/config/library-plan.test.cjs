@@ -39,19 +39,19 @@ test('form B: every library of the workspace, in detection order, with default s
 });
 
 test('form C: include, exclude (it wins), order, and a warning for a pattern that matches nothing', () => {
-  const plan = planOf({ libraries: { include: ['@acme/ui-*'], exclude: ['@acme/ui-forms', '@acme/nothing'], order: ['@acme/ui-charts'] } });
+  const plan = planOf({ libraries: { include: ['@ng-nomads/ui-*'], exclude: ['@ng-nomads/ui-forms', '@ng-nomads/nothing'], order: ['@ng-nomads/ui-charts'] } });
   assert.deepStrictEqual(plan.libraries.map((library) => library.slug), ['ui-charts', 'ui-core']);
-  assert.deepStrictEqual(plan.warnings, ['libraries.exclude: the pattern "@acme/nothing" matches no library']);
+  assert.deepStrictEqual(plan.warnings, ['libraries.exclude: the pattern "@ng-nomads/nothing" matches no library']);
 });
 
 test('settings: slug, title, entry, and a manual library with root', () => {
   const plan = planOf({ libraries: { settings: {
-    '@acme/ui-charts': { slug: 'charts', title: 'Charts' },
-    '@acme/extra': { root: 'projects/ui-core/testing', entry: 'src/public-api.ts' },
+    '@ng-nomads/ui-charts': { slug: 'charts', title: 'Charts' },
+    '@ng-nomads/extra': { root: 'projects/ui-core/testing', entry: 'src/public-api.ts' },
   } } });
-  const charts = plan.libraries.find((library) => library.name === '@acme/ui-charts');
+  const charts = plan.libraries.find((library) => library.name === '@ng-nomads/ui-charts');
   assert.deepStrictEqual([charts.slug, charts.title], ['charts', 'Charts']);
-  const extra = plan.libraries.find((library) => library.name === '@acme/extra');
+  const extra = plan.libraries.find((library) => library.name === '@ng-nomads/extra');
   assert.strictEqual(path.relative(WORKSPACE, extra.entryPoints[0].entryFile), path.join('projects/ui-core/testing/src/public-api.ts'));
 });
 
@@ -66,16 +66,16 @@ test('errors are one sentence: library with libraries, unknown keys, site keys, 
   errorOf({ library: { root: '.' }, libraries: {} });
   assert.match(messageOf({ library: { root: '.' }, libraries: {} }), /not both/);
   assert.match(messageOf({ libraries: { only: [] } }), /libraries\.only is not a known option/);
-  assert.match(messageOf({ libraries: { settings: { '@acme/ui-core': { colour: 1 } } } }), /"@acme\/ui-core"\.colour is not a known option/);
-  assert.match(messageOf({ libraries: { settings: { '@acme/ui-core': { site: {} } } } }), /is for the whole site/);
-  assert.match(messageOf({ libraries: { settings: { '@acme/missing': { title: 'x' } } } }), /no library with this package name/);
-  assert.match(messageOf({ libraries: { settings: { '@acme/ui-core': { slug: 'dashboard' } } } }), /route name of the site/);
-  assert.match(messageOf({ libraries: { settings: { '@acme/ui-core': { slug: 'ui-forms' } } } }), /have the same library slug "ui-forms"/);
-  assert.match(messageOf({ libraries: { include: '@acme/*' } }), /must be a list of package names/);
+  assert.match(messageOf({ libraries: { settings: { '@ng-nomads/ui-core': { colour: 1 } } } }), /"@ng-nomads\/ui-core"\.colour is not a known option/);
+  assert.match(messageOf({ libraries: { settings: { '@ng-nomads/ui-core': { site: {} } } } }), /is for the whole site/);
+  assert.match(messageOf({ libraries: { settings: { '@ng-nomads/missing': { title: 'x' } } } }), /no library with this package name/);
+  assert.match(messageOf({ libraries: { settings: { '@ng-nomads/ui-core': { slug: 'dashboard' } } } }), /route name of the site/);
+  assert.match(messageOf({ libraries: { settings: { '@ng-nomads/ui-core': { slug: 'ui-forms' } } } }), /have the same library slug "ui-forms"/);
+  assert.match(messageOf({ libraries: { include: '@ng-nomads/*' } }), /must be a list of package names/);
 });
 
 test('an excluded library may still have settings (no error)', () => {
-  const plan = planOf({ libraries: { exclude: ['@acme/ui-charts'], settings: { '@acme/ui-charts': { slug: 'charts' } } } });
+  const plan = planOf({ libraries: { exclude: ['@ng-nomads/ui-charts'], settings: { '@ng-nomads/ui-charts': { slug: 'charts' } } } });
   assert.deepStrictEqual(plan.libraries.map((library) => library.slug), ['ui-core', 'ui-forms']);
   assert.ok(fs.existsSync(CONFIG_FILE));
 });

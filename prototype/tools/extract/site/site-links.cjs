@@ -1,7 +1,7 @@
 /*
  * What connects the libraries of one site (docs/MULTI-LIBRARY.md 5.3 to 5.5):
  *   - the declarations of every library by node, so an edge to another library gets its site id
- *     (`ui-core/component:acme-button`); the relation step reads them as `foreignByNode`;
+ *     (`ui-core/component:nn-button`); the relation step reads them as `foreignByNode`;
  *   - `crossRefs` of an inventory: { id, name, kind, library, importFrom } of each such target, so the
  *     relation tree draws the node with no second file;
  *   - `reexports` of a library: a name it exports that another library declares (no second entity);

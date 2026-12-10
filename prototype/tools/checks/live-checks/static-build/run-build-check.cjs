@@ -2,7 +2,7 @@
 /**
  * Static build check. Runs `neo-docs build` into .cache/live-checks/site, serves that folder with a
  * plain static server (static-server.cjs: no CORS header, no dev code), and opens
- * `#/acme-button/overview` in a cold browser. Checks: hashed assets, no request to another host,
+ * `#/nn-button/overview` in a cold browser. Checks: hashed assets, no request to another host,
  * no dev request, the live stage and every frame render, the icon shows its glyph at once, no
  * page or console errors, the saved note layout is in the site data, the inventory is a hashed
  * asset named by its meta tag (loaded only when needed), and the layout editor

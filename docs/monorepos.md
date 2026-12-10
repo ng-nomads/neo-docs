@@ -23,11 +23,11 @@ Neo-docs reads the workspace files in this order. The first source that gives a 
 
 ## Secondary entry points
 
-A library can have more than one entry point, for example `@acme/ui-core` and `@acme/ui-core/icons`.
+A library can have more than one entry point, for example `@ng-nomads/ui-core` and `@ng-nomads/ui-core/icons`.
 Each folder with an `ng-package.json` below the library root is one entry point.
 
 - Neo-docs reads the `lib.entryFile` of each file. The default is `src/public-api.ts`.
-- A component of a secondary entry point shows its full import path, for example `@acme/ui-core/icons`.
+- A component of a secondary entry point shows its full import path, for example `@ng-nomads/ui-core/icons`.
 - Search has an Entry point filter when the results come from more than one entry point.
 - A declaration that two entry points export has one page. The page says "Also exported from".
 - Source files win over `dist` and over `node_modules`. Neo-docs does not read `dist`.
@@ -59,17 +59,17 @@ Form C adds `libraries`:
 {
   "workspace": { "root": "../my-repo", "tsconfig": "tsconfig.base.json" },
   "libraries": {
-    "include": ["@acme/*"],
-    "exclude": ["@acme/ui-testing"],
-    "order": ["@acme/ui-core", "@acme/ui-forms"],
+    "include": ["@ng-nomads/*"],
+    "exclude": ["@ng-nomads/ui-testing"],
+    "order": ["@ng-nomads/ui-core", "@ng-nomads/ui-forms"],
     "settings": {
-      "@acme/ui-charts": {
+      "@ng-nomads/ui-charts": {
         "slug": "charts",
         "title": "Charts",
         "components": { "exclude": ["**/internal/**"] },
         "preview": { "styles": ["{lib}/src/styles/theme.scss"] }
       },
-      "@acme/legacy-grid": { "root": "vendor/legacy-grid", "entry": "src/index.ts" }
+      "@ng-nomads/legacy-grid": { "root": "vendor/legacy-grid", "entry": "src/index.ts" }
     }
   },
   "components": { "publicOnly": true }
@@ -109,7 +109,7 @@ Placeholders in paths: `{lib}` is the library root. `{workspace}` is the workspa
 
 ## Ids and URLs
 
-The library slug is the last part of the package name: `@acme/ui-core` gives `ui-core`.
+The library slug is the last part of the package name: `@ng-nomads/ui-core` gives `ui-core`.
 If two packages give the same slug, neo-docs uses the full name in kebab case. `settings.<package>.slug` sets it by hand.
 A slug uses `a-z`, `0-9` and `-`. These slugs are reserved: `guides`, `dashboard`, `examples`, `search`, `all`, `api`, `components`, `libraries`, `preview`, `assets`, `data`.
 

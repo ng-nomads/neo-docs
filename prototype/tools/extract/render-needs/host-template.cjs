@@ -15,8 +15,8 @@ const LIST_COUNT = 3;
 const LABEL_INPUTS = /^(label|title|name|heading|header|text)$/;
 
 /**
- * Words from the selector without its prefix: `acme-tab-item` -> "Tab item",
- * `[acmeStepLabel]` -> "Step label". Else the class name words.
+ * Words from the selector without its prefix: `nn-tab-item` -> "Tab item",
+ * `[nnStepLabel]` -> "Step label". Else the class name words.
  */
 function textOf(entry) {
   const part = parseSelector(entry.selector)[0] || { tag: null, attributes: [] };

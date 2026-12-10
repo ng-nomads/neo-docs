@@ -22,19 +22,19 @@ const typescript = require(path.join(repoRoot, 'node_modules/typescript'));
 const PKG = 'fixture-lib';
 const entry = (className, selector, kind = 'component', isPublic = true) => ({ id: selector.replace(/[^\w-]+/g, '-'), className, exportName: isPublic ? className : null, selector, kind, isPublic });
 const ENTRIES = [
-  entry('TextInputComponent', 'acme-text-input'),
-  entry('AcmeErrorDirective', 'acme-error', 'directive'),
-  entry('TooltipDirective', '[acmeTooltip]', 'directive'),
-  entry('OverlayRowDirective', 'ng-template[acmeOverlayRow]', 'directive'),
-  entry('ListComponent', 'acme-list'),
-  entry('HiddenComponent', 'acme-hidden', 'component', false),
+  entry('TextInputComponent', 'nn-text-input'),
+  entry('NnErrorDirective', 'nn-error', 'directive'),
+  entry('TooltipDirective', '[nnTooltip]', 'directive'),
+  entry('OverlayRowDirective', 'ng-template[nnOverlayRow]', 'directive'),
+  entry('ListComponent', 'nn-list'),
+  entry('HiddenComponent', 'nn-hidden', 'component', false),
 ];
-const PIPES = [{ className: 'AcmeDatePipe', exportName: 'AcmeDatePipe', isPublic: true, pipeName: 'acmeDate' }];
+const PIPES = [{ className: 'NnDatePipe', exportName: 'NnDatePipe', isPublic: true, pipeName: 'nnDate' }];
 const LIBRARY = { packageName: PKG, exports: [...ENTRIES, ...PIPES].filter((item) => item.isPublic).map((item) => item.className).concat('InputTextMode').map((name) => ({ name, importFrom: PKG })), hiddenClasses: new Set(['HiddenComponent']) };
 
 const { compiler } = loadAngularCompiler(repoRoot);
 const index = buildSelectorIndex(compiler, { entries: ENTRIES, pipes: PIPES, packageName: PKG });
-const INPUTS = { 'acme-text-input': [{ name: 'required', widget: 'switch', acceptsString: false }, { name: 'dense', widget: 'switch', acceptsString: true }] };
+const INPUTS = { 'nn-text-input': [{ name: 'required', widget: 'switch', acceptsString: false }, { name: 'dense', widget: 'switch', acceptsString: true }] };
 const reader = createTemplateReader(compiler, index, (entryId) => INPUTS[entryId] || []);
 
 /** Resolves one example. The html block starts on md line 10, the ts block on line 20. */
@@ -48,19 +48,19 @@ const errors = (result) => result.problems.filter((problem) => problem.level ===
 
 
 test('element and attribute selectors; a complex selector matches only its element', () => {
-  const result = resolve('<acme-text-input label="A" />\n<button acmeTooltip="Hi">x</button>\n<ng-template acmeOverlayRow>r</ng-template>\n<div acmeOverlayRow></div>');
+  const result = resolve('<nn-text-input label="A" />\n<button nnTooltip="Hi">x</button>\n<ng-template nnOverlayRow>r</ng-template>\n<div nnOverlayRow></div>');
   assert.deepStrictEqual(names(result), [`OverlayRowDirective from ${PKG}`, `TextInputComponent from ${PKG}`, `TooltipDirective from ${PKG}`]);
   assert.deepStrictEqual(errors(result), []);
 });
 
 test('pipes: library, Angular built-in, and an unknown pipe with its line', () => {
-  const result = resolve('<p>{{ day | acmeDate }}</p>\n<p>{{ items$ | async | json }}</p>\n<p>{{ x | nope }}</p>');
-  assert.deepStrictEqual(names(result), ['AsyncPipe from @angular/common', 'JsonPipe from @angular/common', `AcmeDatePipe from ${PKG}`]);
+  const result = resolve('<p>{{ day | nnDate }}</p>\n<p>{{ items$ | async | json }}</p>\n<p>{{ x | nope }}</p>');
+  assert.deepStrictEqual(names(result), ['AsyncPipe from @angular/common', 'JsonPipe from @angular/common', `NnDatePipe from ${PKG}`]);
   assert.deepStrictEqual(errors(result).map((problem) => [problem.line, problem.message.split(':')[0]]), [[12, 'pipe "nope" is not known']]);
 });
 
 test('forms: formControl, formGroup + formControlName, ngModel', () => {
-  const reactive = resolve('<form [formGroup]="form"><acme-text-input formControlName="name" /></form>', 'form = new FormGroup({ name: new FormControl(\'\') });');
+  const reactive = resolve('<form [formGroup]="form"><nn-text-input formControlName="name" /></form>', 'form = new FormGroup({ name: new FormControl(\'\') });');
   assert.deepStrictEqual(names(reactive), ['FormControl from @angular/forms', 'FormGroup from @angular/forms', 'ReactiveFormsModule from @angular/forms', `TextInputComponent from ${PKG}`]);
   assert.ok(reactive.imports.find((item) => item.name === 'ReactiveFormsModule').inTemplate);
   assert.ok(!reactive.imports.find((item) => item.name === 'FormGroup').inTemplate);
@@ -68,20 +68,20 @@ test('forms: formControl, formGroup + formControlName, ngModel', () => {
 });
 
 test('ng-template with let- and #ref, legacy *ngIf, control flow needs nothing', () => {
-  const result = resolve('<acme-list [itemTemplate]="row" />\n<ng-template #row let-user let-i="index">{{ user.name }} {{ i }}</ng-template>\n<b *ngIf="ok">x</b>\n@if (ok) { <i>y</i> } @for (u of users; track u.id) { {{ u.name }} }');
+  const result = resolve('<nn-list [itemTemplate]="row" />\n<ng-template #row let-user let-i="index">{{ user.name }} {{ i }}</ng-template>\n<b *ngIf="ok">x</b>\n@if (ok) { <i>y</i> } @for (u of users; track u.id) { {{ u.name }} }');
   assert.deepStrictEqual(names(result), ['NgIf from @angular/common', `ListComponent from ${PKG}`]);
   assert.deepStrictEqual(errors(result), []);
 });
 
 test('unknown selector is an error with the md line', () => {
-  const result = resolve('<div>\n  <acme-nope />\n</div>');
+  const result = resolve('<div>\n  <nn-nope />\n</div>');
   assert.deepStrictEqual(errors(result).map((problem) => [problem.file, problem.line]), [['x.examples.md', 11]]);
-  assert.match(errors(result)[0].message, /<acme-nope> is not a known element/);
+  assert.match(errors(result)[0].message, /<nn-nope> is not a known element/);
 });
 
 test('a class that is not exported is an error, in the template and in the code', () => {
-  const result = resolve('<acme-hidden />', 'ref = HiddenComponent;');
-  assert.deepStrictEqual(errors(result).map((problem) => problem.message), [`HiddenComponent (<acme-hidden>) is not exported from ${PKG}`, `HiddenComponent is not exported from ${PKG}`]);
+  const result = resolve('<nn-hidden />', 'ref = HiddenComponent;');
+  assert.deepStrictEqual(errors(result).map((problem) => problem.message), [`HiddenComponent (<nn-hidden>) is not exported from ${PKG}`, `HiddenComponent is not exported from ${PKG}`]);
   assert.deepStrictEqual(names(result), []);
 });
 
@@ -108,7 +108,7 @@ test('an unknown identifier is an error with its md line', () => {
 
 test('explicit import lines win over the automatic ones, also for a template class', () => {
   const code = "import { Location } from '@angular/common';\nimport { TextInputComponent } from './my-text-input';\nlocation = inject(Location);";
-  const result = resolve('<acme-text-input />', code);
+  const result = resolve('<nn-text-input />', code);
   assert.deepStrictEqual(names(result), ['Location from @angular/common', 'inject from @angular/core', 'TextInputComponent from ./my-text-input']);
   assert.ok(result.imports.find((item) => item.name === 'TextInputComponent').inTemplate);
 });
@@ -126,6 +126,6 @@ test('a syntax error in the ts block is an error with its line', () => {
 });
 
 test('a static attribute on a boolean input with no booleanAttribute gets a hint', () => {
-  const result = resolve('<acme-text-input\n  required dense [required]="true" />');
+  const result = resolve('<nn-text-input\n  required dense [required]="true" />');
   assert.deepStrictEqual(errors(result).map((problem) => [problem.line, problem.message]), [[11, 'required is a boolean input of TextInputComponent with no booleanAttribute: use [required]="true", or add `transform: booleanAttribute` to the input']]);
 });

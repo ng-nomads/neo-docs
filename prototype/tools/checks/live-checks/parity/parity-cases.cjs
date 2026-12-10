@@ -17,7 +17,7 @@ const FIELD_COLOURS = [
   ['underline', '.mdc-line-ripple::after', ['borderBottomColor', 'opacity']],
 ];
 
-/** The read view of a READ_WRITE or READ_ONLY field (acme-field-view). */
+/** The read view of a READ_WRITE or READ_ONLY field (nn-field-view). */
 const READ_VIEW_COLOURS = [
   ['read view', `${PREFIX}-field-view`, ['color', 'backgroundColor', 'cursor']],
   ['read view box', `${PREFIX}-field-view > *`, ['backgroundColor', 'borderBottomColor', 'color']],

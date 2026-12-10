@@ -1,5 +1,5 @@
 // @ts-check
-/* A faithful HTML mock of acme-text-input: read view, field, help, icons, error and counter. */
+/* A faithful HTML mock of nn-text-input: read view, field, help, icons, error and counter. */
 import { esc } from '../../core/dom.js';
 import { mockState, PRESETS } from './presets.js';
 
@@ -39,7 +39,7 @@ export function textInputMock(entry, value, projected) {
   if (isReadView) return readViewHtml(value, mode, state);
   const isInvalid = value.required && !state.value;
   const isFloating = state.focus || state.value || value.placeholder;
-  const errorText = (projected.slots['acme-error'] || [])[0] || 'This field is required';
+  const errorText = (projected.slots['nn-error'] || [])[0] || 'This field is required';
   const classes = ['m3-field', value.label && 'has-label', isFloating && 'is-float', state.focus && 'is-focus', isInvalid && 'is-error', value.disabled && 'is-disabled', value.startIcon && 'has-start'].filter(Boolean).join(' ');
   const label = value.label ? `<label for="tf-${entry.id}" data-part="label">${esc(value.label)}${value.required ? '<span class="req" aria-hidden="true">*</span>' : ''}</label>` : '';
   const counter = value.max ? `<span class="counter" data-part="counter">${state.value.length} / ${value.max}</span>` : '';

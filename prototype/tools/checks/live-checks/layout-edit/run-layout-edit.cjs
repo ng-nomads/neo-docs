@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Layout editor check. Needs `neo-docs dev` on BASE (http://localhost:8888/).
- * On `#/acme-button/overview` at 1400 x 900: edit mode (E), drag with live wires, controls not
+ * On `#/nn-button/overview` at 1400 x 900: edit mode (E), drag with live wires, controls not
  * changed by a drag, Undo, keys, Reset note, Cancel, Save (file content), reload (same place,
  * same wire end), the playground and the presentation show the saved place, Re-measure, Reset all,
  * the arrow handles (layout-wires.cjs: tip, bend, keys, Undo, Reset arrow, Cancel, Save, reload,

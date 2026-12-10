@@ -33,7 +33,7 @@ The `trial/` folder is git-ignored. Put your own config there. Use any Angular l
     "root": "../my-library",
     "entry": "projects/ui-kit/src/public-api.ts",
     "sourceDir": "projects/ui-kit/src/lib",
-    "importName": "@acme/ui-kit"
+    "importName": "@ng-nomads/ui-kit"
   }
 }
 ```

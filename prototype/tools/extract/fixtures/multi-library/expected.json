@@ -5,55 +5,55 @@
     "skipped": [{ "root": "projects/demo-app", "reason": "application" }],
     "libraries": [
       {
-        "slug": "ui-core", "package": "@acme/ui-core", "version": "1.2.0", "root": "projects/ui-core",
+        "slug": "ui-core", "package": "@ng-nomads/ui-core", "version": "1.2.0", "root": "projects/ui-core",
         "entryPoints": [
-          { "importPath": "@acme/ui-core", "entryFile": "projects/ui-core/src/public-api.ts" },
-          { "importPath": "@acme/ui-core/icons", "entryFile": "projects/ui-core/icons/src/public-api.ts" },
-          { "importPath": "@acme/ui-core/testing", "entryFile": "projects/ui-core/testing/src/public-api.ts" }
+          { "importPath": "@ng-nomads/ui-core", "entryFile": "projects/ui-core/src/public-api.ts" },
+          { "importPath": "@ng-nomads/ui-core/icons", "entryFile": "projects/ui-core/icons/src/public-api.ts" },
+          { "importPath": "@ng-nomads/ui-core/testing", "entryFile": "projects/ui-core/testing/src/public-api.ts" }
         ],
         "components": [
-          { "id": "ui-core/acme-button", "className": "ButtonComponent", "importFrom": "@acme/ui-core", "alsoExportedFrom": ["@acme/ui-forms"] },
-          { "id": "ui-core/acme-badge", "className": "BadgeComponent", "importFrom": "@acme/ui-core" },
-          { "id": "ui-core/acme-icon", "className": "IconComponent", "importFrom": "@acme/ui-core/icons" }
+          { "id": "ui-core/nn-button", "className": "ButtonComponent", "importFrom": "@ng-nomads/ui-core", "alsoExportedFrom": ["@ng-nomads/ui-forms"] },
+          { "id": "ui-core/nn-badge", "className": "BadgeComponent", "importFrom": "@ng-nomads/ui-core" },
+          { "id": "ui-core/nn-icon", "className": "IconComponent", "importFrom": "@ng-nomads/ui-core/icons" }
         ],
         "otherPublic": [
-          { "name": "Tone", "kind": "type", "importFrom": "@acme/ui-core" },
-          { "name": "IconName", "kind": "type", "importFrom": "@acme/ui-core/icons" },
-          { "name": "ICON_NAMES", "kind": "constant", "importFrom": "@acme/ui-core/icons" },
-          { "name": "ButtonHarness", "kind": "class", "importFrom": "@acme/ui-core/testing" }
+          { "name": "Tone", "kind": "type", "importFrom": "@ng-nomads/ui-core" },
+          { "name": "IconName", "kind": "type", "importFrom": "@ng-nomads/ui-core/icons" },
+          { "name": "ICON_NAMES", "kind": "constant", "importFrom": "@ng-nomads/ui-core/icons" },
+          { "name": "ButtonHarness", "kind": "class", "importFrom": "@ng-nomads/ui-core/testing" }
         ],
         "notRead": ["projects/ui-core/src/lib/button/button.component.spec.ts"]
       },
       {
-        "slug": "ui-forms", "package": "@acme/ui-forms", "version": "0.4.0", "root": "projects/ui-forms",
-        "entryPoints": [{ "importPath": "@acme/ui-forms", "entryFile": "projects/ui-forms/src/public-api.ts" }],
+        "slug": "ui-forms", "package": "@ng-nomads/ui-forms", "version": "0.4.0", "root": "projects/ui-forms",
+        "entryPoints": [{ "importPath": "@ng-nomads/ui-forms", "entryFile": "projects/ui-forms/src/public-api.ts" }],
         "components": [
-          { "id": "ui-forms/acme-text-field", "className": "TextFieldComponent", "importFrom": "@acme/ui-forms" },
-          { "id": "ui-forms/acme-label", "className": "LabelComponent", "importFrom": "@acme/ui-forms" }
+          { "id": "ui-forms/nn-text-field", "className": "TextFieldComponent", "importFrom": "@ng-nomads/ui-forms" },
+          { "id": "ui-forms/nn-label", "className": "LabelComponent", "importFrom": "@ng-nomads/ui-forms" }
         ],
-        "reexports": [{ "name": "ButtonComponent", "target": "ui-core/acme-button", "importFrom": "@acme/ui-forms" }],
+        "reexports": [{ "name": "ButtonComponent", "target": "ui-core/nn-button", "importFrom": "@ng-nomads/ui-forms" }],
         "dependsOn": ["ui-core"]
       },
       {
-        "slug": "ui-charts", "package": "@acme/ui-charts", "version": "2.0.0-next.1", "root": "projects/ui-charts",
-        "entryPoints": [{ "importPath": "@acme/ui-charts", "entryFile": "projects/ui-charts/src/index.ts" }],
+        "slug": "ui-charts", "package": "@ng-nomads/ui-charts", "version": "2.0.0-next.1", "root": "projects/ui-charts",
+        "entryPoints": [{ "importPath": "@ng-nomads/ui-charts", "entryFile": "projects/ui-charts/src/index.ts" }],
         "components": [
-          { "id": "ui-charts/acme-legend", "className": "LegendComponent", "importFrom": "@acme/ui-charts" },
-          { "id": "ui-charts/acme-chart-badge", "className": "BadgeComponent", "importFrom": "@acme/ui-charts" },
-          { "id": "ui-charts/acme-label", "className": "AxisLabelComponent", "importFrom": "@acme/ui-charts" }
+          { "id": "ui-charts/nn-legend", "className": "LegendComponent", "importFrom": "@ng-nomads/ui-charts" },
+          { "id": "ui-charts/nn-chart-badge", "className": "BadgeComponent", "importFrom": "@ng-nomads/ui-charts" },
+          { "id": "ui-charts/nn-label", "className": "AxisLabelComponent", "importFrom": "@ng-nomads/ui-charts" }
         ],
         "previewStyles": ["projects/ui-charts/src/styles/theme.scss"]
       }
     ],
     "crossLibraryEdges": [
-      { "from": "ui-forms/component:acme-text-field", "to": "ui-core/component:acme-button", "types": ["imports", "uses-in-template"] },
-      { "from": "ui-forms/component:acme-text-field", "to": "ui-core/component:acme-icon", "types": ["imports", "uses-in-template"] },
-      { "from": "ui-forms/component:acme-text-field", "to": "ui-core/type:tone", "types": ["input-type"] }
+      { "from": "ui-forms/component:nn-text-field", "to": "ui-core/component:nn-button", "types": ["imports", "uses-in-template"] },
+      { "from": "ui-forms/component:nn-text-field", "to": "ui-core/component:nn-icon", "types": ["imports", "uses-in-template"] },
+      { "from": "ui-forms/component:nn-text-field", "to": "ui-core/type:tone", "types": ["input-type"] }
     ],
     "warnings": [
-      "selector acme-label is declared by @acme/ui-forms (LabelComponent) and @acme/ui-charts (AxisLabelComponent)"
+      "selector nn-label is declared by @ng-nomads/ui-forms (LabelComponent) and @ng-nomads/ui-charts (AxisLabelComponent)"
     ],
-    "sameClassName": [["ui-core/acme-badge", "ui-charts/acme-chart-badge"]],
+    "sameClassName": [["ui-core/nn-badge", "ui-charts/nn-chart-badge"]],
     "workspaceGuides": ["README.md", "docs/getting-started.md"],
     "libraryGuides": { "ui-core": ["projects/ui-core/README.md"], "ui-forms": ["projects/ui-forms/README.md"], "ui-charts": ["projects/ui-charts/README.md"] }
   },
@@ -61,8 +61,8 @@
     "detectedFrom": "project.json",
     "skipped": [{ "root": "apps/shop", "reason": "application" }, { "root": "libs/nx-utils", "reason": "no ng-package.json" }],
     "libraries": [
-      { "slug": "nx-core", "package": "@acme/nx-core", "entryPoints": ["@acme/nx-core", "@acme/nx-core/icons"] },
-      { "slug": "nx-forms", "package": "@acme/nx-forms", "entryPoints": ["@acme/nx-forms"], "dependsOn": ["nx-core"] }
+      { "slug": "nx-core", "package": "@ng-nomads/nx-core", "entryPoints": ["@ng-nomads/nx-core", "@ng-nomads/nx-core/icons"] },
+      { "slug": "nx-forms", "package": "@ng-nomads/nx-forms", "entryPoints": ["@ng-nomads/nx-forms"], "dependsOn": ["nx-core"] }
     ],
     "crossLibraryEdges": [{ "from": "nx-forms/component:nx-chip-input", "to": "nx-core/component:nx-chip", "types": ["imports", "uses-in-template"] }]
   },
@@ -70,9 +70,9 @@
     "detectedFrom": "package.json workspaces",
     "skipped": [{ "root": "apps/site", "reason": "no ng-package.json" }],
     "libraries": [
-      { "slug": "pkg-core", "package": "@acme/pkg-core", "entryPoints": ["@acme/pkg-core"] },
-      { "slug": "pkg-table", "package": "@acme/pkg-table", "entryPoints": ["@acme/pkg-table"], "dependsOn": ["pkg-core"] }
+      { "slug": "pkg-core", "package": "@ng-nomads/pkg-core", "entryPoints": ["@ng-nomads/pkg-core"] },
+      { "slug": "pkg-table", "package": "@ng-nomads/pkg-table", "entryPoints": ["@ng-nomads/pkg-table"], "dependsOn": ["pkg-core"] }
     ],
-    "note": "tsconfig.json has no paths: neo-docs adds a source path for every entry point, so @acme/pkg-core resolves to source, not to node_modules."
+    "note": "tsconfig.json has no paths: neo-docs adds a source path for every entry point, so @ng-nomads/pkg-core resolves to source, not to node_modules."
   }
 }

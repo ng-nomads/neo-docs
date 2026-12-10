@@ -24,7 +24,7 @@ Read with `docs/PLAN.md` sections 2, 3, 4, 7 and 8.
 
 ### 1.1 The trial `/icons` entry point is not documented
 
-The trial package has two entry points. `projects/ui-kit/ng-package.json` gives `@acme/ui-kit`. `projects/ui-kit/icons/ng-package.json` gives `@acme/ui-kit/icons` (`lib.entryFile: src/public-api.ts`).
+The trial package has two entry points. `projects/ui-kit/ng-package.json` gives `@ng-nomads/ui-kit`. `projects/ui-kit/icons/ng-package.json` gives `@ng-nomads/ui-kit/icons` (`lib.entryFile: src/public-api.ts`).
 
 The current code does not document the icons entry point:
 
@@ -34,11 +34,11 @@ The current code does not document the icons entry point:
 | The public API is read from one entry file only. | `extract/run-extract.cjs:40`: `entryFile: path.join(sourceDir, '../public-api.ts')`. It ignores `library.entry` in the config. |
 | `importFrom` is always the package name. | `extract/build-entry.cjs:106` and `inventory/declarations/describe-record.cjs:95`: `importFrom: packageName`. |
 | The icons files enter the TypeScript program only by chance. | A probe of the program (2026-12-10) finds the 5 icons files. They come in through `src/lib/organism/cards/cards.stories-data.ts`, which imports `../../../../icons/src/public-api`. They are not scanned. |
-| None of the 99 icons exports are in the data. | `prototype/data/inventory.json` has 542 entities. 0 have a path in `icons/`. `AcmeIconName`, `ACME_ICONS` and the 97 `acmeIcon*` constants are missing. The probe counts 99 exports for `/icons` and 469 for the primary entry point. |
+| None of the 99 icons exports are in the data. | `prototype/data/inventory.json` has 542 entities. 0 have a path in `icons/`. `NnIconName`, `NN_ICONS` and the 97 `nnIcon*` constants are missing. The probe counts 99 exports for `/icons` and 469 for the primary entry point. |
 | `icons/icons.adr.md` is not shown. | It is outside `src/lib`, so no component owns it. The guides config does not match it. |
-| An example that uses an icon constant fails. | `examples/resolve/typescript-scope.cjs` knows only the primary exports. `acmeIconRpa` with no import line gives "unknown identifier". An explicit import line works. |
-| The preview compiles icons code. | `trial/neo-docs.config.json` maps `@acme/ui-kit/icons` to source in `library.tsconfigPaths`. `preview/tools/generate/write-hooks.cjs` writes it to `tsconfig.paths.json`. This is a hand-written workaround. |
-| The same interface name is in both entry points. | `AcmeSvgIcon` is in `src/lib/atoms/icon/svg-icon.model.ts` and in `icons/src/lib/svg-icon.ts`. Today only the first is in the data. With both entry points read, the id rule must keep them apart (section 3.2). |
+| An example that uses an icon constant fails. | `examples/resolve/typescript-scope.cjs` knows only the primary exports. `nnIconRpa` with no import line gives "unknown identifier". An explicit import line works. |
+| The preview compiles icons code. | `trial/neo-docs.config.json` maps `@ng-nomads/ui-kit/icons` to source in `library.tsconfigPaths`. `preview/tools/generate/write-hooks.cjs` writes it to `tsconfig.paths.json`. This is a hand-written workaround. |
+| The same interface name is in both entry points. | `NnSvgIcon` is in `src/lib/atoms/icon/svg-icon.model.ts` and in `icons/src/lib/svg-icon.ts`. Today only the first is in the data. With both entry points read, the id rule must keep them apart (section 3.2). |
 
 Answer: **no**. The `/icons` entry point is not handled. It is not wrong in the data. It is absent from the data. The icons entry has no components, so the component pages are correct. The inventory, the dashboard, the search and the example imports are incomplete.
 
@@ -48,7 +48,7 @@ Answer: **no**. The `/icons` entry point is not handled. It is not wrong in the 
 - A library whose entry file is `src/index.ts` (Nx default) gets no public API. Probe on the fixture `ui-charts`: gap "No package entry file in the program"; all 3 components are `public=false`, `importFrom=null`.
 - The preview finds a component by class name (`?entry=<className>`, `preview/src/app/registry/find-entry.ts`). Two libraries with `BadgeComponent` collide.
 - The preview imports one namespace (`generated/library-api.ts`: `export * from '<importName>'`). A class from a second entry point is not found.
-- `SITE.selectorPrefix` (`prototype/js/core/site-config.js`) is one value (`acme-`). Search and the code generator use it.
+- `SITE.selectorPrefix` (`prototype/js/core/site-config.js`) is one value (`nn-`). Search and the code generator use it.
 - `window.NEO_LIBRARY` is one object. 49 shell modules import `core/library-state.js`, which reads it.
 - PLAN 4 says "One config file per library". That rule changes (section 4).
 
@@ -63,7 +63,7 @@ Answer: **no**. The `/icons` entry point is not handled. It is not wrong in the 
 | Workspace root | The folder with `angular.json`, `nx.json` or the root `package.json`. The config gives it as `workspace.root` (default: the folder of the config file, or `--root`). |
 | Library | One npm package built by ng-packagr. Its root holds `package.json` and `ng-package.json` (or `package.json` with an `ngPackage` key). |
 | Entry point | One `ng-package.json` under the library root. The primary one is at the root. A secondary one is in a sub-folder. Import path = package name + `/` + the sub-folder path (ng-packagr rule). |
-| Library slug | The URL name of a library. Default: the last part of the package name (`@acme/ui-core` gives `ui-core`). |
+| Library slug | The URL name of a library. Default: the last part of the package name (`@ng-nomads/ui-core` gives `ui-core`). |
 
 ### 2.2 Order of sources (first source that gives a result wins)
 
@@ -110,11 +110,11 @@ A source file belongs to the entry point whose folder is the longest prefix of t
 {
   "workspace": { "root": "../my-repo", "tsconfig": "tsconfig.base.json" },
   "libraries": {
-    "include": ["@acme/*"],
-    "exclude": ["@acme/ui-testing"],
-    "order": ["@acme/ui-core", "@acme/ui-forms"],
+    "include": ["@ng-nomads/*"],
+    "exclude": ["@ng-nomads/ui-testing"],
+    "order": ["@ng-nomads/ui-core", "@ng-nomads/ui-forms"],
     "settings": {
-      "@acme/ui-charts": {
+      "@ng-nomads/ui-charts": {
         "slug": "charts",
         "title": "Charts",
         "components": { "exclude": ["**/internal/**"] },
@@ -122,7 +122,7 @@ A source file belongs to the entry point whose folder is the longest prefix of t
         "quality": { "tests": { "enabled": false } },
         "preview": { "styles": ["{lib}/src/styles/theme.scss"], "fonts": ["https://fonts.googleapis.com/css?family=Inter"] }
       },
-      "@acme/legacy-grid": { "root": "vendor/legacy-grid", "entry": "src/index.ts" }
+      "@ng-nomads/legacy-grid": { "root": "vendor/legacy-grid", "entry": "src/index.ts" }
     }
   },
   "components": { "publicOnly": true },
@@ -169,15 +169,15 @@ Placeholders: `{lib}` = the library root, `{workspace}` = the workspace root, `{
 
 ### 4.1 Library slug
 
-- Default: the last part of the package name. On a collision (`@acme/core`, `@other/core`), use the full name in kebab case (`acme-core`).
+- Default: the last part of the package name. On a collision (`@ng-nomads/core`, `@other/core`), use the full name in kebab case (`ng-nomads-core`).
 - `settings.<package>.slug` overrides it.
 - Allowed: `[a-z0-9][a-z0-9-]*`. Reserved: `guides`, `dashboard`, `examples`, `search`, `all`, `api`, `components`, `libraries`, `preview`, `assets`, `data`. A reserved or duplicate slug stops the run with one sentence.
 
 ### 4.2 Entity ids
 
-- Inside a library, ids do not change: entry id (`acme-text-input`) and inventory id (`component:acme-text-input`), PLAN 3.2 and 3.5. A library-local file keeps local ids, so single-library tools still work.
-- Site id = `<slug>/<local id>`: `ui-core/acme-button`, `ui-core/component:acme-button`. Local ids never hold `/` (kebab case removes it). So a `/` always means "qualified".
-- Same name in two entry points of one library (`AcmeSvgIcon` in the trial): the declaration in the primary entry point keeps the id. The other gets the sub-path: `interface:acme-svg-icon-icons`. Then the file name, then a counter (today's rule in `assign-ids.cjs`).
+- Inside a library, ids do not change: entry id (`nn-text-input`) and inventory id (`component:nn-text-input`), PLAN 3.2 and 3.5. A library-local file keeps local ids, so single-library tools still work.
+- Site id = `<slug>/<local id>`: `ui-core/nn-button`, `ui-core/component:nn-button`. Local ids never hold `/` (kebab case removes it). So a `/` always means "qualified".
+- Same name in two entry points of one library (`NnSvgIcon` in the trial): the declaration in the primary entry point keeps the id. The other gets the sub-path: `interface:nn-svg-icon-icons`. Then the file name, then a counter (today's rule in `assign-ids.cjs`).
 - Same class name in two libraries (`BadgeComponent` in `ui-core` and `ui-charts`): no change needed. The slug keeps them apart.
 
 ### 4.3 Routes
@@ -192,7 +192,7 @@ Placeholders: `{lib}` = the library root, `{workspace}` = the workspace root, `{
 
 - The data decides the mode, not the URL. With one library, the shell uses no prefix.
 - Path routing for the static build (PLAN 7.2): `/<slug>/components/<id>/`, `/<slug>/guides/<guide>/`. One library: today's paths.
-- **Old links.** A site that grows from one library to more keeps working. `#/<id>` with no slug: when exactly one library has that id, the shell replaces the hash with `#/<slug>/<id>`. When more than one has it, the shell shows a short chooser: "`acme-label` is in 2 libraries", with one link per library. When none has it, the shell shows today's "not found" page.
+- **Old links.** A site that grows from one library to more keeps working. `#/<id>` with no slug: when exactly one library has that id, the shell replaces the hash with `#/<slug>/<id>`. When more than one has it, the shell shows a short chooser: "`nn-label` is in 2 libraries", with one link per library. When none has it, the shell shows today's "not found" page.
 - `?args=` and `?content=` keep their meaning.
 
 ---
@@ -244,12 +244,12 @@ interface SiteIndex {
 - `library.json` gets `library: { slug, name, version, entryPoints: [{ importPath, entryFile }] }`. Schema 0.6.0, optional fields only.
 - Each entry and each inventory entity gets `importFrom` (the entry point) and `entryPoint` (`""` for the primary, `"icons"` for a secondary).
 - **Which entry point.** When more than one entry point of a library exports a declaration, `importFrom` is the entry point that owns its file (2.5). When the owner does not export it, use the primary. Else the first in A to Z order. The others go to `alsoExportedFrom`.
-- **Re-export of another library** (`ui-forms` exports `ButtonComponent` of `ui-core`): no new entity. `ui-forms/library.json` gets `reexports: [{ name, target: 'ui-core/acme-button', importFrom: '@acme/ui-forms' }]`. The target entity gets `alsoExportedFrom: ['@acme/ui-forms']`. Search shows one result. The `ui-core` page says "Also exported from `@acme/ui-forms`". The code viewer keeps `@acme/ui-core`.
+- **Re-export of another library** (`ui-forms` exports `ButtonComponent` of `ui-core`): no new entity. `ui-forms/library.json` gets `reexports: [{ name, target: 'ui-core/nn-button', importFrom: '@ng-nomads/ui-forms' }]`. The target entity gets `alsoExportedFrom: ['@ng-nomads/ui-forms']`. Search shows one result. The `ui-core` page says "Also exported from `@ng-nomads/ui-forms`". The code viewer keeps `@ng-nomads/ui-core`.
 
 ### 5.4 Cross-library relations
 
 - In one program, `checker.getAliasedSymbol()` resolves `ButtonComponent` in `ui-forms` to the source declaration in `ui-core`. The file owner (2.5) says which library it is.
-- In `ui-forms/inventory.json`, the edge `to` is the qualified id `ui-core/component:acme-button`. A `crossRefs[]` list gives `{ id, name, kind, library, importFrom }` for each such target. So the relation tree draws the node with no second file.
+- In `ui-forms/inventory.json`, the edge `to` is the qualified id `ui-core/component:nn-button`. A `crossRefs[]` list gives `{ id, name, kind, library, importFrom }` for each such target. So the relation tree draws the node with no second file.
 - When a target resolves to a `.d.ts` (a library consumed through `dist`, or `source: 'dist'`), match the module specifier to a known entry point import path. Then find the export by name. Else it stays a package external (today's rule).
 - `relations.json` holds all cross-library edges in one list. "Used by" from other libraries reads it, so the shell does not load every inventory.
 - Template use across libraries works as today: the `imports` array gives the classes, and their selectors come from the same program.
@@ -257,8 +257,8 @@ interface SiteIndex {
 ### 5.5 Selector scope and collisions
 
 - A selector index (examples, C7 content matching) has a scope per library: the library itself and the libraries in its `dependsOn`.
-- `acme-label` is declared by `ui-forms` and by `ui-charts`. `neo-docs check` reports a warning: two components in one app template with the same selector fail with `NG0300`. Inside the scope of one library there is no ambiguity.
-- When a snippet needs two classes with the same name, the code generator aliases the second: `import { BadgeComponent as ChartsBadgeComponent } from '@acme/ui-charts';`.
+- `nn-label` is declared by `ui-forms` and by `ui-charts`. `neo-docs check` reports a warning: two components in one app template with the same selector fail with `NG0300`. Inside the scope of one library there is no ambiguity.
+- When a snippet needs two classes with the same name, the code generator aliases the second: `import { BadgeComponent as ChartsBadgeComponent } from '@ng-nomads/ui-charts';`.
 
 ---
 
@@ -284,7 +284,7 @@ interface SiteIndex {
 4. **Fonts and head.** Written per library to `generated/libraries/<slug>/head.json`. The boot code inserts them before `loadFonts()`.
 5. **Providers and stubs.** One generated file per library. `main.ts` loads it with a dynamic `import()` from a generated map, then bootstraps.
 6. **Zone.** Load `zone.js` when any library in the build needs it. Each library gets its own change detection provider (`provideZoneChangeDetection` or `provideZonelessChangeDetection`). A zoneless library runs correctly with zone.js present. Use `preview.split` (below) for a library that must be tested with no zone.js at all.
-7. **Registry.** One registry. Key = site id. The iframe URL uses `?lib=<slug>&entry=<id>`, not the class name. Each library entry point gets a lazy namespace import (`() => import('@acme/ui-core/icons')`), so a page loads only its library.
+7. **Registry.** One registry. Key = site id. The iframe URL uses `?lib=<slug>&entry=<id>`, not the class name. Each library entry point gets a lazy namespace import (`() => import('@ng-nomads/ui-core/icons')`), so a page loads only its library.
 8. **Automatic split.** Libraries that resolve a different `@angular/core` form a second preview group. Each group gets its own build: `preview/<group>/`. `preview.split: true` in `settings` forces a group of one. `neo-docs libraries` prints the groups.
 
 ---
@@ -352,7 +352,7 @@ interface SiteIndex {
 ```text
 site/                              # one site (default)
   index.html  404.html  site.json
-  ui-core/components/acme-button/index.html  ...
+  ui-core/components/nn-button/index.html  ...
   ui-forms/...  ui-charts/...
   guides/getting-started/index.html
   assets/        # shell, hashed data files
@@ -428,9 +428,9 @@ Each step is small, has its own test, and leaves the trial site unchanged unless
 ### Phase 0: one library, more than one entry point (fixes the `/icons` gap)
 
 1. Use `library.entry` from the config. Read `package.json` from the library root, not from `sourceDir/../..`. Test: fixture `ui-charts` (`src/index.ts`) gives 3 public components.
-2. Read every `ng-package.json` under the library root. Scan the files of every entry point folder. Read the public API of each entry point. Test: trial gives 99 more public declarations with `importFrom: '@acme/ui-kit/icons'`; fixture `IconComponent` has `importFrom: '@acme/ui-core/icons'`.
-3. Ids for the same name in two entry points (4.2). Test: trial `AcmeSvgIcon` gives two entities.
-4. Examples symbol table and code generator use `importFrom`. Test: an example that uses `ICON_NAMES` with no import line gets `import { ICON_NAMES } from '@acme/ui-core/icons'`, and the compile check passes.
+2. Read every `ng-package.json` under the library root. Scan the files of every entry point folder. Read the public API of each entry point. Test: trial gives 99 more public declarations with `importFrom: '@ng-nomads/ui-kit/icons'`; fixture `IconComponent` has `importFrom: '@ng-nomads/ui-core/icons'`.
+3. Ids for the same name in two entry points (4.2). Test: trial `NnSvgIcon` gives two entities.
+4. Examples symbol table and code generator use `importFrom`. Test: an example that uses `ICON_NAMES` with no import line gets `import { ICON_NAMES } from '@ng-nomads/ui-core/icons'`, and the compile check passes.
 5. Generate the preview `tsconfig.paths.json` from the entry points. `library.tsconfigPaths` becomes an optional override. Test: the trial preview builds with no `tsconfigPaths` in the config.
 6. Secondary entry point guides (3.3). Test: trial `icons/icons.adr.md` is a guide.
 
@@ -466,14 +466,14 @@ Each step is small, has its own test, and leaves the trial site unchanged unless
 
 1. Per-library `search.js`; Library and Entry point facets.
 2. All-libraries dashboard; cross-library nodes in the tree and diagrams; "Used by: other libraries".
-3. Tests: facet counts on the fixture; `acme-button` shows one search result and "Also exported from `@acme/ui-forms`".
+3. Tests: facet counts on the fixture; `nn-button` shows one search result and "Also exported from `@ng-nomads/ui-forms`".
 
 ### Phase 6: preview
 
 1. Per-library profiles: style bundles, head, fonts, providers, stubs, change detection.
 2. `?lib=&entry=<site id>`; lazy namespace per entry point.
 3. Preview groups by Angular version.
-4. Tests: live check that a `ui-core` frame has no `--acme-chart-surface`; a `ui-charts` frame has it; `ui-forms` text field renders the `ui-core` button; both `BadgeComponent` pages render their own class.
+4. Tests: live check that a `ui-core` frame has no `--nn-chart-surface`; a `ui-charts` frame has it; `ui-forms` text field renders the `ui-core` button; both `BadgeComponent` pages render their own class.
 
 ### Phase 7: CLI and CI
 
@@ -493,7 +493,7 @@ Built in the scratchpad: `/private/tmp/claude-501/s/499706690779/scratchpad/mult
 
 | Folder | Shape | What it tests |
 | --- | --- | --- |
-| `angular-cli/` | `angular.json` with 3 library projects and 1 app; root `tsconfig.json` with source paths | Detection from `angular.json`; app skipped; `ui-core` with secondary entry points `icons` (a component, a type, a constant) and `testing` (a class, no component); `ui-forms` uses `acme-button` and `acme-icon` of `ui-core` in its template and `Tone` as an input type (cross-library edges); `ui-forms` re-exports `ButtonComponent`; `ui-charts` has `lib.entryFile: src/index.ts`, its own dark theme (`src/styles/theme.scss`), a `BadgeComponent` with the same class name as `ui-core`, and `acme-label` with the same selector as `ui-forms`; a spec file that must not be read; workspace guides (`README.md`, `docs/getting-started.md`) and one README per library |
+| `angular-cli/` | `angular.json` with 3 library projects and 1 app; root `tsconfig.json` with source paths | Detection from `angular.json`; app skipped; `ui-core` with secondary entry points `icons` (a component, a type, a constant) and `testing` (a class, no component); `ui-forms` uses `nn-button` and `nn-icon` of `ui-core` in its template and `Tone` as an input type (cross-library edges); `ui-forms` re-exports `ButtonComponent`; `ui-charts` has `lib.entryFile: src/index.ts`, its own dark theme (`src/styles/theme.scss`), a `BadgeComponent` with the same class name as `ui-core`, and `nn-label` with the same selector as `ui-forms`; a spec file that must not be read; workspace guides (`README.md`, `docs/getting-started.md`) and one README per library |
 | `nx/` | `nx.json`, `project.json` per project, `tsconfig.base.json` paths to `src/index.ts` | Detection from `project.json`; `nx-core` with a secondary entry point; `nx-forms` uses `nx-chip`; `nx-utils` (`@nx/js:tsc`, no `ng-package.json`) skipped; app `shop` skipped |
 | `workspaces/` | root `package.json` `workspaces` and `pnpm-workspace.yaml`; no tsconfig paths | Detection from workspaces; `pkg-table` uses `pkg-card` of `pkg-core` through generated source paths; `apps/site` skipped |
 | `expected.json` | - | The expected libraries, entry points, ids, `importFrom`, cross-library edges, warnings and guides for each workspace |
@@ -573,7 +573,7 @@ Code: `prototype/tools/extract/workspace/` (detection), `prototype/tools/config/
 6. **Paths of a secondary entry point.** An entity `path` is relative to the library `sourceDir`, so a file of `icons/` starts with `../`. A component in a secondary entry point gets the entry point sub path (`icons`) as its tree category.
 7. **Form A keeps today's program options** and adds only the paths of the entry points. Forms B and C also read the workspace `tsconfig.json` paths.
 8. **`dependsOn`** comes from `package.json` dependencies and peer dependencies, and also from the bare imports of the source files of each library. It orders the extract and the re-extract of dependents.
-9. **Ids of the same name in two entry points.** Primary entry point declarations get ids first. A secondary collision gets `-<subPath>` (`interface:acme-svg-icon-icons`), then the file slug, then a counter.
+9. **Ids of the same name in two entry points.** Primary entry point declarations get ids first. A secondary collision gets `-<subPath>` (`interface:nn-svg-icon-icons`), then the file slug, then a counter.
 10. **The dev worker keeps the library plan** (it walks the folders for `ng-package.json`, about 5 ms). It reads it again when the config text changes or a saved file is an `ng-package.json`, `package.json`, `angular.json`, `project.json` or `pnpm-workspace.yaml`.
 11. **Preview groups** are built (phase 6, section 13.3). `search.js` per library and the routes are done (13.2).
 
@@ -589,7 +589,7 @@ Code: `prototype/js/libraries/` (boot, site routes, switcher, home and site dash
 6. **Entry point text is quiet text, not a new column**: the page head shows the import path for a secondary entry point (and for every entry on a multi-library site), the item page names the entry point and "also from" the re-exports, search rows end with `/icons` when the group path does not already name it.
 7. **No quality columns in the all-libraries table.** There is no quality data per library in `site.json` yet. The table shows declarations, public share, undocumented, deprecated, unreferenced and the use from other libraries.
 8. **The dev server of the test site needs `--site` and `--shell-only`** (the CLI is phase 7). The fixture gets a git-ignored `node_modules` link to the trial library modules (`multi-site.cjs`).
-9. **Data gaps seen on the fixture (not shell):** a JSDoc summary with `@acme/...` in the text is cut at the `@` (read as a tag); see the icon and text-field summaries.
+9. **Data gaps seen on the fixture (not shell):** a JSDoc summary with `@ng-nomads/...` in the text is cut at the `@` (read as a tag); see the icon and text-field summaries.
 
 ### 13.3 Preview, CLI and CI (phases 6 and 7)
 

@@ -9,11 +9,11 @@
     "skipLibCheck": true,
     "strict": true,
     "paths": {
-      "@acme/ui-core": ["projects/ui-core/src/public-api.ts"],
-      "@acme/ui-core/icons": ["projects/ui-core/icons/src/public-api.ts"],
-      "@acme/ui-core/testing": ["projects/ui-core/testing/src/public-api.ts"],
-      "@acme/ui-forms": ["projects/ui-forms/src/public-api.ts"],
-      "@acme/ui-charts": ["projects/ui-charts/src/public-api.ts"]
+      "@ng-nomads/ui-core": ["projects/ui-core/src/public-api.ts"],
+      "@ng-nomads/ui-core/icons": ["projects/ui-core/icons/src/public-api.ts"],
+      "@ng-nomads/ui-core/testing": ["projects/ui-core/testing/src/public-api.ts"],
+      "@ng-nomads/ui-forms": ["projects/ui-forms/src/public-api.ts"],
+      "@ng-nomads/ui-charts": ["projects/ui-charts/src/public-api.ts"]
     }
   }
 }

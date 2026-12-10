@@ -1,6 +1,6 @@
 // @ts-check
 /*
- * Old links: an address with no library (`#/acme-label/overview`) from the time the site had one
+ * Old links: an address with no library (`#/nn-label/overview`) from the time the site had one
  * library (docs/MULTI-LIBRARY.md 4.3). When one library has the id, the shell replaces the address
  * with the address in that library. When more than one has it, the page shows a short chooser
  * (libraries/home/chooser-view.js). When none has it, the chooser says so and links the libraries.

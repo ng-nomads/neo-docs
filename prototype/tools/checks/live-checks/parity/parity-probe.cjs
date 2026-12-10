@@ -11,7 +11,7 @@ async function boxOf(host) {
 
 /**
  * The painted box of the component: the host and every visible element inside it, in page px.
- * An inline host (acme-button in Storybook) has a 19 px line box around a 40 px button, and a flex
+ * An inline host (nn-button in Storybook) has a 19 px line box around a 40 px button, and a flex
  * item host (in the preview) has the full box, so the host box alone is not comparable.
  */
 async function paintedBox(host) {

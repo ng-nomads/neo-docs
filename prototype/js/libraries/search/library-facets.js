@@ -4,7 +4,7 @@
  * - Library (first, only with more than one library): "All libraries", then each library. Default:
  *   the library on screen (search-scope.js). The index of another library loads when it is checked.
  * - Entry point: only when the results of a library come from more than one entry point
- *   (`@acme/ui-core`, `@acme/ui-core/icons`). Also on a site with one library (the trial `/icons`).
+ *   (`@ng-nomads/ui-core`, `@ng-nomads/ui-core/icons`). Also on a site with one library (the trial `/icons`).
  * The search (search/search.js) asks `scopeEntries()` for what to search.
  */
 import { isMultiLibrary, libraryTitle, loadedSlug, siteLibraries, siteSlugs } from '../../core/site-scope.js';

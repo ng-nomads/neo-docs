@@ -88,7 +88,7 @@ A doc-only arg, such as `reserveStartIconSpace`, is not an input of the componen
 Library source:
 
 ```ts
-@Component({ selector: 'acme-text-input', /* ... */ })
+@Component({ selector: 'nn-text-input', /* ... */ })
 export class TextInputComponent {
   /**
    * Text shown above the field.

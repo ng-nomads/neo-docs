@@ -19,7 +19,7 @@ function openSiteProgram(plan, { repoRoot, programLoader, raw }) {
   return { context, publicApi, gaps };
 }
 
-/** The import path of an entry point that a module specifier names (`@acme/ui-core/icons` -> that entry point). */
+/** The import path of an entry point that a module specifier names (`@ng-nomads/ui-core/icons` -> that entry point). */
 function libraryOfSpecifier(entryPoints, specifier) {
   const found = entryPoints.find((entryPoint) => specifier === entryPoint.importPath || specifier.startsWith(`${entryPoint.importPath}/`));
   return found ? found.library : null;

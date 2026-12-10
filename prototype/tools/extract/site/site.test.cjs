@@ -63,7 +63,7 @@ test('re-exports: no second entity, a reexports record, crossRefs in the invento
   assert.deepStrictEqual(resultOf('ui-forms').reexports, EXPECTED.libraries[1].reexports);
   assert.ok(!resultOf('ui-forms').inventory.entities.some((entity) => entity.name === 'ButtonComponent'));
   const refs = resultOf('ui-forms').inventory.crossRefs.map((ref) => `${ref.id} ${ref.importFrom}`);
-  assert.deepStrictEqual(refs, ['ui-core/component:acme-button @acme/ui-core', 'ui-core/component:acme-icon @acme/ui-core/icons', 'ui-core/type:tone @acme/ui-core']);
+  assert.deepStrictEqual(refs, ['ui-core/component:nn-button @ng-nomads/ui-core', 'ui-core/component:nn-icon @ng-nomads/ui-core/icons', 'ui-core/type:tone @ng-nomads/ui-core']);
 });
 
 test('cross-library edges and the selector warning', () => {
@@ -82,11 +82,11 @@ test('workspace guides and library guides', () => {
   });
 });
 
-test('an example that uses ICON_NAMES with no import line imports it from @acme/ui-core/icons', () => {
+test('an example that uses ICON_NAMES with no import line imports it from @ng-nomads/ui-core/icons', () => {
   const { context, publicApi } = resultOf('ui-core').extracted;
-  const library = { packageName: '@acme/ui-core', exports: listExports(context, publicApi, context.library), hiddenClasses: new Set() };
+  const library = { packageName: '@ng-nomads/ui-core', exports: listExports(context, publicApi, context.library), hiddenClasses: new Set() };
   const results = analyzeCode(context.typescript, MODULES, library, [{ key: 'a', text: 'names = ICON_NAMES;\ntone: Tone = "accent";', line: 1, label: 'x.md' }]);
   const { imports, problems } = results.get('a');
   assert.deepStrictEqual(problems, []);
-  assert.deepStrictEqual(Object.fromEntries(imports), { ICON_NAMES: '@acme/ui-core/icons', Tone: '@acme/ui-core' });
+  assert.deepStrictEqual(Object.fromEntries(imports), { ICON_NAMES: '@ng-nomads/ui-core/icons', Tone: '@ng-nomads/ui-core' });
 });

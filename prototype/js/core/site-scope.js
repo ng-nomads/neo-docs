@@ -109,7 +109,7 @@ export function isSitePage(hash = location.hash) {
 export const localHash = (hash = location.hash) => (loadedSlug() ? stripLibrary(hash, loadedSlug()) : hash);
 
 /**
- * The address of a page of the library on screen: `#/acme-button/overview` -> `#/ui-core/acme-button/overview`.
+ * The address of a page of the library on screen: `#/nn-button/overview` -> `#/ui-core/nn-button/overview`.
  * With one library it is the local address itself.
  *
  * @param {string} local

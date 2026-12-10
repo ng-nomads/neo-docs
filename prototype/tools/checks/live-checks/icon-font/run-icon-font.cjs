@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Icon font check. Opens `#/acme-button/overview` in a cold browser, then changes page twice
- * (to acme-text-input and back). For every preview frame with an icon it measures:
+ * Icon font check. Opens `#/nn-button/overview` in a cold browser, then changes page twice
+ * (to nn-text-input and back). For every preview frame with an icon it measures:
  * font requests of the frame, time from navigation to frame shown and to icon glyph, and how long
  * the ligature text ("save") or a blank icon was visible in a shown frame.
  * FAIL when a ligature is visible longer than one frame (16 ms), or when the glyph comes more

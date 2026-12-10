@@ -1,5 +1,5 @@
 // @ts-check
-/* A faithful HTML mock of acme-button: variants, sizes, icons, loading and badge. */
+/* A faithful HTML mock of nn-button: variants, sizes, icons, loading and badge. */
 import { esc } from '../../core/dom.js';
 import { textInputMock } from './text-input-mock.js';
 
@@ -17,4 +17,4 @@ function buttonMock(entry, value, projected) {
 }
 
 /** Components with a faithful mock. The rest get the placeholder card. */
-export const MOCKS = { 'acme-text-input': textInputMock, 'acme-button': buttonMock };
+export const MOCKS = { 'nn-text-input': textInputMock, 'nn-button': buttonMock };

@@ -6,7 +6,7 @@
  * from a host with no CORS header, so it asks with `need-fonts`, and the shell posts the bytes
  * (ArrayBuffer, copied by postMessage). The frame decodes them before its app starts.
  * Why not let the frames load the files by URL when the host sends a CORS header: measured on the
- * acme-button page, that took 2.3-3.2 s against 0.6-1.4 s, because each opaque-origin frame fetches
+ * nn-button page, that took 2.3-3.2 s against 0.6-1.4 s, because each opaque-origin frame fetches
  * and decodes every file again.
  * The shell answers only its own iframes (event.source). The fonts are public: no secret.
  */

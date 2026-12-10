@@ -2,8 +2,8 @@
  * Names and order of the guides, from the file path and the first heading:
  * - title: the first H1, else the file name in words. CONTRIBUTING and CHANGELOG get a fixed title;
  *   a README with no H1 is "Introduction" at the root, else the name of its folder.
- * - group: the folders of the path in words ("docs/ADR/ACME Auto Complete Multiple" -> Docs, ADR,
- *   ACME Auto Complete Multiple). Files at the library root are in the group "Overview".
+ * - group: the folders of the path in words ("docs/ADR/NN Auto Complete Multiple" -> Docs, ADR,
+ *   NN Auto Complete Multiple). Files at the library root are in the group "Overview".
  * - slug: the path in lower case with "-" ("docs/migrations/input-link-migration").
  * - summary: the first sentence of the first paragraph, at most 160 characters.
  * - order: the config `order` (files or folders) first, then README, then A to Z.

@@ -43,7 +43,7 @@ export function readSiteHash(hash, slugs) {
  * The address of a page of one library: the slug before the local address.
  *
  * @param {string} slug
- * @param {string} local A local address such as `#/acme-button/overview`, or '' for the library home.
+ * @param {string} local A local address such as `#/nn-button/overview`, or '' for the library home.
  * @returns {string}
  */
 export function libraryHash(slug, local) {
@@ -52,7 +52,7 @@ export function libraryHash(slug, local) {
 }
 
 /**
- * The local address of a library address: `#/ui-core/acme-button/overview` -> `#/acme-button/overview`.
+ * The local address of a library address: `#/ui-core/nn-button/overview` -> `#/nn-button/overview`.
  * An address of another library or of the site is given back as it is.
  *
  * @param {string} hash
@@ -70,7 +70,7 @@ export function stripLibrary(hash, slug) {
  * What an old link names: a docs entry (by id), or a page that every library has (the dashboard,
  * a pattern page): then the default library opens.
  *
- * @param {string} local An address with no library: `#/acme-button/overview`, `#/dashboard/item/component:acme-button`.
+ * @param {string} local An address with no library: `#/nn-button/overview`, `#/dashboard/item/component:nn-button`.
  * @returns {{ entryId: string } | { entryId: null }}
  */
 export function oldLinkTarget(local) {
@@ -96,7 +96,7 @@ export function librariesWith(entryId, recordsBySlug, slugs) {
 }
 
 /**
- * The slug of a site id (`ui-core/component:acme-button`), or '' for a local id or a package node.
+ * The slug of a site id (`ui-core/component:nn-button`), or '' for a local id or a package node.
  *
  * @param {string} id
  * @param {string[]} slugs

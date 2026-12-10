@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Dev reload check. Needs `neo-docs dev` on BASE. Adds a temporary examples file next to the
- * acme-button examples (zz-dev-check.examples.md), waits until the open page says "Updated", and
+ * nn-button examples (zz-dev-check.examples.md), waits until the open page says "Updated", and
  * checks that the page changed IN PLACE: no page reload, same route and scroll, the note value
  * kept in the shell and in the live component, and the new example rendered live. Then it removes
  * the file and checks that the example goes away again. The file is always removed at the end.

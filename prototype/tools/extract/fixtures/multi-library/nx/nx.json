@@ -1,1 +1,1 @@
-{ "npmScope": "acme", "workspaceLayout": { "libsDir": "libs", "appsDir": "apps" } }
+{ "npmScope": "nn", "workspaceLayout": { "libsDir": "libs", "appsDir": "apps" } }

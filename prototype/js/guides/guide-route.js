@@ -68,7 +68,7 @@ function drawMissing(slug) {
 
 /**
  * A guide of one library on a site with more than one library: its local links (`#/guides/faq`,
- * `#/acme-button/overview`) get the library prefix. A link to another library keeps its own.
+ * `#/nn-button/overview`) get the library prefix. A link to another library keeps its own.
  */
 function withLibraryLinks(html) {
   if (html === null || !loadedSlug() || isSitePage()) return html;

@@ -6,7 +6,7 @@ neo-docs makes a documentation site for an Angular library. It reads the library
 
 Scope of v1: Angular libraries only. Other frameworks come later. The data model and the CLI keep a framework slot for that, but v1 builds no other adapter.
 
-First target library (the trial): a large Material 3 component library (Angular 21.2, standalone, signals). The plan uses `@acme/ui-kit` as the example name. The tool itself stays generic.
+First target library (the trial): a large Material 3 component library (Angular 21.2, standalone, signals). The plan uses `@ng-nomads/ui-kit` as the example name. The tool itself stays generic.
 
 ---
 
@@ -57,9 +57,9 @@ variants: [appearance, mode]           # optional; the axes of the variant grid
 Use `required` when the form can't be saved without a value.
 
 ```html example
-<acme-text-input label="Email" [required]="true" [formControl]="email">
-  <acme-error>Enter your email</acme-error>
-</acme-text-input>
+<nn-text-input label="Email" [required]="true" [formControl]="email">
+  <nn-error>Enter your email</nn-error>
+</nn-text-input>
 ```
 ```ts example
 email = new FormControl('', Validators.required);
@@ -87,7 +87,7 @@ email = new FormControl('', Validators.required);
 
 No AI, no network. The resolver (`prototype/tools/extract/examples/resolve/`):
 
-1. **Selector index.** Every library component and directive selector (element, attribute, complex such as `ng-template[acmeOverlayRow]`) and every library pipe name → `{ className, import path (public API), exported? }`.
+1. **Selector index.** Every library component and directive selector (element, attribute, complex such as `ng-template[nnOverlayRow]`) and every library pipe name → `{ className, import path (public API), exported? }`.
 2. **Template.** The html block is parsed with Angular's own `parseTemplate` (from the library's `@angular/compiler`). Elements and `<ng-template>`/structural templates are matched with Angular's `SelectorMatcher` + `createCssSelectorFromNode`, so attribute and complex selectors match exactly as in a build. Pipes are collected from the expression AST.
 3. **Built-ins** (fixed table): `formControl`, `formControlName`, `formGroup`, `formGroupName`, `formArrayName`, `formArray` → `ReactiveFormsModule`; `ngModel`, `ngModelGroup` → `FormsModule`; `*ngIf`, `*ngFor`, `ngClass`, `ngStyle`, `ngTemplateOutlet`, `ngSwitch*`, `ngPlural*`, `ngComponentOutlet` → the standalone class from `@angular/common`; pipes `async`, `date`, `json`, `uppercase`, `lowercase`, `titlecase`, `currency`, `number`, `percent`, `slice`, `keyvalue`, `i18nPlural`, `i18nSelect` → `@angular/common`. Control flow (`@if`, `@for`, `@switch`, `@defer`, `@let`), `#refs` and `let-` variables need nothing.
 4. **Code.** Names in the ts block are found with one TypeScript program (each block becomes `class { <members> }`). A name declared in the block needs nothing. A name that is not found is looked up in the symbol table, first one wins: `@angular/core`, `@angular/forms`, `@angular/common`, `@angular/common/http`, `@angular/core/rxjs-interop`, `rxjs`, then the library public API. A browser or ES global (`Date`, `Map`, `document`) is not imported; when the table has the same name (`Location`) the check warns: write the import line.
@@ -188,11 +188,11 @@ These facts come from a read-only survey of the trial repo and from the throwawa
 | Inputs / outputs | 1,463 / 150 | API tables need grouping and filters. |
 | Signal `input()` files vs `@Input()` files | 114 vs 35 | Both styles must be first class. |
 | `model()` files / `@Output()` files | 45 / 26 | Two-way bindings and legacy outputs are common. |
-| Inputs metadata with alias on an inherited class | `TooltipDirective extends MatTooltip` with `inputs: [{ name: 'message', alias: 'acmeTooltip' }]` | The prototype cannot read it. The extractor must read `.d.ts` metadata of external classes. This is the main reason for ngtsc. |
+| Inputs metadata with alias on an inherited class | `TooltipDirective extends MatTooltip` with `inputs: [{ name: 'message', alias: 'nnTooltip' }]` | The prototype cannot read it. The extractor must read `.d.ts` metadata of external classes. This is the main reason for ngtsc. |
 | `transform` | `input(false, { transform: booleanAttribute })` | Store read type and write type. |
 | `host: {}` / `@HostBinding` | 73 files / 12 uses | Host table needed. |
-| `<ng-content>` | 133 slots, for example `select="acme-error, [errorMessage]"` | Slot table and the content editor are core features. |
-| Forms | Most inputs implement `ControlValueAccessor` (for example `acme-text-input`) | The playground must bind a `FormControl` and log its value. |
+| `<ng-content>` | 133 slots, for example `select="nn-error, [errorMessage]"` | Slot table and the content editor are core features. |
+| Forms | Most inputs implement `ControlValueAccessor` (for example `nn-text-input`) | The playground must bind a `FormControl` and log its value. |
 | Markdown | 69 attached `.md` files in the prototype (the first survey counted 57; M1 re-counts and keeps one number). Three of them hold raw HTML tags. Kinds: `*.adr.md`, `*.changelog.md`, `migration-guide.md`, `IMPLEMENTATION_PLAN.md`, `*.protocol.md` | Include/exclude globs and tab labels from the file suffix. |
 | Stories | 121 `*.stories.ts`. `meta.argTypes` has categories (Essentials, Validation, Appearance, Behaviour) and descriptions. `Playground.args` has good sample values. | A stories importer gives value with zero new files. |
 | Anatomy | No `data-part` attributes. No `parameters.anatomy` yet. | Arrows to parts need authored selectors. Automatic notes are the fallback. |
@@ -200,7 +200,7 @@ These facts come from a read-only survey of the trial repo and from the throwawa
 | Preview needs | Material Symbols and Roboto in `<head>`; `MatIconRegistry.setDefaultFontSetClass(...)`; animations; Tailwind output generated before build | Config needs `preview.head`, `preview.providers`, `preview.styles`. |
 | Versions | Angular 21.2.18, Material 21.2, TypeScript 5.9, Node ≥ 24 | Support floor: Angular 20 (needs `inputBinding`/`outputBinding`). |
 
-Reference component: `acme-text-input` has 31 signal inputs, one `model()` (`showEditor`), five `output()`s, and one slot. So it has 32 bindable inputs and 6 outputs (including `showEditorChange`). It is the acceptance fixture in every milestone.
+Reference component: `nn-text-input` has 31 signal inputs, one `model()` (`showEditor`), five `output()`s, and one slot. So it has 32 bindable inputs and 6 outputs (including `showEditorChange`). It is the acceptance fixture in every milestone.
 
 ---
 
@@ -258,14 +258,14 @@ The prototype missed these cases. Each one is a requirement with a test. The tes
 
 | # | Requirement | How | Acceptance test |
 | --- | --- | --- | --- |
-| E1 | Read `inputs: [...]` and `outputs: [...]` in the decorator metadata. | Accept the string form `'name: alias'` and the object form `{ name, alias, required, transform }`. For a member of an external base class, read its type from the `.d.ts`. Flavor `metadata`. | Fixture: a directive with both forms. Trial: `TooltipDirective` has 7 aliased inputs (`message` → `acmeTooltip`, `position` → `acmeTooltipPosition`, ...). |
+| E1 | Read `inputs: [...]` and `outputs: [...]` in the decorator metadata. | Accept the string form `'name: alias'` and the object form `{ name, alias, required, transform }`. For a member of an external base class, read its type from the `.d.ts`. Flavor `metadata`. | Fixture: a directive with both forms. Trial: `TooltipDirective` has 7 aliased inputs (`message` → `nnTooltip`, `position` → `nnTooltipPosition`, ...). |
 | E2 | Read `hostDirectives`. | For each host directive, read its exposed `inputs` and `outputs`, with aliases. Add them to the host entity with flavor `host-directive` and record them in `host.hostDirectives`. | Fixture: a host directive that exposes one aliased input and one output; both show on the host. Trial: `DialogTitleBarComponent` lists `MatDialogTitle`. |
-| E3 | Resolve types through the type checker, not by name. | Use `checker.getTypeAtLocation()` and the symbol's declaration. Key type entities by declaration (file + name). Never use a bare-name map. A slug collision of the same kind adds the parent folder name. | Trial: `acme-button` badge size gets the options of the `BadgeSize` it imports (`'small' \| 'medium'`), not the other `BadgeSize` in `enumeration.model.ts`. Both `BadgeSize` types get their own page. |
+| E3 | Resolve types through the type checker, not by name. | Use `checker.getTypeAtLocation()` and the symbol's declaration. Key type entities by declaration (file + name). Never use a bare-name map. A slug collision of the same kind adds the parent folder name. | Trial: `nn-button` badge size gets the options of the `BadgeSize` it imports (`'small' \| 'medium'`), not the other `BadgeSize` in `enumeration.model.ts`. Both `BadgeSize` types get their own page. |
 | E4 | Keep the write type of a transform. | Signal input: second type argument of `InputSignalWithTransform<T, W>`. Decorator input: first parameter type of the transform. `booleanAttribute` and `numberAttribute` give `unknown`. | Trial: `maxFileSize` has type `number` and write type `number \| string`. Stepper `linear` has a `booleanAttribute` transform. |
-| E5 | Read `contentChild` and `contentChildren`. | Signal forms and `@ContentChild(ren)`. Record name, predicate, `descendants`, and the entity id of a class predicate. Show them with the slots ("fill with `<selector>`"). | Trial: `acme-stepper` reports two content queries, `StepLabelDirective` and `StepContentDirective`, with their selectors. |
-| E6 | `model()` gives an input and a `<name>Change` output. | Output flavor `model-change`, `fromModel: name`. | Trial: `acme-text-input` has `showEditor` and `showEditorChange`. |
+| E5 | Read `contentChild` and `contentChildren`. | Signal forms and `@ContentChild(ren)`. Record name, predicate, `descendants`, and the entity id of a class predicate. Show them with the slots ("fill with `<selector>`"). | Trial: `nn-stepper` reports two content queries, `StepLabelDirective` and `StepContentDirective`, with their selectors. |
+| E6 | `model()` gives an input and a `<name>Change` output. | Output flavor `model-change`, `fromModel: name`. | Trial: `nn-text-input` has `showEditor` and `showEditorChange`. |
 | E7 | Nested generics stay whole. | Print types with the checker. No regex split. | Fixture: `input<Map<string, number>>()` has type `Map<string, number>`. |
-| E8 | Multi-line wrapper types are unwrapped. | Read `T` of `OutputEmitterRef<T>` from the checker. | Trial: `acme-auto-complete` payload is the object type, not `OutputEmitterRef<...>`. |
+| E8 | Multi-line wrapper types are unwrapped. | Read `T` of `OutputEmitterRef<T>` from the checker. | Trial: `nn-auto-complete` payload is the object type, not `OutputEmitterRef<...>`. |
 | E9 | Renamed and namespace exports are correct. | Section 2.2 step 5. | Fixture: `export { A as B }` gives page `B` for class `A`; `export * as ns` members are public. |
 | E10 | JSDoc uses public TypeScript API only. | `ts.getJSDocCommentsAndTags()`. Not `node.jsDoc`. | Lint rule in the extractor package. |
 
@@ -428,7 +428,7 @@ export interface EntityBase {
   schemaVersion: string;
   id: EntityId; kind: EntityKind; name: string; slug: string;
   visibility: Visibility;
-  importName: string;                   // for example '@acme/ui-kit'
+  importName: string;                   // for example '@ng-nomads/ui-kit'
   importSnippet?: string;
   source: SourceRef;
   doc: DocText;
@@ -663,7 +663,7 @@ export default defineConfig({
     root: 'projects/ui-kit',          // other paths are relative to the repo root
     tsconfig: 'projects/ui-kit/tsconfig.lib.json',
     entry: 'projects/ui-kit/src/public-api.ts',
-    importName: '@acme/ui-kit',
+    importName: '@ng-nomads/ui-kit',
     source: 'source',                                  // 'source' (default) or 'dist'
     exclude: ['**/*.spec.ts', '**/*.stories.ts'],
     kinds: ['component', 'directive', 'pipe', 'service', 'token', 'type'],
@@ -749,7 +749,7 @@ Rules:
 ### 4.x Which components are documented (`components`, built)
 
 ```json
-"components": { "include": ["**"], "exclude": ["**/internal/**", "TooltipDirective", "acme-debug-*"], "publicOnly": false }
+"components": { "include": ["**"], "exclude": ["**/internal/**", "TooltipDirective", "nn-debug-*"], "publicOnly": false }
 ```
 
 - A pattern with `/` or `.ts` is a glob on the file path, relative to `library.sourceDir`. Any other pattern matches the class name or a selector; `*` is a wildcard.
@@ -815,7 +815,7 @@ The site shows the markdown files of the library that belong to no component: RE
 - All keys are optional. The defaults are above (without `exclude` and `order`). A user `include` replaces the default list. A user `exclude` adds to the default excludes: `**/node_modules/**`, `dist/**` and every file that is already a component doc.
 - Paths are relative to the library root. `{config}/` is the folder of the config file: a team can keep guides next to the config when the library is read-only.
 - A wrong value stops the run with one sentence. An unknown key is reported. An `include` or `exclude` pattern that matches nothing is a warning in `neo-docs check`. A default that matches nothing is not a warning.
-- Title: the first H1, else the file name in words. CONTRIBUTING gives "Contributing", CHANGELOG "Changelog", a README with no H1 "Introduction". Group: the folders (`docs/ADR/ACME Auto Complete Multiple` gives "Docs / ADR / ACME Auto Complete Multiple"). Root files are in "Overview". `order` sorts files and folders; the others follow A to Z.
+- Title: the first H1, else the file name in words. CONTRIBUTING gives "Contributing", CHANGELOG "Changelog", a README with no H1 "Introduction". Group: the folders (`docs/ADR/NN Auto Complete Multiple` gives "Docs / ADR / NN Auto Complete Multiple"). Root files are in "Overview". `order` sorts files and folders; the others follow A to Z.
 - The markdown pipeline of section 2.6 renders each file: table of contents, code highlight, heading ids with the prefix `g-`. A link to another guide becomes its guide route. A link to a component file becomes the component page. A relative image is copied to `data/guide-files/` with a hash in its name. A broken link is a warning.
 - Data: `guides.json` (for tools) and `guides.js` (`window.NEO_GUIDES`: the index with titles, groups, summaries and headings), plus one script per guide (`data/guides/<slug>.js`, `window.NEO_GUIDE_PAGES`). The shell loads the index when a guide route, the Guides menu or the search needs it, and a page when it opens. `index.html` does not grow. The build hashes all of them (`assets/guides.<hash>.js`, `assets/guides/...`) and names the index in `<meta name="neo-data-guides">`.
 - Dev: the watcher sees the markdown files (library root and `docs/`). An edit extracts again, and the open guide changes in place (same route, same scroll position).
@@ -860,7 +860,7 @@ Effects of the default, and what the plan does about them:
 
 | Effect | What we do |
 | --- | --- |
-| `localStorage`, `sessionStorage` and `indexedDB` throw `SecurityError`. | Before the library loads, `bootstrap-preview.ts` puts an in-memory `Storage` on `window.localStorage` and `window.sessionStorage`. Values live until reload. The `acme-text-input` history works in a session. M0 proves the shim in Chrome, Firefox and Safari. |
+| `localStorage`, `sessionStorage` and `indexedDB` throw `SecurityError`. | Before the library loads, `bootstrap-preview.ts` puts an in-memory `Storage` on `window.localStorage` and `window.sessionStorage`. Values live until reload. The `nn-text-input` history works in a session. M0 proves the shim in Chrome, Firefox and Safari. |
 | `document.cookie` throws. | A component that needs cookies needs `isolation: 'origin'`. `check` cannot detect this; the render shows the error. |
 | Module scripts, lazy chunks and web fonts are fetched in CORS mode with `Origin: null`. | The host must send `Access-Control-Allow-Origin: *` for `<base>/preview/*`. `neo-docs dev` and `neo-docs serve` send it. GitHub Pages sends it by default (M0 confirms). The hosting guide gives the setting for the other hosts (section 8.4). No credentials are sent, so `*` is safe. |
 | `event.origin` of preview messages is the string `"null"`. | The shell checks `event.source` instead (section 5.5). |
@@ -912,7 +912,7 @@ One engine, four strategies. The engine picks the strategy for each render. None
 **Generated host template** (template strategy, content mode):
 
 ```html
-<acme-text-input
+<nn-text-input
   [formControl]="ctx.control"
   [mode]="args().mode"
   [label]="args().label"
@@ -920,14 +920,14 @@ One engine, four strategies. The engine picks the strategy for each render. None
   (valueRejected)="log('valueRejected', $event)"
   (showEditorChange)="log('showEditorChange', $event)">
   <!-- user content goes here -->
-  <acme-error>Enter a first name.</acme-error>
-</acme-text-input>
+  <nn-error>Enter a first name.</nn-error>
+</nn-text-input>
 ```
 
 - `[formControl]` is added when the entity has `forms: ['cva']`. The engine adds `ReactiveFormsModule` and a `FormControl` with the sidecar value (or `null`). The event log shows `valueChanges` as the event "form value".
 - Required inputs (`input.required()`) always get a value by the required-sample rule above.
 
-**Limits of the nodes strategy, and why JIT stays as an option.** Nodes passed as `projectableNodes` are created outside the target component. So content queries (`contentChildren`) of the target do not see them, and projected components do not get the target in their injector. Composite components (tabs, steppers, lists, `acme-error` with a parent form field) then fail with typed content. Two answers, both kept:
+**Limits of the nodes strategy, and why JIT stays as an option.** Nodes passed as `projectableNodes` are created outside the target component. So content queries (`contentChildren`) of the target do not see them, and projected components do not get the target in their injector. Composite components (tabs, steppers, lists, `nn-error` with a parent form field) then fail with typed content. Two answers, both kept:
 
 - Default (no `unsafe-eval`): the sidecar gives an AOT **example** component for each composite component. The hero and the playground use it.
 - Opt-in (`playground.jit: true`): the template strategy compiles a real template, with the right content queries and the right DI tree, for any typed content.
@@ -938,7 +938,7 @@ One engine, four strategies. The engine picks the strategy for each render. None
 | --- | --- | --- |
 | Bundle | `@angular/compiler` is a large chunk (M0 measures it). | It loads only on the first template render, and only in the preview iframe. |
 | CSP | JIT uses `new Function`, so the preview needs `'unsafe-eval'`. | Off by default. When on, only the preview document gets `'unsafe-eval'`; the shell CSP does not change (section 5.7). |
-| Mixed AOT/JIT | JIT host components can import AOT-compiled standalone components. | M0 proves it on `acme-text-input` with projected `<acme-error>`, in a production build. |
+| Mixed AOT/JIT | JIT host components can import AOT-compiled standalone components. | M0 proves it on `nn-text-input` with projected `<nn-error>`, in a production build. |
 
 **Security of user content.** The full model is in section 5.7. In short: the sandbox (section 5.1) is the boundary. The template check below is a lint that gives an early, clear error. It is **not** a security control, because library directives can write HTML (for example `directives/style-inner-html.directive.ts`, rich text inputs) and a check of the template text cannot see inside them.
 
@@ -969,17 +969,17 @@ A sidecar lives next to the component (or in a docs folder, by glob). It runs in
 ```ts
 import { ReactiveFormsModule } from '@angular/forms';
 import { defineDocs } from '@ng-nomads/neo-docs-preview';
-import { AcmeErrorDirective } from '../../../directives/input-error-hint.directives';
+import { NnErrorDirective } from '../../../directives/input-error-hint.directives';
 import { InputTextMode } from './text-input.model';
 import { TextInputComponent } from './text-input.component';
 
 export default defineDocs(TextInputComponent, {
   args: { mode: InputTextMode.WRITE_ONLY, label: 'First name', help: 'Use your legal name.' },
   formValue: 'Ada',
-  imports: [ReactiveFormsModule, AcmeErrorDirective],
-  content: '<acme-error>Enter a first name.</acme-error>',
+  imports: [ReactiveFormsModule, NnErrorDirective],
+  content: '<nn-error>Enter a first name.</nn-error>',
   examples: [],                     // AOT example components for composite components (the "example" strategy)
-  slots: { 'acme-error, [errorMessage]': 'Error text. It shows when the control is invalid.' },
+  slots: { 'nn-error, [errorMessage]': 'Error text. It shows when the control is invalid.' },
   anatomy: {
     root: '.mat-mdc-form-field',
     groups: {
@@ -987,7 +987,7 @@ export default defineDocs(TextInputComponent, {
       Icons: { note: 'Add icons', args: ['startIcon', 'endIcon'] },
       Help: { note: 'Explain the field', args: ['help', 'hideHelp'] },
     },
-    parts: { Label: 'mat-label', Icons: 'acme-icon', Help: '[aria-label="help"]' },
+    parts: { Label: 'mat-label', Icons: 'nn-icon', Help: '[aria-label="help"]' },
     slots: [
       { name: 'startIcon', part: '.mat-mdc-form-field-icon-prefix', reservable: true, size: 24 },
       { name: 'input', part: 'input' },
@@ -1121,7 +1121,7 @@ Heuristics never guess part selectors. A wrong arrow is worse than an arrow to t
 
 ### 6.4 Part picker (M5, dev mode only)
 
-Hold Alt and click an element in the hero. The shell shows a stable selector for it (prefer `data-part`, then a library class such as `acme-icon`, then a Material class) and a "Copy" button. This makes a sidecar quick to write for a library with no `data-part` attributes, such as the trial library.
+Hold Alt and click an element in the hero. The shell shows a stable selector for it (prefer `data-part`, then a library class such as `nn-icon`, then a Material class) and a "Copy" button. This makes a sidecar quick to write for a library with no `data-part` attributes, such as the trial library.
 
 ### 6.5 The `@anatomy` tag and the docs file
 
@@ -1276,13 +1276,13 @@ More than one library (docs/MULTI-LIBRARY.md 4.3, 13.2). The shell adds the slug
 
 | # | Requirement | Rule | Acceptance test |
 | --- | --- | --- | --- |
-| C1 | Required inputs are always emitted. | Use the required-sample rule (section 5.3). A primitive gets a literal. A non-primitive gets `[x]="x"` and a typed field `protected readonly x!: Type; // Set a value.` in the host (or the sidecar value when there is one). | `acme-dialog-title-bar` (`title`), `acme-tile-button` (`title`, `message`), `acme-menu-item` (`label`), `acme-sort-button` (`options`) compile with no `NG8008`. |
-| C2 | Binding syntax follows the type. | Use the **write type**. A static attribute `x="v"` only when the write type accepts a string and `v` has no `{{`. Otherwise a property binding: `[x]="5"`, `[x]="true"`, `[x]="'a {{ b }}'"`, `[x]="Mode.READ"` (with the enum imported and a `protected readonly Mode = Mode` field). An input with the same name as a selector attribute and no `string` in its type gets `[attr]="true"`. A `booleanAttribute` input may use the bare attribute. | `acme-text-input` with every input changed compiles. `mat-calendar[acmeWeekNumberColumn]` gives `[acmeWeekNumberColumn]="true"`. A value with `{{` stays text. |
-| C3 | `model()` gives two-way binding. | The data has the input `x` and the output `xChange` (`fromModel: 'x'`). The code uses `[(x)]="x"` with `protected readonly x = signal(value)`, not `[x]` plus a separate `(xChange)` handler. | `showEditor` on `acme-text-input` gives `[(showEditor)]="showEditor"`, and it compiles. |
-| C4 | Object and union types never get a free text box. | Control hint by type (section 6.2): `text` only for exactly `string`; `select` for literal unions and enums; `json` for a JSON-safe object type; `none` (no control, no emitted binding unless required) for functions, `TemplateRef`, class instances. | `acme-text-input` `error` (`Info`) and `errorStateMatcher` show no text box. No snippet assigns a string to `TemplateRef`, `SortState` or `EmptyStateData`. |
+| C1 | Required inputs are always emitted. | Use the required-sample rule (section 5.3). A primitive gets a literal. A non-primitive gets `[x]="x"` and a typed field `protected readonly x!: Type; // Set a value.` in the host (or the sidecar value when there is one). | `nn-dialog-title-bar` (`title`), `nn-tile-button` (`title`, `message`), `nn-menu-item` (`label`), `nn-sort-button` (`options`) compile with no `NG8008`. |
+| C2 | Binding syntax follows the type. | Use the **write type**. A static attribute `x="v"` only when the write type accepts a string and `v` has no `{{`. Otherwise a property binding: `[x]="5"`, `[x]="true"`, `[x]="'a {{ b }}'"`, `[x]="Mode.READ"` (with the enum imported and a `protected readonly Mode = Mode` field). An input with the same name as a selector attribute and no `string` in its type gets `[attr]="true"`. A `booleanAttribute` input may use the bare attribute. | `nn-text-input` with every input changed compiles. `mat-calendar[nnWeekNumberColumn]` gives `[nnWeekNumberColumn]="true"`. A value with `{{` stays text. |
+| C3 | `model()` gives two-way binding. | The data has the input `x` and the output `xChange` (`fromModel: 'x'`). The code uses `[(x)]="x"` with `protected readonly x = signal(value)`, not `[x]` plus a separate `(xChange)` handler. | `showEditor` on `nn-text-input` gives `[(showEditor)]="showEditor"`, and it compiles. |
+| C4 | Object and union types never get a free text box. | Control hint by type (section 6.2): `text` only for exactly `string`; `select` for literal unions and enums; `json` for a JSON-safe object type; `none` (no control, no emitted binding unless required) for functions, `TemplateRef`, class instances. | `nn-text-input` `error` (`Info`) and `errorStateMatcher` show no text box. No snippet assigns a string to `TemplateRef`, `SortState` or `EmptyStateData`. |
 | C5 | Imports come only from the public API. | A class is imported from `importName` only when it is exported from the entry file. A non-exported class gets no import line, a warning "Not exported from `<package>`. Apps cannot import it.", and no Copy for the TypeScript tab. A payload or input type is imported from its own module (`TypeRef.imports`), for example `@angular/cdk/stepper`. Never guess from capital letters. | `ColorPickerComponent`, `TimePickerComponent`, `TooltipDirective` show the warning and no import. `StepperSelectionEvent` comes from `@angular/cdk/stepper`. No snippet imports `OutputEmitterRef` from the library. |
 | C6 | Generics are resolved or marked. | A class type parameter `T` is resolved from a bound input that fixes it (its sample or arg type). Otherwise it becomes `unknown` with the comment `// T is generic. Use your type.` | `ButtonToggleGroupComponent<T>`: `onChange(event: unknown)` with the comment; it compiles. |
-| C7 | Directives in projected content are imported. | Parse the content. Match each element and attribute against the selectors of all public entries. Add each match to `imports` and to the import line. A non-public match gets the C5 warning. A CVA component gets `[formControl]="control"`, a `FormControl` field and `ReactiveFormsModule`. | `acme-text-input` with `<acme-error>` content imports `AcmeErrorDirective` and compiles (no `NG8001`). |
+| C7 | Directives in projected content are imported. | Parse the content. Match each element and attribute against the selectors of all public entries. Add each match to `imports` and to the import line. A non-public match gets the C5 warning. A CVA component gets `[formControl]="control"`, a `FormControl` field and `ReactiveFormsModule`. | `nn-text-input` with `<nn-error>` content imports `NnErrorDirective` and compiles (no `NG8001`). |
 | C8 | Every snippet compiles in CI. | A CI job generates every snippet for every public component and directive in two states: default, and every input changed. It compiles them with `ngc`, `strictTemplates: true`, against the library (`paths` to the entry file). `get_usage` output goes through the same job. | 0 failures on the trial library and on both fixtures. The job runs in about one minute. A failure blocks the merge. |
 | C9 | The generated TypeScript is valid text. | Escape `` ` ``, `\` and `${` in an inline template. Make handler names camel case (`on` + output alias, dashes removed). Use `unknown`, never `any`, for payloads. | A content value with a backtick and `${x}` compiles. Output alias `value-change` gives `onValueChange`. |
 
@@ -1421,14 +1421,14 @@ Resources expose `neo-docs://components/{name}`, `neo-docs://types/{name}` and t
 
 - **Where it goes.** The skill is for **consumer apps**, not for the library repo. So neo-docs does not write it into the library's `.claude/skills`. It writes it to `<outDir>/ai/skills/<library-name>/` (the static site offers it as a zip download), and `neo-docs skill --out <dir>` writes it to a folder the library team ships in its own npm package.
 - **How a consumer installs it.** Copy the folder into the app's `.claude/skills/` (or the assistant's skills folder). The docs home page shows the steps and the download link.
-- `SKILL.md` front matter: `name` is lowercase with hyphens (`material-3-components`); `description` is short and holds the "when to use" words (library name, import name, "Angular component", "acme-").
+- `SKILL.md` front matter: `name` is lowercase with hyphens (`material-3-components`); `description` is short and holds the "when to use" words (library name, import name, "Angular component", "nn-").
 - Reference files hold only code that passed the C8 compile job.
 
 **Milestone.** Add **M7: AI access (1–2 weeks)**. Acceptance criteria:
-- `npx @ng-nomads/neo-docs mcp --data <trial data>` answers all seven tools for `acme-text-input`.
+- `npx @ng-nomads/neo-docs mcp --data <trial data>` answers all seven tools for `nn-text-input`.
 - Every `get_usage` result for every public entity compiles (C8).
 - `neo-docs serve` answers MCP over HTTP on `127.0.0.1` and rejects a request with a foreign `Origin`.
-- A generated skill makes an assistant write a correct `acme-text-input` usage without other context.
+- A generated skill makes an assistant write a correct `nn-text-input` usage without other context.
 - The stdio server and the skill files use only the static build output (`data/`). Nothing runs on the static host.
 
 ## 9. Repo layout
@@ -1519,9 +1519,9 @@ Goal: prove the five risky parts. Throwaway code under `spikes/`.
 | Spike | Acceptance |
 | --- | --- |
 | ngtsc metadata | The script loads `@angular/compiler-cli` from the trial repo with `import-meta-resolve` and `await import()` (no `require`). It lists all components and directives of the trial library with inputs (public name, required, isSignal, transform), outputs and `ngContentSelectors`. `TooltipDirective` shows the 7 aliased inputs from `MatTooltip`. Counts match the prototype (143 / 26) except for the known gap. |
-| AOT render | A small Angular 21 app with path mapping to the trial source renders `acme-text-input` with `createComponent`, `setInput` and `outputBinding`. Library styles apply. Outputs reach a log. |
-| JIT projection | In a **production** `ng build` of the same app (`ngJitMode: false`), a host made with `Component({...})(class {})` after `await import('@angular/compiler')` renders `acme-text-input` with a projected `<acme-error>` and `[formControl]`. The error shows when the control is invalid. Record the compiler chunk size (gzip). |
-| Sandboxed preview | The production preview runs in `<iframe sandbox="allow-scripts allow-forms">` on the same host as a test shell. Module scripts, lazy chunks and fonts load with `Access-Control-Allow-Origin: *` (local server and GitHub Pages). The memory-storage shim makes the `acme-text-input` history work in Chrome, Firefox and Safari. A CDK overlay opens. The bridge works with the `event.source` check. `window.parent.document` throws. The meta CSP with `'self'` loads the scripts. The Angular dev server accepts module and live-reload requests with `Origin: null`. |
+| AOT render | A small Angular 21 app with path mapping to the trial source renders `nn-text-input` with `createComponent`, `setInput` and `outputBinding`. Library styles apply. Outputs reach a log. |
+| JIT projection | In a **production** `ng build` of the same app (`ngJitMode: false`), a host made with `Component({...})(class {})` after `await import('@angular/compiler')` renders `nn-text-input` with a projected `<nn-error>` and `[formControl]`. The error shows when the control is invalid. Record the compiler chunk size (gzip). |
+| Sandboxed preview | The production preview runs in `<iframe sandbox="allow-scripts allow-forms">` on the same host as a test shell. Module scripts, lazy chunks and fonts load with `Access-Control-Allow-Origin: *` (local server and GitHub Pages). The memory-storage shim makes the `nn-text-input` history work in Chrome, Firefox and Safari. A CDK overlay opens. The bridge works with the `event.source` check. `window.parent.document` throws. The meta CSP with `'self'` loads the scripts. The Angular dev server accepts module and live-reload requests with `Origin: null`. |
 | Anatomy engine | `mountAnatomy` from the addon source runs in that app with `storyRoot: '#neo-docs-root'`, draws notes and arrows, and its controls change the inputs. |
 
 Risks: the ngtsc entry points differ from the candidates (mitigation: the syntactic reader plus `.d.ts` declaration reading becomes primary; the spike measures the gap). JIT fails with AOT partial-compiled code (mitigation: the nodes strategy is already the default; sidecar `example` components compiled AOT cover composite components). A browser blocks the sandbox setup (mitigation: `isolation: 'origin'`).
@@ -1541,9 +1541,9 @@ Acceptance:
 Validate on the trial library:
 
 - Every component and directive reachable from `public-api.ts` has a file. Other classes are `internal`.
-- `text-input.json` has 32 bindable inputs (31 + `showEditor`), 6 outputs, 1 slot (`acme-error, [errorMessage]`), `forms: ['cva', 'validator']`, the `mode` default `InputTextMode.WRITE_ONLY` with 5 options, and categories from the story.
+- `text-input.json` has 32 bindable inputs (31 + `showEditor`), 6 outputs, 1 slot (`nn-error, [errorMessage]`), `forms: ['cva', 'validator']`, the `mode` default `InputTextMode.WRITE_ONLY` with 5 options, and categories from the story.
 - `TooltipDirective` has its aliased inherited inputs.
-- The stepper `linear` input has a `booleanAttribute` transform and a write type. `acme-stepper` reports its two content queries. `acme-button` badge size has the options of the `BadgeSize` it imports.
+- The stepper `linear` input has a `booleanAttribute` transform and a write type. `nn-stepper` reports its two content queries. `nn-button` badge size has the options of the `BadgeSize` it imports.
 - The `.md` count is re-counted and section 1 is updated to one number.
 - All `*.adr.md` attach to their component with the tab "Decisions". `IMPLEMENTATION_PLAN.md` is excluded. `migration-guide.md` attaches to empty-state.
 - Hand-check 10 components against their source and against Compodoc `documentation.json`. Every difference is a neo-docs fix or a documented Compodoc error.
@@ -1558,7 +1558,7 @@ Deliver: `ui` app with the header, search, navigation tree, component pages (tit
 Acceptance:
 
 - `neo-docs build` output works from `npx serve` at `/` and under `/docs/`. A deep link reload works with no host config.
-- Search finds `text-input` from "text", "acme-text", "valueAccepted" and "revert invalid". The first result shows in < 50 ms.
+- Search finds `text-input` from "text", "nn-text", "valueAccepted" and "revert invalid". The first result shows in < 50 ms.
 - Lighthouse accessibility ≥ 95. Keyboard-only use reaches search, the tree, tabs and tables.
 - Every shell page has the CSP `<meta>` tag (section 5.7) and shows no CSP error in the console. Markdown is shown with Angular's sanitizer on; heading ids and shiki classes survive it.
 - Shell initial JS ≤ 300 KB gzip.
@@ -1582,7 +1582,7 @@ Acceptance:
 Validate on the trial library:
 
 - At least 90% of the public components render with no sidecar. List the rest with reasons.
-- Write sidecars (in the trial folder) for `acme-text-input`, the button and the card. Their notes point at real parts. The look matches the Storybook anatomy addon screenshots.
+- Write sidecars (in the trial folder) for `nn-text-input`, the button and the card. Their notes point at real parts. The look matches the Storybook anatomy addon screenshots.
 - The library theme (brand primary) shows inside the preview. The azure shell theme does not leak into it.
 
 Risks: components that need app providers (overlays, dialogs, the icon registry). Mitigation: `preview.providers`, plus a per-sidecar `providers` field. The CDK overlay container sits inside the iframe, so overlays work.
@@ -1601,7 +1601,7 @@ Acceptance:
 - The template lint gives a clear editor error for every case in a test list (`<script>`, `onerror`, `javascript:` URLs, `[innerHTML]`). It is tested as a lint, not as a security control.
 - A shared link reproduces the state after one "Run shared code" click. A shared link that uses a library HTML directive (for example the style-inner-html directive) with a script payload cannot reach the shell DOM, storage or cookies, in both `jit` modes.
 
-Validate on the trial library: `acme-text-input` with `<acme-error>` content and the `required` input on shows the error after blur, and `valueAccepted` shows in the log in READ_WRITE mode. A tab group with projected tab items works: through a sidecar example component by default, and through the template strategy with `playground.jit: true`. The dialog and the overlay card open inside the preview.
+Validate on the trial library: `nn-text-input` with `<nn-error>` content and the `required` input on shows the error after blur, and `valueAccepted` shows in the log in READ_WRITE mode. A tab group with projected tab items works: through a sidecar example component by default, and through the template strategy with `playground.jit: true`. The dialog and the overlay card open inside the preview.
 
 ### M5: Docs depth, search and themes (2 weeks)
 

@@ -7,7 +7,7 @@ import { isMultiLibrary } from '../core/site-scope.js';
 
 /**
  * Where to import the entry from, when it is worth a line (docs/MULTI-LIBRARY.md 7.1): a secondary
- * entry point (`@acme/ui-core/icons`), every entry on a site with more than one library, and the
+ * entry point (`@ng-nomads/ui-core/icons`), every entry on a site with more than one library, and the
  * other entry points or libraries that export it too ("Also exported from").
  *
  * @param {Entry} entry

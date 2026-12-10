@@ -57,6 +57,6 @@ test('form A with an Nx-style entry file (src/index.ts) gives a public API', () 
   const result = extractLibrary({ repoRoot: trial.libraryRoot, library: charts, packageJson: { name: charts.name, version: charts.version } });
   assert.deepStrictEqual(result.gaps, []);
   assert.deepStrictEqual(result.entries.map((entry) => [entry.className, entry.isPublic, entry.importFrom]).sort(), [
-    ['AxisLabelComponent', true, '@acme/ui-charts'], ['BadgeComponent', true, '@acme/ui-charts'], ['LegendComponent', true, '@acme/ui-charts'],
+    ['AxisLabelComponent', true, '@ng-nomads/ui-charts'], ['BadgeComponent', true, '@ng-nomads/ui-charts'], ['LegendComponent', true, '@ng-nomads/ui-charts'],
   ]);
 });

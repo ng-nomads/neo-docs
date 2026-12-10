@@ -34,7 +34,7 @@ test('every declaration gets its kind and a <kind>:<slug> id', () => {
     Size: 'enum', Owner: 'class', makeRow: 'function', ROW_LIMIT: 'constant',
   });
   assert.ok(byId.has('service:row') && byId.has('guard:row') && byId.has('token:row-token') && byId.has('component:fx-row'));
-  assert.strictEqual(kebabCase('ACMEButtonNav'), 'acme-button-nav');
+  assert.strictEqual(kebabCase('NNButtonNav'), 'nn-button-nav');
   assert.strictEqual(kebabCase('DATE_PICKER_SIZE'), 'date-picker-size');
 });
 

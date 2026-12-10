@@ -43,7 +43,7 @@ for (const workspace of ['angular-cli', 'nx', 'workspaces']) {
 
 test('angular-cli: the angular.json prefix, and dependsOn from package.json', () => {
   const found = detectLibraries(path.join(FIXTURES, 'angular-cli'));
-  assert.deepStrictEqual(found.libraries.map((library) => library.selectorPrefix), ['acme', 'acme', 'acme']);
+  assert.deepStrictEqual(found.libraries.map((library) => library.selectorPrefix), ['nn', 'nn', 'nn']);
   assert.deepStrictEqual(found.libraries.find((library) => library.slug === 'ui-forms').dependsOn, ['ui-core']);
 });
 
@@ -59,8 +59,8 @@ test('a file belongs to the entry point with the longest folder', () => {
   const library = { slug: 'ui-core' };
   const root = path.join(os.tmpdir(), 'ui-core');
   const owner = createFileOwner([
-    { importPath: '@acme/ui-core', subPath: '', folder: root, library },
-    { importPath: '@acme/ui-core/icons', subPath: 'icons', folder: path.join(root, 'icons'), library },
+    { importPath: '@ng-nomads/ui-core', subPath: '', folder: root, library },
+    { importPath: '@ng-nomads/ui-core/icons', subPath: 'icons', folder: path.join(root, 'icons'), library },
   ]);
   assert.strictEqual(owner.ownerOf(path.join(root, 'icons/src/lib/icon.ts')).subPath, 'icons');
   assert.strictEqual(owner.ownerOf(path.join(root, 'src/lib/button.ts')).subPath, '');
@@ -68,8 +68,8 @@ test('a file belongs to the entry point with the longest folder', () => {
 });
 
 test('slugs: the last part of the name; the full name when two collide; reserved and wrong slugs are reported', () => {
-  const libraries = assignSlugs([{ name: '@acme/core' }, { name: '@other/core' }, { name: '@acme/ui-forms' }]);
-  assert.deepStrictEqual(libraries.map((library) => library.slug), ['acme-core', 'other-core', 'ui-forms']);
+  const libraries = assignSlugs([{ name: '@ng-nomads/core' }, { name: '@other/core' }, { name: '@ng-nomads/ui-forms' }]);
+  assert.deepStrictEqual(libraries.map((library) => library.slug), ['ng-nomads-core', 'other-core', 'ui-forms']);
   assert.match(slugProblem('guides'), /route name/);
   assert.match(slugProblem('UI_Core'), /a-z, 0-9/);
   assert.strictEqual(slugProblem('ui-core'), null);

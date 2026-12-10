@@ -3,7 +3,7 @@
  *
  *   "components": {
  *     "include": ["**"],                    // default: everything in the library source folder
- *     "exclude": ["**\/internal/**", "TooltipDirective", "acme-debug-*"],
+ *     "exclude": ["**\/internal/**", "TooltipDirective", "nn-debug-*"],
  *     "publicOnly": false                   // true: only classes exported from the public API file
  *   }
  *

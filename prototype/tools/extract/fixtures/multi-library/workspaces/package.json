@@ -1,1 +1,1 @@
-{ "name": "acme-packages", "private": true, "workspaces": ["packages/*", "apps/*"] }
+{ "name": "nn-packages", "private": true, "workspaces": ["packages/*", "apps/*"] }

@@ -1,31 +1,31 @@
-/* The theme of @acme/ui-core (package.json exports "./styles"). Apps and the other libraries use it. */
+/* The theme of @ng-nomads/ui-core (package.json exports "./styles"). Apps and the other libraries use it. */
 :root {
-  --acme-accent: #3557d4;
-  --acme-on-accent: #fff;
-  --acme-neutral: #e7e9f0;
-  --acme-danger: #c62828;
+  --nn-accent: #3557d4;
+  --nn-on-accent: #fff;
+  --nn-neutral: #e7e9f0;
+  --nn-danger: #c62828;
 }
 
-acme-button button {
+nn-button button {
   padding: 6px 14px;
   border: 0;
   border-radius: 8px;
-  background: var(--acme-neutral);
+  background: var(--nn-neutral);
   font: 500 14px/20px system-ui, sans-serif;
 }
 
-acme-button button.accent { background: var(--acme-accent); color: var(--acme-on-accent); }
-acme-button button.danger { background: var(--acme-danger); color: #fff; }
+nn-button button.accent { background: var(--nn-accent); color: var(--nn-on-accent); }
+nn-button button.danger { background: var(--nn-danger); color: #fff; }
 
-acme-badge span {
+nn-badge span {
   display: inline-block;
   min-width: 20px;
   padding: 2px 6px;
   border-radius: 10px;
-  background: var(--acme-accent);
-  color: var(--acme-on-accent);
+  background: var(--nn-accent);
+  color: var(--nn-on-accent);
   font: 600 12px/16px system-ui, sans-serif;
   text-align: center;
 }
 
-acme-icon i::before { content: attr(data-icon); font: 12px/1 ui-monospace, monospace; }
+nn-icon i::before { content: attr(data-icon); font: 12px/1 ui-monospace, monospace; }

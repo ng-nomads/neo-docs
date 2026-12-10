@@ -1,7 +1,7 @@
 /*
  * Turns a name in the source into the id of a graph node, with the type checker:
  *   - a library declaration in the inventory gives its entity id (`service:field-history`);
- *   - a declaration of another documented library gives its site id (`ui-core/component:acme-button`,
+ *   - a declaration of another documented library gives its site id (`ui-core/component:nn-button`,
  *     docs/MULTI-LIBRARY.md 5.4), with `foreign` (its found declaration) for the template step;
  *   - a package declaration gives an external node `external:<module>#<Name>`; the module is the
  *     import path the library uses (`@angular/material/button`), else the package folder;

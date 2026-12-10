@@ -13,14 +13,14 @@ const FOLDERS = {
   '/lib/src/lib/tooltip': ['tooltip.directive.ts', 'tooltip.component.ts', 'tooltip.directive.spec.ts'],
 };
 const ENTRIES = [
-  { id: 'acme-button', path: 'buttons/button/button.component.ts' },
-  { id: 'acme-tooltip', path: 'tooltip/tooltip.component.ts' },
-  { id: 'acmeTooltip', path: 'tooltip/tooltip.directive.ts' },
+  { id: 'nn-button', path: 'buttons/button/button.component.ts' },
+  { id: 'nn-tooltip', path: 'tooltip/tooltip.component.ts' },
+  { id: 'nnTooltip', path: 'tooltip/tooltip.directive.ts' },
 ];
 const MAP = mapComponents(ENTRIES, { libraryRoot: '/lib', sourceDir: '/lib/src/lib', list: (folder) => FOLDERS[folder] || [] });
 
 test('own files are the .ts, .html and .scss next to the entry; specs apart; no stories or docs', () => {
-  assert.deepStrictEqual(MAP.get('acme-button'), {
+  assert.deepStrictEqual(MAP.get('nn-button'), {
     folder: 'src/lib/buttons/button',
     ownFiles: ['src/lib/buttons/button/button.component.html', 'src/lib/buttons/button/button.component.scss', 'src/lib/buttons/button/button.component.ts'],
     specFiles: ['src/lib/buttons/button/button.component.spec.ts'],
@@ -30,16 +30,16 @@ test('own files are the .ts, .html and .scss next to the entry; specs apart; no 
 test('a folder of many entries gives each entry only its own base name', () => {
   const files = { 'src/lib/directives': ['error.directive.ts', 'error.directive.spec.ts', 'hint.directive.ts', 'index.ts'] };
   const map = mapComponents(
-    [{ id: 'acme-error', path: 'directives/error.directive.ts' }, { id: 'acme-hint', path: 'directives/hint.directive.ts' }],
+    [{ id: 'nn-error', path: 'directives/error.directive.ts' }, { id: 'nn-hint', path: 'directives/hint.directive.ts' }],
     { libraryRoot: '/repo', sourceDir: '/repo/src/lib', list: (folder) => files[folder.replace('/repo/', '')] || [] },
   );
-  assert.deepStrictEqual(map.get('acme-error').ownFiles, ['src/lib/directives/error.directive.ts']);
-  assert.deepStrictEqual(map.get('acme-error').specFiles, ['src/lib/directives/error.directive.spec.ts']);
-  assert.deepStrictEqual(map.get('acme-hint'), { folder: 'src/lib/directives', ownFiles: ['src/lib/directives/hint.directive.ts'], specFiles: [] });
+  assert.deepStrictEqual(map.get('nn-error').ownFiles, ['src/lib/directives/error.directive.ts']);
+  assert.deepStrictEqual(map.get('nn-error').specFiles, ['src/lib/directives/error.directive.spec.ts']);
+  assert.deepStrictEqual(map.get('nn-hint'), { folder: 'src/lib/directives', ownFiles: ['src/lib/directives/hint.directive.ts'], specFiles: [] });
 });
 
 test('two entries in one folder share the files', () => {
-  assert.deepStrictEqual(entriesOfFile('src/lib/tooltip/tooltip.directive.spec.ts', MAP), ['acme-tooltip', 'acmeTooltip']);
+  assert.deepStrictEqual(entriesOfFile('src/lib/tooltip/tooltip.directive.spec.ts', MAP), ['nn-tooltip', 'nnTooltip']);
   assert.deepStrictEqual(entriesOfFile('src/lib/buttons/button/button.md', MAP), []);
 });
 
@@ -63,7 +63,7 @@ const RESULTS = {
 };
 
 test('the summary counts only the files of the entry', () => {
-  const quality = summarizeEntry(MAP.get('acme-button'), RESULTS);
+  const quality = summarizeEntry(MAP.get('nn-button'), RESULTS);
   assert.deepStrictEqual(quality.summary, {
     lint: { errors: 1, warnings: 1 },
     tests: { passed: 1, failed: 1, skipped: 1 },
@@ -74,8 +74,8 @@ test('the summary counts only the files of the entry', () => {
 });
 
 test('an entry with no spec says "no tests"; no results at all gives no quality; a missing part is left out', () => {
-  assert.deepStrictEqual(summarizeEntry(MAP.get('acme-tooltip'), RESULTS).summary, { tests: { passed: 0, failed: 0, skipped: 0 } });
-  assert.strictEqual(summarizeEntry(MAP.get('acme-tooltip'), { lint: RESULTS.lint, tests: null, coverage: RESULTS.coverage }), null);
-  const lintOnly = summarizeEntry(MAP.get('acme-button'), { lint: RESULTS.lint, tests: null, coverage: null });
+  assert.deepStrictEqual(summarizeEntry(MAP.get('nn-tooltip'), RESULTS).summary, { tests: { passed: 0, failed: 0, skipped: 0 } });
+  assert.strictEqual(summarizeEntry(MAP.get('nn-tooltip'), { lint: RESULTS.lint, tests: null, coverage: RESULTS.coverage }), null);
+  const lintOnly = summarizeEntry(MAP.get('nn-button'), { lint: RESULTS.lint, tests: null, coverage: null });
   assert.deepStrictEqual(Object.keys(lintOnly.summary), ['lint']);
 });

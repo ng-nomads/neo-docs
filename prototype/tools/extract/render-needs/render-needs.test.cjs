@@ -71,9 +71,9 @@ test('story args: meta args, then Playground args; unknown names, bad options an
 });
 
 test('selectors: parse and find in a template', () => {
-  assert.deepStrictEqual(parseSelector('mat-calendar[acmeWeek], [x]'), [{ tag: 'mat-calendar', attributes: ['acmeWeek'] }, { tag: null, attributes: ['x'] }]);
-  assert.ok(usesSelector('<mat-calendar\n  [acmeWeek]="on" />', 'mat-calendar[acmeWeek]'));
+  assert.deepStrictEqual(parseSelector('mat-calendar[nnWeek], [x]'), [{ tag: 'mat-calendar', attributes: ['nnWeek'] }, { tag: null, attributes: ['x'] }]);
+  assert.ok(usesSelector('<mat-calendar\n  [nnWeek]="on" />', 'mat-calendar[nnWeek]'));
   assert.ok(usesSelector('<ng-template fixtureRow let-row>', 'ng-template[fixtureRow]'));
-  assert.ok(!usesSelector('<mat-calendar acmeWeekly>', 'mat-calendar[acmeWeek]'));
-  assert.ok(!usesSelector('<acme-tab-items>', 'acme-tab-item'));
+  assert.ok(!usesSelector('<mat-calendar nnWeekly>', 'mat-calendar[nnWeek]'));
+  assert.ok(!usesSelector('<nn-tab-items>', 'nn-tab-item'));
 });

@@ -6,7 +6,7 @@
  *   - bound member `[mode]="mode"`          -> the literal the ts block or a json block gives `mode`;
  *     `Enum.KEY` gives KEY when the input type is that enum.
  * Other bindings (form controls, outputs, expressions) are not sample values; they are skipped.
- * Content that is plain text (`<acme-button>Save</acme-button>`) is kept as the sample content.
+ * Content that is plain text (`<nn-button>Save</nn-button>`) is kept as the sample content.
  */
 
 /** The only root element of a template, or null. Whitespace text does not count. */

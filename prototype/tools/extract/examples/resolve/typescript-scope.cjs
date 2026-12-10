@@ -9,7 +9,7 @@
  *   - a library class that is not exported                     -> error "X is not exported from <pkg>";
  *   - else                                                     -> error "unknown identifier".
  * Symbol table, first one wins: CODE_PACKAGES (Angular core, forms, common, http, rxjs), then the library
- * public API: every entry point, each name with its own import path (`acmeIconRpa` -> `<package>/icons`).
+ * public API: every entry point, each name with its own import path (`nnIconRpa` -> `<package>/icons`).
  */
 const path = require('path');
 const { CODE_PACKAGES } = require('./built-in-table.cjs');

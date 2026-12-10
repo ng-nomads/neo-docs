@@ -8,7 +8,7 @@ import { esc } from '../core/dom.js';
 import { BY_ID, displayName, state } from '../core/library-state.js';
 import { SITE } from '../core/site-config.js';
 
-/** The selector without the library prefix: "acme-button" -> "button". */
+/** The selector without the library prefix: "nn-button" -> "button". */
 const shortSelector = (selector) => (selector.startsWith(SITE.selectorPrefix) ? selector.slice(SITE.selectorPrefix.length) : selector);
 
 /**

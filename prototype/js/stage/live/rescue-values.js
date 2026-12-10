@@ -46,7 +46,7 @@ function rescueValueOf(input, value, status) {
   return status === 'empty' ? openValueOf(input, value) : undefined;
 }
 
-/** "[start]" -> `<div start>Start</div>`; "acme-x" -> `<acme-x>X</acme-x>`; the default slot -> text. */
+/** "[start]" -> `<div start>Start</div>`; "nn-x" -> `<nn-x>X</nn-x>`; the default slot -> text. */
 function slotContent(select) {
   const first = (select || '').split(',')[0].trim();
   if (!first) return 'Sample content';

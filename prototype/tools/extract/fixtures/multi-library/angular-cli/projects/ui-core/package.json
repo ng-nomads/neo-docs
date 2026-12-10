@@ -1,5 +1,5 @@
 {
-  "name": "@acme/ui-core",
+  "name": "@ng-nomads/ui-core",
   "version": "1.2.0",
   "peerDependencies": { "@angular/core": ">=20.0.0" },
   "exports": {

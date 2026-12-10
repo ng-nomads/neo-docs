@@ -1,7 +1,7 @@
 /*
  * Finds the named types inside a type and the module each one is imported from.
  * A library type is importable only when an entry point exports it; the import path is that entry
- * point (`@acme/ui-core/icons`), also for a type of another documented library. An external type uses the module
+ * point (`@ng-nomads/ui-core/icons`), also for a type of another documented library. An external type uses the module
  * the library itself imports it from (for example `@angular/cdk/stepper`), never the library.
  */
 const { resolveAlias } = require('../program/read-public-api.cjs');

@@ -33,7 +33,7 @@ neo-docs writes its work files to `.neo-docs/`. The folder ignores itself, and i
 
 ## Config
 
-One file, `neo-docs.config.json`. This example documents one library:
+One file, `neo-docs.config.json`. This example documents one library. The names in it, such as `@ng-nomads/ui-kit`, are placeholders for your own library:
 
 ```json
 {
@@ -41,14 +41,14 @@ One file, `neo-docs.config.json`. This example documents one library:
     "root": "../my-library",
     "entry": "projects/ui-kit/src/public-api.ts",
     "sourceDir": "projects/ui-kit/src/lib",
-    "importName": "@acme/ui-kit"
+    "importName": "@ng-nomads/ui-kit"
   },
   "components": { "include": ["**"], "publicOnly": true },
   "site": { "theme": { "mode": "auto", "preset": "azure" } }
 }
 ```
 
-Paths are relative to the config file. The component selectors can use any prefix, for example `acme-button` and `acme-text-input`. All options are in [docs/PLAN.md](docs/PLAN.md).
+Paths are relative to the config file. The component selectors can use any prefix, for example `nn-button` and `nn-text-input`. All options are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Commands
 

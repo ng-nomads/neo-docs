@@ -34,8 +34,8 @@ test('toggleLibrary goes back to the default (an empty filter) for the library o
 });
 
 test('entryPointOptions shows the filter only when a library has more than one entry point', () => {
-  const one = [{ importFrom: '@acme/ui-core' }, { importFrom: '@acme/ui-forms', library: 'ui-forms' }];
+  const one = [{ importFrom: '@ng-nomads/ui-core' }, { importFrom: '@ng-nomads/ui-forms', library: 'ui-forms' }];
   assert.deepEqual(entryPointOptions(one, 'ui-core'), []);
-  const two = [...one, { importFrom: '@acme/ui-core/icons' }, { className: 'NoImport' }];
-  assert.deepEqual(entryPointOptions(two, 'ui-core'), ['@acme/ui-core', '@acme/ui-core/icons', '@acme/ui-forms']);
+  const two = [...one, { importFrom: '@ng-nomads/ui-core/icons' }, { className: 'NoImport' }];
+  assert.deepEqual(entryPointOptions(two, 'ui-core'), ['@ng-nomads/ui-core', '@ng-nomads/ui-core/icons', '@ng-nomads/ui-forms']);
 });

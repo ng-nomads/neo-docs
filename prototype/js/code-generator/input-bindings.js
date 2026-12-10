@@ -99,8 +99,8 @@ export function bindInput(usage, entry, input, value) {
 }
 
 /**
- * The selector as a tag. `[acmeFoo]` becomes `<div acmeFoo>`; `mat-calendar[acmeFoo]` becomes
- * `<mat-calendar acmeFoo>` and the host element is imported from SITE.externalElements.
+ * The selector as a tag. `[nnFoo]` becomes `<div nnFoo>`; `mat-calendar[nnFoo]` becomes
+ * `<mat-calendar nnFoo>` and the host element is imported from SITE.externalElements.
  *
  * @param {Entry} entry
  * @returns {{ tag: string, attribute: string | null }}

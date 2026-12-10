@@ -10,7 +10,7 @@ const { libraryKeys } = require('./build-cache.cjs');
 const site = {
   schemaVersion: '0.6.0',
   libraries: ['ui-core', 'ui-forms'].map((slug) => ({
-    slug, name: `@acme/${slug}`, version: '1.0.0', title: slug, stats: { guides: 1 }, preview: 'preview/',
+    slug, name: `@ng-nomads/${slug}`, version: '1.0.0', title: slug, stats: { guides: 1 }, preview: 'preview/',
     files: { library: `libraries/${slug}/library.js`, inventory: `libraries/${slug}/inventory.js`, guides: `libraries/${slug}/guides.js` },
   })),
   guides: { count: 2, file: 'guides.js' },
@@ -20,7 +20,7 @@ test('a split site has its own library and relative links to the others', () => 
   const index = splitIndexOf(site, 'ui-forms', 3);
   assert.strictEqual(index.split, true);
   assert.deepStrictEqual(index.libraries.map((library) => [library.slug, library.files.library, library.preview]), [['ui-forms', 'library.js', 'preview/']]);
-  assert.deepStrictEqual(index.otherLibraries, [{ slug: 'ui-core', name: '@acme/ui-core', version: '1.0.0', title: 'ui-core', url: '../ui-core/' }]);
+  assert.deepStrictEqual(index.otherLibraries, [{ slug: 'ui-core', name: '@ng-nomads/ui-core', version: '1.0.0', title: 'ui-core', url: '../ui-core/' }]);
   assert.deepStrictEqual(index.guides, { count: 1, file: 'guides.js' });
 });
 

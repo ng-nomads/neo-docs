@@ -43,7 +43,7 @@ test('words: acronyms, names with spaces and names in capitals', () => {
 test('guideGroup: root, folders in words, hyphens kept in names with spaces', () => {
   assert.deepStrictEqual(guideGroup('README.md'), ['Overview']);
   assert.deepStrictEqual(guideGroup('docs/a.md'), ['Docs']);
-  assert.deepStrictEqual(guideGroup('docs/ADR/ACME Auto Complete Multiple/ADR.md'), ['Docs', 'ADR', 'ACME Auto Complete Multiple']);
+  assert.deepStrictEqual(guideGroup('docs/ADR/NN Auto Complete Multiple/ADR.md'), ['Docs', 'ADR', 'NN Auto Complete Multiple']);
   assert.deepStrictEqual(guideGroup('docs/Focus-Only Styling/x.md'), ['Docs', 'Focus-Only Styling']);
   assert.deepStrictEqual(guideGroup('{config}/architecture/x.md'), ['Architecture']);
 });

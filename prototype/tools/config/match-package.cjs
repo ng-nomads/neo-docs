@@ -1,6 +1,6 @@
 /*
  * `libraries.include`, `exclude` and `order` (docs/MULTI-LIBRARY.md 3.1): each pattern matches a
- * package name; `*` is a wildcard (it also crosses "/", so `@acme/*` matches `@acme/ui-core`).
+ * package name; `*` is a wildcard (it also crosses "/", so `@ng-nomads/*` matches `@ng-nomads/ui-core`).
  * Exclude wins over include. A pattern that matches no detected library is a warning, so a typo
  * is not silent.
  */

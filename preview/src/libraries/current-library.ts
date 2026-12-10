@@ -1,7 +1,7 @@
 /**
  * The library of this frame, in a preview of more than one library (docs/MULTI-LIBRARY.md 6.2).
  * The shell opens `preview/index.html?lib=<slug>&entry=<class name or local id>`. With no `lib`, the
- * slug of a site id (`?entry=ui-core/acme-button`) is used, else the default library (the first one).
+ * slug of a site id (`?entry=ui-core/nn-button`) is used, else the default library (the first one).
  * Only the generated files of a multi-library preview import this file (preview/tools/profiles/), so a
  * one-library preview does not change.
  */

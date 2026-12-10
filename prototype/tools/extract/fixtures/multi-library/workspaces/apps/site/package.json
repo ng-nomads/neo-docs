@@ -1,1 +1,1 @@
-{ "name": "acme-site", "private": true, "dependencies": { "@acme/pkg-table": "workspace:*" } }
+{ "name": "nn-site", "private": true, "dependencies": { "@ng-nomads/pkg-table": "workspace:*" } }

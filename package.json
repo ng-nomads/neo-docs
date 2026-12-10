@@ -1,6 +1,6 @@
 {
   "name": "@ng-nomads/neo-docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A docs site generator for Angular libraries: API data, an anatomy stage with the live component, examples, a playground and an AI connection.",
   "keywords": [
     "angular",

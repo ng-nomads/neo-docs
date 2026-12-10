@@ -1,1 +1,1 @@
-{ "name": "@acme/pkg-table", "version": "1.0.0", "dependencies": { "@acme/pkg-core": "workspace:*" } }
+{ "name": "@ng-nomads/pkg-table", "version": "1.0.0", "dependencies": { "@ng-nomads/pkg-core": "workspace:*" } }

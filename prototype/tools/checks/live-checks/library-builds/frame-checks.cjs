@@ -25,8 +25,8 @@ async function openFrame(page, base, previewPath, query) {
     return {
       status: document.body.dataset.status,
       library: document.documentElement.dataset.neoLibrary || '',
-      surface: root.getPropertyValue('--acme-chart-surface').trim(),
-      accent: root.getPropertyValue('--acme-accent').trim(),
+      surface: root.getPropertyValue('--nn-chart-surface').trim(),
+      accent: root.getPropertyValue('--nn-accent').trim(),
       styles: [...document.querySelectorAll('link[rel=stylesheet]')].map((link) => link.getAttribute('href')),
       tags: stage ? [...stage.querySelectorAll('*')].map((element) => element.localName) : [],
     };
@@ -40,17 +40,17 @@ async function openFrame(page, base, previewPath, query) {
  */
 async function checkFrames(page, base, previewPath, report, label) {
   const core = await openFrame(page, base, previewPath, 'lib=ui-core&entry=ButtonComponent');
-  report.check(`${label}: a ui-core frame renders acme-button with the ui-core theme and no ui-charts theme`, core.status === 'ok' && core.tags.includes('acme-button') && core.accent === '#3557d4' && !core.surface, JSON.stringify(core));
+  report.check(`${label}: a ui-core frame renders nn-button with the ui-core theme and no ui-charts theme`, core.status === 'ok' && core.tags.includes('nn-button') && core.accent === '#3557d4' && !core.surface, JSON.stringify(core));
   report.check(`${label}: the library style bundle is a hashed file`, core.styles.some((href) => /^lib-ui-core\.[0-9a-f]{10}\.css$/.test(href)), core.styles.join(' '));
   const charts = await openFrame(page, base, previewPath, 'lib=ui-charts&entry=LegendComponent');
-  report.check(`${label}: a ui-charts frame has its dark theme (--acme-chart-surface)`, charts.library === 'ui-charts' && charts.surface === '#101820' && !charts.accent, JSON.stringify(charts));
+  report.check(`${label}: a ui-charts frame has its dark theme (--nn-chart-surface)`, charts.library === 'ui-charts' && charts.surface === '#101820' && !charts.accent, JSON.stringify(charts));
   const forms = await openFrame(page, base, previewPath, 'lib=ui-forms&entry=TextFieldComponent');
-  report.check(`${label}: the ui-forms text field renders the ui-core button, with the ui-core theme (dependsOn)`, forms.status === 'ok' && forms.tags.includes('acme-button') && forms.accent === '#3557d4' && !forms.surface, JSON.stringify(forms.tags));
+  report.check(`${label}: the ui-forms text field renders the ui-core button, with the ui-core theme (dependsOn)`, forms.status === 'ok' && forms.tags.includes('nn-button') && forms.accent === '#3557d4' && !forms.surface, JSON.stringify(forms.tags));
   const coreBadge = await openFrame(page, base, previewPath, 'lib=ui-core&entry=BadgeComponent');
   const chartBadge = await openFrame(page, base, previewPath, 'lib=ui-charts&entry=BadgeComponent');
-  report.check(`${label}: both BadgeComponent classes render their own component`, coreBadge.tags.includes('acme-badge') && chartBadge.tags.includes('acme-chart-badge'), `${coreBadge.tags[0]} / ${chartBadge.tags[0]}`);
+  report.check(`${label}: both BadgeComponent classes render their own component`, coreBadge.tags.includes('nn-badge') && chartBadge.tags.includes('nn-chart-badge'), `${coreBadge.tags[0]} / ${chartBadge.tags[0]}`);
   const fallback = await openFrame(page, base, previewPath, 'entry=ButtonComponent');
-  report.check(`${label}: with no ?lib the frame shows the default library`, fallback.library === 'ui-core' && fallback.tags.includes('acme-button'), fallback.library);
+  report.check(`${label}: with no ?lib the frame shows the default library`, fallback.library === 'ui-core' && fallback.tags.includes('nn-button'), fallback.library);
 }
 
 module.exports = { openFrame, checkFrames, writeHostPage };

@@ -51,7 +51,7 @@
 .lib-also a:hover, .lib-also a:focus-visible { background: var(--surface-2); }
 .lib-also-count { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
-/* The phone sheet row: "Library  @acme/ui-core v1.2.0", then the same list inline. */
+/* The phone sheet row: "Library  @ng-nomads/ui-core v1.2.0", then the same list inline. */
 .lib-sheet { display: none; }
 
 /* The libraries home and the all-libraries dashboard. */

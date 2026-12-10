@@ -10,9 +10,9 @@ const { readComponentRules, filterComponents, globToRegExp } = require('./compon
 const LIB = '/lib/src/lib';
 const classOf = (className, selector, file) => ({ className, metadata: { selector }, file: `${LIB}/${file}` });
 const CLASSES = [
-  classOf('ButtonComponent', 'acme-button', 'buttons/button/button.component.ts'),
-  classOf('DebugPanelComponent', 'acme-debug-panel', 'internal/debug/debug-panel.component.ts'),
-  classOf('TooltipDirective', '[acmeTooltip]', 'tooltip/tooltip.directive.ts'),
+  classOf('ButtonComponent', 'nn-button', 'buttons/button/button.component.ts'),
+  classOf('DebugPanelComponent', 'nn-debug-panel', 'internal/debug/debug-panel.component.ts'),
+  classOf('TooltipDirective', '[nnTooltip]', 'tooltip/tooltip.directive.ts'),
 ];
 const run = (components, exported = ['ButtonComponent']) => filterComponents(CLASSES, {
   rules: readComponentRules({ components }),
@@ -28,7 +28,7 @@ test('no config keeps every class', () => {
 test('exclude by folder glob, class name and selector wildcard', () => {
   assert.deepStrictEqual(names(run({ exclude: ['**/internal/**'] })), ['ButtonComponent', 'TooltipDirective']);
   assert.deepStrictEqual(names(run({ exclude: ['TooltipDirective'] })), ['ButtonComponent', 'DebugPanelComponent']);
-  assert.deepStrictEqual(names(run({ exclude: ['acme-debug-*'] })), ['ButtonComponent', 'TooltipDirective']);
+  assert.deepStrictEqual(names(run({ exclude: ['nn-debug-*'] })), ['ButtonComponent', 'TooltipDirective']);
 });
 
 test('include narrows, exclude wins over include', () => {

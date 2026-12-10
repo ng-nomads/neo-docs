@@ -97,6 +97,6 @@ export function buildUsage(entry, options = {}) {
   const external = SITE.externalElements[host.tag];
   if (external) usage.addComponent(external.name, external.module);
   findContentEntries(entry, content).forEach((match) => importEntry(usage, match, options));
-  // A bound `[acmeFoo]` also matches the selector, so the bare attribute shows only when it is not bound.
+  // A bound `[nnFoo]` also matches the selector, so the bare attribute shows only when it is not bound.
   return { ...usage, tag: host.tag, tagAttribute: host.attribute && !isAttributeBound ? host.attribute : null, content };
 }

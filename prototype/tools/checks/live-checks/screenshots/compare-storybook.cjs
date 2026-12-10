@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Renders acme-text-input with the args of the library's Storybook Playground story in two places:
+ * Renders nn-text-input with the args of the library's Storybook Playground story in two places:
  * the library Storybook (read only, http://localhost:6006) and the neo-docs live preview in a
  * sandboxed iframe. Three views: WRITE_ONLY, READ_WRITE read view, READ_WRITE edit view (after a
  * click on the read view). Saves each pair side by side with a pixel difference, as

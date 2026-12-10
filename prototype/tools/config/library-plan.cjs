@@ -37,11 +37,11 @@ function checkShape(raw) {
   if (raw.workspace !== undefined && !isObject(raw.workspace)) fail('workspace must be an object, for example { "root": "../my-repo" }.');
   if (isObject(raw.workspace)) checkKeys(raw.workspace, WORKSPACE_KEYS, 'workspace');
   if (raw.libraries === undefined) return;
-  if (!isObject(raw.libraries)) fail('libraries must be an object, for example { "include": ["@acme/*"] }.');
+  if (!isObject(raw.libraries)) fail('libraries must be an object, for example { "include": ["@ng-nomads/*"] }.');
   checkKeys(raw.libraries, LIBRARIES_KEYS, 'libraries');
   ['include', 'exclude', 'order'].forEach((key) => {
     const list = raw.libraries[key];
-    if (list !== undefined && !(Array.isArray(list) && list.every((entry) => typeof entry === 'string' && entry.trim()))) fail(`libraries.${key} must be a list of package names, for example ["@acme/*"].`);
+    if (list !== undefined && !(Array.isArray(list) && list.every((entry) => typeof entry === 'string' && entry.trim()))) fail(`libraries.${key} must be a list of package names, for example ["@ng-nomads/*"].`);
   });
   const settings = raw.libraries.settings;
   if (settings === undefined) return;

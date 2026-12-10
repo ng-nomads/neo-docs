@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Checks that the stage shows the REAL acme-text-input and that the shell drives it:
+ * Checks that the stage shows the REAL nn-text-input and that the shell drives it:
  * notes change the component, arrows aim at real parts, typing logs real outputs, content projects.
  * Saves shots/real-text-input.png and shots/real-playground.png.
  * Usage: node prototype/tools/checks/live-checks/pages/check-text-input.cjs

@@ -1,7 +1,7 @@
 /*
  * `--library <slug or package>` (repeatable) on `neo-docs build`, `dev` and `check` (docs/MULTI-LIBRARY.md
  * 8.1): keep only the libraries that the values name. A value is a library slug (`ui-core`) or a package
- * name (`@acme/ui-core`). A value that names no library stops the run with one sentence.
+ * name (`@ng-nomads/ui-core`). A value that names no library stops the run with one sentence.
  * The plan keeps the full list in `allLibraries`, so a split site can link to the libraries that this
  * run does not build. `dependsOn` keeps only kept slugs: a library that is not built is a package
  * outside the site for this run.

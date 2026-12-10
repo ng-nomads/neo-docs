@@ -3,10 +3,10 @@
 
 export const SITE = {
   /** The page that opens when the address has no component id. */
-  defaultId: 'acme-text-input',
+  defaultId: 'nn-text-input',
 
   /** The selector prefix of the library. Search and the code viewer ignore it ("button" finds the button). */
-  selectorPrefix: 'acme-',
+  selectorPrefix: 'nn-',
 
   /** Top folders of the library, with the label and order in the header menu. */
   categories: {
@@ -19,12 +19,12 @@ export const SITE = {
 
   /** Extra help above the content editor, per component. */
   contentHints: {
-    'acme-text-input': ' The error text shows when the value is not valid: clear the field.',
+    'nn-text-input': ' The error text shows when the value is not valid: clear the field.',
   },
 
   /**
    * Elements from other packages that a directive selector needs, for example
-   * `mat-calendar[acmeWeekNumberColumn]`. The code viewer imports them.
+   * `mat-calendar[nnWeekNumberColumn]`. The code viewer imports them.
    */
   externalElements: {
     'mat-calendar': { name: 'MatDatepickerModule', module: '@angular/material/datepicker' },
