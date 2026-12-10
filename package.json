@@ -15,7 +15,7 @@
     "monorepo",
     "nx"
   ],
-  "homepage": "https://ng-nomads.github.io/neo-docs/",
+  "homepage": "https://neodocs.ngnomads.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ng-nomads/neo-docs.git"

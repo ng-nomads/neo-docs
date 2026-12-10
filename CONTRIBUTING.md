@@ -107,3 +107,14 @@ Generated files are not source: `prototype/data/`, `prototype/preview/`, `previe
 - [ ] No library name or path in tool code; new values go in the config.
 - [ ] No dev-only code in the build: `npm run build` fails when it finds some.
 - [ ] Docs that name a path you moved are updated (`docs/`, `preview/README.md`).
+
+## Release
+
+A tag publishes a release. `.github/workflows/release.yml` checks that the tag and `package.json` agree, runs the tests and the type check, publishes to npm with provenance and creates the GitHub release with the package file.
+
+```sh
+npm version 0.4.0          # changes package.json and makes the tag v0.4.0
+git push --follow-tags
+```
+
+The npm publish uses trusted publishing. Set it once on npmjs.com: the package settings, **Trusted publisher**, GitHub Actions, organization `ng-nomads`, repository `neo-docs`, workflow `release.yml`. Without it, add an npm automation token as the repo secret `NPM_TOKEN`.

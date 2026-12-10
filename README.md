@@ -8,9 +8,9 @@ Docs for Angular libraries, with the live component in the centre.
 [![License: MIT](https://img.shields.io/npm/l/@ng-nomads/neo-docs)](LICENSE)
 [![CI](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml)
 
-**[Live demo](https://ng-nomads.github.io/neo-docs/demo/)** · [Website](https://ng-nomads.github.io/neo-docs/) · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
+**[Live demo](https://neodocs.ngnomads.dev/demo/)** · [Website](https://neodocs.ngnomads.dev/) · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
 
-![The neo-docs anatomy view of a text input: the live field in the centre, handwritten notes with controls around it](https://ng-nomads.github.io/neo-docs/assets/anatomy-hero-light.png)
+![The neo-docs anatomy view of a text input: the live field in the centre, handwritten notes with controls around it](https://neodocs.ngnomads.dev/assets/anatomy-hero-light.png)
 
 neo-docs makes a docs site for an Angular library. It reads the source and writes the API tables, the examples, a playground and a live anatomy view of each component. It also checks the docs and writes a static site that any host can serve.
 
@@ -40,6 +40,66 @@ npx neo-docs build    # static site in dist/neo-docs
 You need no config. neo-docs finds every library in `angular.json`, in an Nx `project.json` or in the package workspaces. Add `neo-docs.config.json` to change the defaults. There is no `init` command. Write the file by hand.
 
 neo-docs writes its work files to `.neo-docs/`. The folder ignores itself, and it is safe to delete. neo-docs never writes into `node_modules`.
+
+## Publish in CI
+
+Each push to the main branch checks the docs and publishes the site. Pick your host.
+
+<details open>
+<summary><strong>GitHub</strong> — <code>.github/workflows/docs.yml</code></summary>
+
+Set the repo to **Settings → Pages → Source: GitHub Actions**.
+
+```yaml
+name: docs
+on:
+  push: { branches: [main] }
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx neo-docs check
+      - run: npx neo-docs build --out site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+```
+
+</details>
+
+<details>
+<summary><strong>GitLab</strong> — <code>.gitlab-ci.yml</code></summary>
+
+GitLab Pages serves the `public` folder of the job named `pages`.
+
+```yaml
+pages:
+  image: node:22
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npx neo-docs check
+    - npx neo-docs build --out public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+```
+
+</details>
+
+The site uses relative links, so it works in a sub-path such as `https://<group>.gitlab.io/<project>/`.
 
 ## Make an anatomy
 

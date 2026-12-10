@@ -2,7 +2,7 @@
 
 The top of each component page is the anatomy. This guide tells you what the reader sees, where the notes come from, and how you make your own. Every rule here comes from the code of neo-docs.
 
-Quick links: [the tag reference](ANATOMY-TAGS.md), [how to write examples](examples.md), [the live demo](https://ng-nomads.github.io/neo-docs/demo/#/nn-button/overview).
+Quick links: [the tag reference](ANATOMY-TAGS.md), [how to write examples](examples.md), [the live demo](https://neodocs.ngnomads.dev/demo/#/nn-button/overview).
 
 ## What the reader sees
 
@@ -237,7 +237,7 @@ Use one filled button for the main action of a screen.
 - Neither note names a part, so each arrow uses the guess. `variant` matches no rule, so "Pick a style" points at `root`, the box of the component. `disabled` is a boolean with a state name, so "Pause the button" looks for `input`, `choice` and `button`, and finds the `button` element.
 - `pressed` is an output. Outputs are not notes. They show in the Events tab of the Playground.
 
-The live page is at [the demo](https://ng-nomads.github.io/neo-docs/demo/#/nn-button/overview).
+The live page is at [the demo](https://neodocs.ngnomads.dev/demo/#/nn-button/overview).
 
 ## Check your work
 

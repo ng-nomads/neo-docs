@@ -8,20 +8,20 @@
 <meta name="keywords" content="Angular component library documentation generator, live component, API docs, playground, design system, Storybook alternative">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://ng-nomads.github.io/neo-docs/">
+<link rel="canonical" href="https://neodocs.ngnomads.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="neo-docs">
-<meta property="og:url" content="https://ng-nomads.github.io/neo-docs/">
+<meta property="og:url" content="https://neodocs.ngnomads.dev/">
 <meta property="og:title" content="neo-docs – docs for Angular libraries, with the live component in the centre">
 <meta property="og:description" content="Make a docs site for your Angular component library: API docs, examples, a playground and a live anatomy view of each component.">
-<meta property="og:image" content="https://ng-nomads.github.io/neo-docs/assets/social-card.png">
+<meta property="og:image" content="https://neodocs.ngnomads.dev/assets/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="neo-docs: docs for Angular libraries">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="neo-docs – docs for Angular libraries, with the live component in the centre">
 <meta name="twitter:description" content="Make a docs site for your Angular component library: API docs, examples, a playground and a live anatomy view of each component.">
-<meta name="twitter:image" content="https://ng-nomads.github.io/neo-docs/assets/social-card.png">
+<meta name="twitter:image" content="https://neodocs.ngnomads.dev/assets/social-card.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
@@ -33,8 +33,8 @@
   "description": "A docs site generator for Angular component libraries: live component anatomy, API docs, examples, a playground and a dashboard.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Node.js 22+",
-  "url": "https://ng-nomads.github.io/neo-docs/",
-  "image": "https://ng-nomads.github.io/neo-docs/assets/social-card.png",
+  "url": "https://neodocs.ngnomads.dev/",
+  "image": "https://neodocs.ngnomads.dev/assets/social-card.png",
   "license": "https://opensource.org/licenses/MIT",
   "codeRepository": "https://github.com/ng-nomads/neo-docs",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -177,6 +177,15 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .code-head span { font-size: 14px; color: var(--ink-3); }
 .code pre { margin: 0; padding: 16px; overflow-x: auto; line-height: 1.6; color: var(--ink); }
 .k { color: var(--tok-key); } .s { color: var(--tok-str); } .c { color: var(--tok-com); }
+.ci .code-head { padding-left: 4px; }
+.ci-switch { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--surface-2); }
+.ci-switch button {
+  min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--ink-2); font: 500 14px/1 var(--sans); cursor: pointer;
+}
+.ci-switch button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.ci-file { flex: 1; font-size: 14px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-file[hidden], .code pre[hidden] { display: none; }
 .steps { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: step; }
 .steps li { position: relative; padding: 2px 0 20px 48px; color: var(--ink-2); }
 .steps li::before {
@@ -379,12 +388,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   <section id="start" aria-labelledby="start-title">
     <div class="wrap two">
       <div>
-        <h2 id="start-title">Get started in CI</h2>
+        <h2 id="start-title">Get started</h2>
         <p class="intro">You need Node 22 or later and a library with <code>npm install</code> done.</p>
         <ol class="steps">
           <li><strong>Install the package</strong>Add neo-docs as a dev dependency of the library.</li>
           <li><strong>Skip the config</strong>neo-docs finds your libraries. Add a config file only to change something.</li>
           <li><strong>Check and build</strong>The check compiles every example. The build writes the static site.</li>
+          <li><strong>Publish in CI</strong>Pick GitHub or GitLab. Copy the file into your repo. Each push to the main branch publishes the site to Pages.</li>
         </ol>
       </div>
       <div>
@@ -392,22 +402,56 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <div class="code-head"><span>Terminal</span><button class="copy" aria-live="polite" type="button" data-copy="cmd-local" aria-label="Copy the terminal commands">Copy</button></div>
 <pre tabindex="0" id="cmd-local"><code>npm i -D @ng-nomads/neo-docs
 npx @ng-nomads/neo-docs dev      <span class="c"># live site on localhost:8888</span>
-npx @ng-nomads/neo-docs build    <span class="c"># static site in ./site</span></code></pre>
+npx @ng-nomads/neo-docs build    <span class="c"># static site in dist/neo-docs</span></code></pre>
         </div>
-        <div class="code">
-          <div class="code-head"><span>.github/workflows/docs.yml</span><button class="copy" aria-live="polite" type="button" data-copy="cmd-ci" aria-label="Copy the CI workflow">Copy</button></div>
-<pre tabindex="0" id="cmd-ci"><code><span class="k">name</span>: docs
-<span class="k">on</span>: [push]
+        <div class="code ci">
+          <div class="code-head">
+            <div class="ci-switch" role="tablist" aria-label="CI host">
+              <button type="button" role="tab" id="tab-gh" aria-controls="cmd-gh" aria-selected="true">GitHub</button>
+              <button type="button" role="tab" id="tab-gl" aria-controls="cmd-gl" aria-selected="false" tabindex="-1">GitLab</button>
+            </div>
+            <span class="ci-file" data-for="cmd-gh">.github/workflows/docs.yml</span>
+            <span class="ci-file" data-for="cmd-gl" hidden>.gitlab-ci.yml</span>
+            <button class="copy" aria-live="polite" type="button" data-copy="cmd-gh" aria-label="Copy the CI file">Copy</button>
+          </div>
+<pre tabindex="0" id="cmd-gh" role="tabpanel" aria-labelledby="tab-gh"><code><span class="c"># Builds the docs and publishes them to GitHub Pages.</span>
+<span class="c"># Repo settings: Pages, Source = GitHub Actions.</span>
+<span class="k">name</span>: docs
+<span class="k">on</span>:
+  <span class="k">push</span>: { <span class="k">branches</span>: [main] }
+<span class="k">permissions</span>:
+  <span class="k">contents</span>: read
+  <span class="k">pages</span>: write
+  <span class="k">id-token</span>: write
 <span class="k">jobs</span>:
   <span class="k">docs</span>:
     <span class="k">runs-on</span>: ubuntu-latest
+    <span class="k">environment</span>: github-pages
     <span class="k">steps</span>:
       - <span class="k">uses</span>: actions/checkout@v4
       - <span class="k">uses</span>: actions/setup-node@v4
-        <span class="k">with</span>: { <span class="k">node-version</span>: 22 }
+        <span class="k">with</span>: { <span class="k">node-version</span>: 22, <span class="k">cache</span>: npm }
       - <span class="k">run</span>: npm ci
-      - <span class="k">run</span>: npx @ng-nomads/neo-docs check
-      - <span class="k">run</span>: npx @ng-nomads/neo-docs build</code></pre>
+      - <span class="k">run</span>: npx neo-docs check
+      - <span class="k">run</span>: npx neo-docs build --out site
+      - <span class="k">uses</span>: actions/upload-pages-artifact@v3
+        <span class="k">with</span>: { <span class="k">path</span>: site }
+      - <span class="k">uses</span>: actions/deploy-pages@v4</code></pre>
+<pre tabindex="0" id="cmd-gl" role="tabpanel" aria-labelledby="tab-gl" hidden><code><span class="c"># Builds the docs and publishes them to GitLab Pages.</span>
+<span class="c"># GitLab serves the public folder of the "pages" job.</span>
+<span class="k">pages</span>:
+  <span class="k">image</span>: node:22
+  <span class="k">cache</span>:
+    <span class="k">key</span>: { <span class="k">files</span>: [package-lock.json] }
+    <span class="k">paths</span>: [.npm/]
+  <span class="k">script</span>:
+    - npm ci --cache .npm --prefer-offline
+    - npx neo-docs check
+    - npx neo-docs build --out public
+  <span class="k">artifacts</span>:
+    <span class="k">paths</span>: [public]
+  <span class="k">rules</span>:
+    - <span class="k">if</span>: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></pre>
         </div>
       </div>
     </div>
@@ -638,6 +682,31 @@ npx neo-docs build    <span class="c"># static site in ./dist/neo-docs</span></c
 </footer>
 
 <script>
+  // CI switch: show the GitHub or the GitLab file. The arrow keys move between the tabs.
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.ci-switch [role="tab"]'));
+    var card = document.querySelector('.code.ci');
+    if (!card) return;
+    var select = function (tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      var id = tab.getAttribute('aria-controls');
+      card.querySelectorAll('.ci-file').forEach(function (f) { f.hidden = f.dataset.for !== id; });
+      card.querySelector('.copy').dataset.copy = id;
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+  })();
   // Copy buttons: copy the text of the element named in data-copy, then say "Copied" for 2 s.
   document.querySelectorAll('[data-copy]').forEach(function (button) {
     button.addEventListener('click', function () {

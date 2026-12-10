@@ -2,7 +2,7 @@
 
 An example is a short piece of Angular code that the docs site shows live, with its code and a Copy button. You write examples in markdown files. You do not write the component file: neo-docs makes it for you. This guide shows the format. Every form here was run with `neo-docs check` and `neo-docs build`.
 
-Quick links: [how the anatomy works](anatomy.md), [the live demo](https://ng-nomads.github.io/neo-docs/demo/#/nn-text-field/overview).
+Quick links: [how the anatomy works](anatomy.md), [the live demo](https://neodocs.ngnomads.dev/demo/#/nn-text-field/overview).
 
 ## A complete sample file
 

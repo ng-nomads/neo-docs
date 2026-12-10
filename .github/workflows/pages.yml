@@ -43,7 +43,7 @@ jobs:
           npm install --no-save "$RUNNER_TEMP"/ng-nomads-neo-docs-*.tgz
           npx neo-docs build --out ../../_site/demo
       - name: Add search tags to the demo
-        run: node .github/scripts/add-demo-head.cjs _site/demo/index.html https://ng-nomads.github.io/neo-docs/demo/
+        run: node .github/scripts/add-demo-head.cjs _site/demo/index.html https://neodocs.ngnomads.dev/demo/
       - name: Add the landing page
         run: cp -R landing/. _site/
       - uses: actions/upload-pages-artifact@v3
