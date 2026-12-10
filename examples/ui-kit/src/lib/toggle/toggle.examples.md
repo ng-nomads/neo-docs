@@ -1,3 +1,9 @@
+---
+anatomy:
+  notes:
+    Name the switch: [label]
+    Pause the switch: [disabled]
+---
 # Toggle
 
 ## Setting

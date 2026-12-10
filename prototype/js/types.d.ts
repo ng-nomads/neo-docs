@@ -57,7 +57,7 @@ interface Entry {
   inputs: Input[];
   outputs: Output[];
   slots: { select: string; name: string }[];
-  anatomy?: { sections?: AnatomySection[]; samples?: Record<string, Record<string, unknown>>; [field: string]: any };
+  anatomy?: { sections?: AnatomySection[]; source?: 'tags' | 'examples' | 'sidecar' | 'auto'; samples?: Record<string, Record<string, unknown>>; [field: string]: any };
   examples?: string[];
   usedInExamples?: string[];
   [field: string]: any;

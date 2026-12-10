@@ -14,19 +14,53 @@ Quick links: [the tag reference](ANATOMY-TAGS.md), [how to write examples](examp
 - **A change in a control** changes the live component at once.
 - **The foot of the stage** shows how many inputs the notes cover, for example "3 of 3 inputs shown". The link next to it opens the Playground with all inputs.
 
-## Where the notes come from
+## Three cases
 
-neo-docs picks the notes in this order. The first source that has notes wins.
+1. **Default: write nothing.** neo-docs makes the notes. You do not tag any input.
+2. **Choose your own notes.** You pick the inputs and the titles. See [choose your own notes](#choose-your-own-notes).
+3. **The rest.** Inputs that are not notes still have a place. See [where the rest goes](#where-the-rest-goes).
 
-| Order | Source | `anatomy.source` in `library.json` |
-| --- | --- | --- |
-| 1 | `@anatomy` tags on inputs in your source | `tags` |
-| 2 | The `anatomy` map of a docs file (`*.docs.json`) | `sidecar` |
-| 3 | Automatic notes | `auto` |
+Tags are optional. A component with no tags still gets an anatomy.
 
-### 1. Tag the inputs
+## Default: automatic notes
 
-Put `@anatomy <note title>` in the JSDoc of an input. The title becomes the title of the note.
+With no tags, no `anatomy.notes` and no docs file, neo-docs picks the notes itself.
+
+| Rule | What neo-docs does |
+| --- | --- |
+| Keep | Inputs that have a control: switch, select, buttons, number, text. |
+| Skip | Deprecated inputs. Inputs that need a function, a class instance or an object. |
+| Limit | At most **6** inputs. |
+| Order | Required inputs first. Then switches and selects. Then numbers and text. Source order breaks a tie. |
+| Group | Up to four notes, by name and type (below). |
+
+| Note | Inputs that go in it |
+| --- | --- |
+| Set the content | A name with label, name, title, text, placeholder, value, help, hint or description |
+| Set the state | A switch, or a name with disabled, readonly, loading, checked, selected or active |
+| Pick the style | A select or a set of buttons, for example a union of short words such as `'filled'` or `'outlined'` |
+| Set the options | Everything else |
+
+The foot of the stage says "Notes picked automatically. Add `@anatomy` tags to choose them". Treat this as a start.
+
+## Choose your own notes
+
+There are three ways. The first one that exists wins.
+
+1. `@anatomy <title>` tags on inputs in your source (`anatomy.source` is `tags` in `library.json`).
+2. The `anatomy.notes` map in the front matter of the component's `*.examples.md` (`examples`).
+3. The `anatomy` map of a docs file, `*.docs.json` (`sidecar`).
+4. Otherwise: automatic notes (`auto`).
+
+Precedence: tags, then examples front matter, then docs file, then automatic. A lower source that neo-docs ignores adds a warning to `gaps`.
+
+### Group the inputs: the title is the group
+
+- The same title makes one note. A different title makes a separate note.
+- Notes are in the order in which their titles first appear. Inherited inputs come first.
+- Add `| order=1` after the title to move a note to that position: `@anatomy Set the state | order=1`. Another option name adds a warning to `gaps`.
+- A note lists its inputs in source order.
+- Write the title with a verb and 2 to 5 words, for example "Name the field".
 
 ```ts
 /**
@@ -46,33 +80,24 @@ readonly size = input<ButtonSize>('medium');
 readonly disabled = input(false);
 ```
 
-- Inputs with the same title (same spelling) join one note. Above, `variant` and `size` share the note "Pick a style".
-- A note lists its inputs in source order.
-- Notes are in the order in which their titles first appear in the source. Inherited inputs come first. Add `| order=2` after the title to move a note to position 2: `@anatomy Pick a style | order=2`. Another option name adds a warning to `gaps`.
-- Write the title with a verb and 2 to 5 words, for example "Name the field".
-- The tag works on `input()`, `input.required()`, `model()`, `@Input()` on a property, `@Input()` on a setter, and on the property of a name in `inputs: []`. An inherited input keeps its tag.
-- The tag reads only the first line of its text.
-- When one input has a tag, only tagged inputs make notes. Inputs with no tag are not on the stage. Use the Playground to edit them.
-- A tagged input that the reader cannot edit (a function, a class instance, a `TemplateRef`) has no control. neo-docs leaves it out and adds a warning to `gaps`.
+`variant` and `size` share the note "Pick a style". `disabled` has its own note, "Pause the button".
 
-### 2. Let neo-docs pick (no tags)
+The tag works on `input()`, `input.required()`, `model()`, `@Input()` on a property, `@Input()` on a setter, and on the property of a name in `inputs: []`. An inherited input keeps its tag. The tag reads only the first line of its text.
 
-With no tags and no docs file, neo-docs picks the notes itself:
+### The same notes, in the examples file
 
-1. It keeps inputs that have a control (switch, select, buttons, number, text). It skips deprecated inputs and inputs that need a function, a class instance or an object.
-2. It takes at most **6** inputs. Required inputs come first. Then switches and selects. Then numbers and text. Source order breaks a tie.
-3. It puts them in up to four notes, by a name rule, in this order:
+Put an `anatomy.notes` map in the front matter of the `*.examples.md` file. The key is the title. The value is a list of input names.
 
-| Note | Inputs that go in it |
-| --- | --- |
-| Set the content | A name with label, name, title, text, placeholder, value, help, hint or description |
-| Set the state | A switch, or a name with disabled, readonly, loading, checked, selected or active |
-| Pick the style | A select or a set of buttons |
-| Set the options | Everything else |
+```md
+---
+anatomy:
+  notes:
+    Pick a style: [variant, size]
+    Pause the button: [disabled]
+---
+```
 
-The foot of the stage then says "Notes picked automatically. Add `@anatomy` tags to choose them". Treat this as a start. Tags give clearer notes.
-
-### 3. A docs file (optional)
+### The same notes, in a docs file
 
 A docs file is a JSON file, one per component, named `*.docs.json`. Set where they are with the config key `docs.sidecars`:
 
@@ -92,7 +117,22 @@ The key `sidecars` (a folder) also works. The only supported form is `*.docs.jso
 }
 ```
 
-The keys of a docs file are `component` (required), `sections`, `slots`, `samples`, `args`, `anatomy`, `content`, `formValue` and `variants`. [ANATOMY-TAGS.md](ANATOMY-TAGS.md) describes `sections`, `slots`, `samples` and `anatomy` in full. Tags win over the `anatomy` map of a docs file. The `sections` map (part, side, note) works with all three sources.
+The keys of a docs file are `component` (required), `sections`, `slots`, `samples`, `args`, `anatomy`, `content`, `formValue` and `variants`. [ANATOMY-TAGS.md](ANATOMY-TAGS.md) describes `sections`, `slots`, `samples` and `anatomy` in full. The `sections` map (part, side, note) works with all sources.
+
+### All or nothing
+
+When a component has any tag (or a notes map), automatic notes are off for that component. Only the chosen inputs are notes. Inputs with no tag are not on the stage. Use the Playground to edit them.
+
+Worked example: a component has 9 inputs and you tag 2.
+
+- The anatomy shows those 2 inputs. They make 1 note if the titles are the same, or 2 notes if the titles are different.
+- The foot says "2 of 9 inputs shown". The link "Edit all 9 inputs in Playground" opens the Playground with all 9.
+- A tagged input that the reader cannot edit (a function, an object, a class instance, a `TemplateRef`) is never shown. `npx neo-docs check` reports it.
+
+## Where the rest goes
+
+- **Every input** is in the API table and in the Playground. Each input gets a control there, tagged or not.
+- **Outputs** are never notes. They are in the API table and in the Events tab of the Playground.
 
 ## Where the arrow points
 

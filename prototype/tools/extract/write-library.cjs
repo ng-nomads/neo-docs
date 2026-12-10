@@ -26,7 +26,7 @@ function makeStats(entries) {
     mdFiles: sumOf(entries, (entry) => entry.docs.length),
     withDocs: entries.filter((entry) => entry.docs.length).length,
     notPublic: entries.filter((entry) => !entry.isPublic).length,
-    anatomyBySource: Object.fromEntries(['tags', 'sidecar', 'auto'].map((source) => [source, entries.filter((entry) => entry.anatomy.source === source).length])),
+    anatomyBySource: Object.fromEntries(['tags', 'examples', 'sidecar', 'auto'].map((source) => [source, entries.filter((entry) => entry.anatomy.source === source).length])),
     untypedInputs: sumOf(entries, (entry) => entry.inputs.filter((input) => input.type === 'unknown').length),
   };
 }

@@ -28,7 +28,7 @@ export function samplePickerHtml(entry) {
 }
 
 /**
- * A hint when the notes were picked automatically (no @anatomy tags, no sidecar).
+ * A hint when the notes were picked automatically (no @anatomy tags, no examples notes, no docs file).
  *
  * @param {Entry} entry The component.
  * @returns {string} The hint HTML, or an empty string.

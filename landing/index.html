@@ -417,23 +417,15 @@ npx @ng-nomads/neo-docs build    <span class="c"># static site in ./site</span><
     <div class="wrap two">
       <div>
         <h2 id="make-title">Make an anatomy</h2>
-        <p class="intro">An anatomy needs two small things in your library: tags on inputs, and an examples file. Then run the site.</p>
+        <p class="intro">You do not need to tag anything. neo-docs makes the notes for you. Tag inputs only when you want to choose the notes.</p>
         <ol class="steps">
-          <li><strong>Tag the inputs</strong>Put <code>@anatomy</code> and a note title in the JSDoc of an input. Inputs with the same title share one note.</li>
-          <li><strong>Write an examples file</strong>A <code>*.examples.md</code> file holds titles, a short text and a <code>html example</code> block. The first example sets the start state.</li>
+          <li><strong>Start with nothing</strong>Write an examples file. neo-docs picks up to 6 inputs by itself. It puts them in up to four notes: content, state, style and options.</li>
+          <li><strong>Choose the notes (optional)</strong>Put <code>@anatomy</code> and a title on an input. The title is the group: the same title makes one note. Tag one input and automatic notes are off for that component. Only the tagged inputs show. Every input stays in the API table and the Playground.</li>
           <li><strong>Run the site</strong>Start <code>neo-docs dev</code>. Move the notes and arrows with Edit layout, then save.</li>
         </ol>
         <p><a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/anatomy.md">How the anatomy works</a> · <a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/examples.md">Write examples</a></p>
       </div>
       <div>
-        <div class="code">
-          <div class="code-head"><span>button.component.ts</span><button class="copy" aria-live="polite" type="button" data-copy="mk-tag" aria-label="Copy the tagged input">Copy</button></div>
-<pre tabindex="0" id="mk-tag"><code><span class="c">/**
- * The look of the button.
- * @anatomy Pick a style
- */</span>
-readonly variant = input&lt;ButtonVariant&gt;(<span class="s">'filled'</span>);</code></pre>
-        </div>
         <div class="code">
           <div class="code-head"><span>button.examples.md</span><button class="copy" aria-live="polite" type="button" data-copy="mk-md" aria-label="Copy the examples file">Copy</button></div>
 <pre tabindex="0" id="mk-md"><code>## Main action
@@ -443,6 +435,15 @@ Use one filled button for the main action.
 ```html example
 &lt;nn-button variant="filled"&gt;Save changes&lt;/nn-button&gt;
 ```</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>button.component.ts (optional)</span><button class="copy" aria-live="polite" type="button" data-copy="mk-tag" aria-label="Copy the tagged inputs">Copy</button></div>
+<pre tabindex="0" id="mk-tag"><code><span class="c">/** @anatomy Pick a style */</span>
+readonly variant = input&lt;ButtonVariant&gt;(<span class="s">'filled'</span>);
+<span class="c">/** @anatomy Pick a style */</span>
+readonly size = input&lt;ButtonSize&gt;(<span class="s">'medium'</span>);
+<span class="c">/** @anatomy Pause the button */</span>
+readonly disabled = input(<span class="k">false</span>);</code></pre>
         </div>
         <div class="code">
           <div class="code-head"><span>Terminal</span><button class="copy" aria-live="polite" type="button" data-copy="mk-dev" aria-label="Copy the terminal commands">Copy</button></div>

@@ -23,12 +23,10 @@ export class ToggleComponent {
   readonly checked = model(false);
   /**
    * The text next to the switch.
-   * @anatomy Name the switch
    */
   readonly label = input('Notifications');
   /**
    * Stops changes.
-   * @anatomy Pause the switch
    */
   readonly disabled = input(false);
 }

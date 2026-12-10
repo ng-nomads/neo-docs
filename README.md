@@ -43,19 +43,9 @@ neo-docs writes its work files to `.neo-docs/`. The folder ignores itself, and i
 
 ## Make an anatomy
 
-The top of a component page is the anatomy: the live component, handwritten notes with controls, and an arrow from each note to the part it changes. You make it in three steps.
+The top of a component page is the anatomy: the live component, handwritten notes with controls, and an arrow from each note to the part it changes. You do not need to tag anything. Tags are optional.
 
-1. **Tag the inputs.** Put `@anatomy` and a note title in the JSDoc of an input. Inputs with the same title share one note.
-
-   ```ts
-   /**
-    * The look of the button.
-    * @anatomy Pick a style
-    */
-   readonly variant = input<ButtonVariant>('filled');
-   ```
-
-2. **Write an examples file.** Save a `*.examples.md` file next to the component. The first example sets the start state.
+1. **Start with nothing.** Write a `*.examples.md` file next to the component. The first example sets the start state. neo-docs picks the notes by itself: up to 6 inputs, in up to four notes ("Set the content", "Set the state", "Pick the style", "Set the options").
 
    ````md
    ## Main action
@@ -67,7 +57,22 @@ The top of a component page is the anatomy: the live component, handwritten note
    ```
    ````
 
+2. **Choose the notes (optional).** Put `@anatomy` and a title in the JSDoc of an input. The title is the group: inputs with the same title share one note. A different title makes a separate note.
+
+   ```ts
+   /** @anatomy Pick a style */
+   readonly variant = input<ButtonVariant>('filled');
+   /** @anatomy Pick a style */
+   readonly size = input<ButtonSize>('medium');
+   /** @anatomy Pause the button */
+   readonly disabled = input(false);
+   ```
+
+   You can also list the notes in the front matter of the examples file (`anatomy.notes`) or in a `*.docs.json` file. All or nothing: when a component has any chosen note, automatic notes are off for it. Only the chosen inputs are notes.
+
 3. **Run the site.** `npx neo-docs check` compiles every example. `npx neo-docs dev` starts the live site. Use Edit layout to move the notes and arrows, then save.
+
+Every input is in the API table and in the Playground, tagged or not. Outputs are never notes. They are in the API table and in the Events tab of the Playground.
 
 Read more: [How the anatomy works](docs/anatomy.md) and [Write examples](docs/examples.md).
 

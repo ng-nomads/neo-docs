@@ -65,6 +65,9 @@ component: TextFieldComponent
 title: Text field
 anatomy:
   parts: { field: input }
+  notes:
+    Pick a style: [variant, size]
+    Pause the button: [disabled]
 variants: [required, disabled]
 ---
 ```
@@ -74,6 +77,7 @@ variants: [required, disabled]
 | `component` | The class name of the component. |
 | `title` | The title of the file. It is the title of an example that has no heading above it. |
 | `anatomy.parts` | Part name to CSS selector, for the arrows. See [how the anatomy works](anatomy.md). |
+| `anatomy.notes` | Note title to a list of input names. Chooses the notes of the anatomy with no tags in the source. The title is the group: inputs with the same title share one note. See [choose your own notes](anatomy.md#choose-your-own-notes). |
 | `anatomy.slots` | The same as `slots` of a docs file. |
 | `variants` | Input names (a union, an enum or a boolean) for the axes of the variant grid, for example `[appearance, disabled]`. Without it, neo-docs picks up to two axes. |
 
