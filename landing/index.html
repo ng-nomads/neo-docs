@@ -185,11 +185,28 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
   display: grid; place-items: center; font-weight: 500; font-size: 15px; box-sizing: border-box;
 }
 .steps strong { color: var(--ink); font-weight: 500; display: block; }
-.keys { width: 100%; border-collapse: collapse; font-size: 15px; }
-.keys th, .keys td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.keys th { font-weight: 500; color: var(--ink-2); }
-.keys td:first-child { white-space: nowrap; }
-.keys td { color: var(--ink-2); }
+
+/* Config: two steps in view, the options as a list of details rows. */
+.cfg-step { margin-bottom: 32px; }
+.cfg-step p { margin: 0; color: var(--ink-2); }
+.cfg-step .code { margin: 0; }
+.opts-title { margin-top: 48px; font-size: 20px; }
+.opts-note { margin: 0 0 16px; color: var(--ink-2); }
+.opts { border-top: 1px solid var(--line-2); }
+.opt { border-bottom: 1px solid var(--line); }
+.opt summary {
+  list-style: none; cursor: pointer; min-height: 56px; padding: 12px 40px 12px 0; position: relative;
+  display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 4px 24px; align-items: baseline;
+}
+.opt summary::-webkit-details-marker { display: none; }
+.opt summary::after { content: '+'; position: absolute; right: 8px; top: 12px; font: 400 24px/1.4 var(--sans); color: var(--ink-3); }
+.opt[open] summary::after { content: '\2212'; }
+.opt summary:hover::after { color: var(--ink); }
+.opt summary code { font-weight: 500; color: var(--ink); white-space: normal; }
+.opt summary span { color: var(--ink-2); font-size: 16px; }
+.opt-body { padding: 0 0 20px; max-width: 720px; }
+.opt-body p { margin: 0 0 12px; color: var(--ink-2); font-size: 16px; }
+.opt-body .code { margin: 0; }
 
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-3); font-size: 15px; }
@@ -221,7 +238,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   .intro { font-size: 16px; margin-bottom: 28px; }
   .grid, .parts { grid-template-columns: 1fr; gap: 28px; }
   .code pre { font-size: 13px; }
-  .keys td:first-child { white-space: normal; }
+    .opt summary { grid-template-columns: 1fr; }
+  .cfg-step { margin-bottom: 24px; }
 }
 </style>
 </head>
@@ -360,7 +378,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
         <p class="intro">You need Node 22 or later and a library with <code>npm install</code> done.</p>
         <ol class="steps">
           <li><strong>Install the package</strong>Add neo-docs as a dev dependency of the library.</li>
-          <li><strong>Add the config</strong>Put <code>neo-docs.config.json</code> at the library root.</li>
+          <li><strong>Skip the config</strong>neo-docs finds your libraries. Add a config file only to change something.</li>
           <li><strong>Check and build</strong>The check compiles every example. The build writes the static site.</li>
         </ol>
       </div>
@@ -391,39 +409,138 @@ npx @ng-nomads/neo-docs build    <span class="c"># static site in ./site</span><
   </section>
 
   <section id="config" aria-labelledby="config-title">
-    <div class="wrap two">
-      <div>
-        <h2 id="config-title">Config</h2>
-        <p class="intro">One JSON file. Every key has a default, so a small file is enough.</p>
-        <table class="keys">
-          <thead><tr><th scope="col">Key</th><th scope="col">What it sets</th></tr></thead>
-          <tbody>
-            <tr><td><code>library</code></td><td>The entry file, the source folder and the import name.</td></tr>
-            <tr><td><code>examples</code></td><td>Where the example files are. A glob.</td></tr>
-            <tr><td><code>preview</code></td><td>The styles and fonts the components need.</td></tr>
-            <tr><td><code>quality</code></td><td>Lint, tests and coverage on the pages.</td></tr>
-            <tr><td><code>site.theme</code></td><td>The colours of the site.</td></tr>
-          </tbody>
-        </table>
+    <div class="wrap">
+      <h2 id="config-title">Config</h2>
+      <p class="intro">No config to start. Add a key only when you need to change something.</p>
+
+      <div class="two cfg-step">
+        <div>
+          <h3>1. Start with no config</h3>
+          <p>neo-docs finds your libraries from <code>angular.json</code>, Nx <code>project.json</code> or npm and pnpm workspaces. A library is a project with an <code>ng-package.json</code>. Run <code>npx neo-docs libraries</code> to see what it found.</p>
+        </div>
+        <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy" aria-live="polite" type="button" data-copy="cfg-zero" aria-label="Copy the zero-config commands">Copy</button></div>
+<pre tabindex="0" id="cfg-zero"><code>npx neo-docs dev      <span class="c"># live site on localhost:8888</span>
+npx neo-docs build    <span class="c"># static site in ./dist/neo-docs</span></code></pre>
+          </div>
       </div>
-      <div class="code">
-        <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="cfg" aria-label="Copy the config example">Copy</button></div>
-<pre tabindex="0" id="cfg"><code>{
-  <span class="k">"library"</span>: {
-    <span class="k">"root"</span>: <span class="s">"."</span>,
-    <span class="k">"entry"</span>: <span class="s">"projects/ui/src/public-api.ts"</span>,
-    <span class="k">"sourceDir"</span>: <span class="s">"projects/ui/src/lib"</span>,
-    <span class="k">"importName"</span>: <span class="s">"@ng-nomads/ui-kit"</span>
-  },
-  <span class="k">"examples"</span>: <span class="s">"docs/**/*.examples.md"</span>,
+
+      <div class="two cfg-step">
+        <div>
+          <h3>2. Pick the libraries</h3>
+          <p>Is the wrong library found? Do you want one library only? Add <code>neo-docs.config.json</code> in the folder where you run neo-docs. This is all it needs.</p>
+        </div>
+        <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="cfg-min" aria-label="Copy the minimum config">Copy</button></div>
+<pre tabindex="0" id="cfg-min"><code>{
+  <span class="k">"libraries"</span>: { <span class="k">"include"</span>: [<span class="s">"@ng-nomads/ui-kit"</span>] }
+}</code></pre>
+          </div>
+      </div>
+
+      <h3 class="opts-title">3. Add a key when you need it</h3>
+      <p class="opts-note">Each key is optional. Put it in the same file.</p>
+      <div class="opts">
+        <details class="opt">
+          <summary><code>preview.styles</code><span>Give the components their global styles and fonts. Default: none.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-styles" aria-label="Copy the preview.styles example">Copy</button></div>
+<pre tabindex="0" id="o-styles"><code>{
   <span class="k">"preview"</span>: {
-    <span class="k">"styles"</span>: [<span class="s">"projects/ui/src/styles.scss"</span>]
-  },
+    <span class="k">"styles"</span>: [<span class="s">"projects/ui-kit/src/styles.scss"</span>],
+    <span class="k">"fonts"</span>: [<span class="s">"https://fonts.googleapis.com/css2?family=Roboto"</span>]
+  }
+}</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>examples</code><span>Change where the example files are. Default: <code>**/*.examples.md</code>.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-examples" aria-label="Copy the examples example">Copy</button></div>
+<pre tabindex="0" id="o-examples"><code>{ <span class="k">"examples"</span>: <span class="s">"docs/**/*.examples.md"</span> }</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>site.theme</code><span>Set the colours of the site. Default: follows the system, preset <code>azure</code>.</span></summary>
+          <div class="opt-body">
+          <p>More options are in <a href="#theme">Theming</a>.</p>
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-theme" aria-label="Copy the site.theme example">Copy</button></div>
+<pre tabindex="0" id="o-theme"><code>{
+  <span class="k">"site"</span>: { <span class="k">"theme"</span>: { <span class="k">"seed"</span>: <span class="s">"#0f766e"</span> } }
+}</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>quality</code><span>Show lint, test and coverage results on the pages. Default: off.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-quality" aria-label="Copy the quality example">Copy</button></div>
+<pre tabindex="0" id="o-quality"><code>{
   <span class="k">"quality"</span>: {
     <span class="k">"lint"</span>: { <span class="k">"enabled"</span>: true },
     <span class="k">"tests"</span>: { <span class="k">"enabled"</span>: true, <span class="k">"coverage"</span>: true }
   }
 }</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>guides</code><span>Choose the markdown pages that become guides. Default: README, CONTRIBUTING, CHANGELOG and <code>docs/**/*.md</code>.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-guides" aria-label="Copy the guides example">Copy</button></div>
+<pre tabindex="0" id="o-guides"><code>{
+  <span class="k">"guides"</span>: {
+    <span class="k">"include"</span>: [<span class="s">"README.md"</span>, <span class="s">"docs/**/*.md"</span>],
+    <span class="k">"exclude"</span>: [<span class="s">"**/CLAUDE.md"</span>]
+  }
+}</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>relations.exclude</code><span>Hide package items in the relation trees and diagrams. Default: nothing hidden.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-relations" aria-label="Copy the relations.exclude example">Copy</button></div>
+<pre tabindex="0" id="o-relations"><code>{
+  <span class="k">"relations"</span>: {
+    <span class="k">"exclude"</span>: [<span class="s">"@angular/common"</span>, <span class="s">"rxjs*"</span>]
+  }
+}</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>site.dashboard</code><span>Turn the dashboard off. Default: on.</span></summary>
+          <div class="opt-body">
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-dashboard" aria-label="Copy the site.dashboard example">Copy</button></div>
+<pre tabindex="0" id="o-dashboard"><code>{ <span class="k">"site"</span>: { <span class="k">"dashboard"</span>: false } }</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>libraries</code><span>Document some libraries of a monorepo, not all. Default: all.</span></summary>
+          <div class="opt-body">
+          <p>Order, slugs and settings for each library are in <a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/monorepos.md">Monorepos</a>.</p>
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-libs" aria-label="Copy the libraries example">Copy</button></div>
+<pre tabindex="0" id="o-libs"><code>{
+  <span class="k">"libraries"</span>: {
+    <span class="k">"include"</span>: [<span class="s">"@ng-nomads/*"</span>],
+    <span class="k">"exclude"</span>: [<span class="s">"@ng-nomads/ui-testing"</span>]
+  }
+}</code></pre>
+          </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>

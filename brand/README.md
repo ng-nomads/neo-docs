@@ -2,16 +2,16 @@
 
 ## The mark
 
-A hand-drawn arrow, with one loop, points at a part of a component box. It is the anatomy
-note of neo-docs in one shape. The blue and the round strokes come from the anatomy addon
-for Storybook, so the two packages look like one family.
+The letters N and D, joined in one round line. The last stroke of the N is the straight
+side of the D. The blue and the round line come from the anatomy addon for Storybook,
+so the two packages look like one family.
 
 ## Files
 
 | File | Use |
 | --- | --- |
 | `neo-docs-mark.svg` | The square mark. Use it from 32 px up. |
-| `favicon.svg` | The mark with heavier strokes and no loop, for 16 px. The tile is lighter in dark mode. |
+| `favicon.svg` | The mark with a heavier line, for 16 px. The tile is lighter in dark mode. |
 | `neo-docs-logo.svg` | Mark and wordmark, for light backgrounds. |
 | `neo-docs-logo-dark.svg` | Mark and wordmark, for dark backgrounds. |
 | `icon-512.png`, `icon-128.png` | The mark as PNG, for npm, the Storybook catalog and app icons. |
@@ -24,7 +24,7 @@ The wordmark is Roboto Bold, outlined to paths, so it renders with no font insta
 | Name | Hex | Use |
 | --- | --- | --- |
 | Blue | `#0062C4` | The mark tile. Links and the primary button on light pages. |
-| White | `#FFFFFF` | The arrow and the box in the mark. |
+| White | `#FFFFFF` | The ND line in the mark. |
 | Ink | `#191C21` | The wordmark on light backgrounds. |
 | Light ink | `#E3E5EA` | The wordmark on dark backgrounds. |
 | Light blue | `#A8C7FF` | Links and the primary button on dark pages. |

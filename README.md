@@ -43,25 +43,43 @@ neo-docs writes its work files to `.neo-docs/`. The folder ignores itself, and i
 
 ## Config
 
-One file, `neo-docs.config.json`. This example documents one library. The names in it, such as `@ng-nomads/ui-kit`, are placeholders for your own library:
+No config is needed to start. Add a key only when you need to change something. Paths are relative to the config file.
 
-```json
-{
-  "library": {
-    "root": "../my-library",
-    "entry": "projects/ui-kit/src/public-api.ts",
-    "sourceDir": "projects/ui-kit/src/lib",
-    "importName": "@ng-nomads/ui-kit"
-  },
-  "components": { "include": ["**"], "publicOnly": true },
-  "relations": { "exclude": ["@angular/common", "@angular/core#ElementRef", "rxjs*"] },
-  "site": { "theme": { "mode": "auto", "preset": "azure" } }
-}
+### 1. Start with no config
+
+```sh
+npx neo-docs dev
+npx neo-docs build
 ```
 
-Paths are relative to the config file. The component selectors can use any prefix, for example `nn-button` and `nn-text-input`. All options are in [docs/PLAN.md](docs/PLAN.md).
+neo-docs finds your libraries from `angular.json`, Nx `project.json` or npm and pnpm workspaces. A library is a project with an `ng-package.json`. Run `npx neo-docs libraries` to see what it found.
+
+### 2. Pick the libraries
+
+Is the wrong library found? Do you want one library only? Add `neo-docs.config.json` in the folder where you run neo-docs. This is all it needs. The name is a placeholder for your own package:
+
+```json
+{ "libraries": { "include": ["@ng-nomads/ui-kit"] } }
+```
+
+### 3. Add a key when you need it
+
+Each key is optional. Put it in the same file.
+
+| Key | Purpose | Default | Example |
+| --- | --- | --- | --- |
+| `preview.styles`, `preview.fonts` | Give the components their global styles and fonts. | none | `"preview": { "styles": ["projects/ui-kit/src/styles.scss"] }` |
+| `examples` | Change where the example files are. A glob. | `**/*.examples.md` | `"examples": "docs/**/*.examples.md"` |
+| `site.theme` | Set the colours of the site. See [docs/theming.md](docs/theming.md). | system mode, preset `azure` | `"site": { "theme": { "seed": "#0f766e" } }` |
+| `quality` | Show lint, test and coverage results on the pages. | off | `"quality": { "lint": { "enabled": true }, "tests": { "enabled": true } }` |
+| `guides` | Choose the markdown pages that become guides. | README, CONTRIBUTING, CHANGELOG, `docs/**/*.md` | `"guides": { "exclude": ["**/CLAUDE.md"] }` |
+| `relations.exclude` | Hide package items in the relation trees and diagrams. | nothing hidden | `"relations": { "exclude": ["rxjs*"] }` |
+| `site.dashboard` | Turn the dashboard off. | on | `"site": { "dashboard": false }` |
+| `libraries` | Document some libraries of a monorepo, not all. See [docs/monorepos.md](docs/monorepos.md). | all | `"libraries": { "exclude": ["@ng-nomads/ui-testing"] }` |
 
 `relations.exclude` removes package items from the relation trees and diagrams. A pattern is a package (`@angular/common`), a glob (`@angular/*`, `rxjs*`) or one item (`@angular/core#ElementRef`, `*#Ng*`). Your own library items always stay. The dashboard shows how many items are hidden.
+
+A config can also name one library with `library` (`root`, `entry`, `sourceDir` and `importName`, all four). The selectors can use any prefix, for example `nn-button`. All options are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Commands
 
