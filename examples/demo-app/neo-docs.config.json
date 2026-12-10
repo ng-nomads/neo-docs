@@ -1,0 +1,13 @@
+{
+  "$comment": "The public demo site: the docs of the sample library in ../ui-kit, and the Bundle page of this app (neo-docs analyze).",
+  "library": {
+    "root": "../ui-kit",
+    "entry": "src/public-api.ts",
+    "sourceDir": "src/lib",
+    "importName": "@ng-nomads/ui-kit"
+  },
+  "components": { "include": ["**"], "publicOnly": true },
+  "guides": { "include": ["README.md", "docs/**/*.md"] },
+  "site": { "theme": { "mode": "auto", "preset": "teal" } },
+  "analyze": { "enabled": true }
+}

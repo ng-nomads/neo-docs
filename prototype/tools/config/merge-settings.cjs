@@ -14,7 +14,7 @@ const LIBRARY_KEYS = Object.freeze([
   'relations', 'slug', 'title', 'description', 'root', 'entry', 'sourceDir',
 ]);
 /** Keys that are for the whole site: a library block cannot set them. */
-const SITE_KEYS = Object.freeze(['site', 'ai', 'playground', 'workspace', 'data', 'library', 'libraries']);
+const SITE_KEYS = Object.freeze(['site', 'ai', 'playground', 'workspace', 'data', 'library', 'libraries', 'analyze']);
 /** Keys of a library block that describe the library, not its docs options. */
 const IDENTITY_KEYS = Object.freeze(['slug', 'title', 'description', 'root', 'entry', 'sourceDir']);
 /**

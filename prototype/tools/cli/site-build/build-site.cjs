@@ -7,17 +7,21 @@
  *    self-hosted), with its own Angular output folder, so a running `neo-docs dev` is not touched;
  * 3. the shell: minified, content-hashed assets (bundle-shell.cjs), self-hosted shell fonts;
  * 4. `_headers` (Netlify, Cloudflare Pages): long cache for hashed files, CORS for preview/.
- * Then it checks the output: no dev client, no event stream, no layout editor, no font host.
+ * With `analyze.enabled: true` it also runs the bundle analysis of the app (analyze/site/bundle-data.cjs).
+ * Then it checks the output: no dev client, no event stream, no layout editor, no font host, and
+ * no folder of the build machine (home, workspace root, library roots, tmp: machine-folders.cjs).
  * More than one library (config forms B and C): one preview build per preview group in its own
  * workspace (preview/tools/workspace/), and the data files of each library hashed (libraries/).
  * `--split` (one site per library) and `--cache` are in libraries/build-libraries.cjs.
  */
 const fs = require('fs');
 const path = require('path');
-const { readConfig, HOME, FONT_CACHE } = require('../../../../preview/tools/read-config.cjs');
+const { readConfig, HOME, FONT_CACHE, ROOT } = require('../../../../preview/tools/read-config.cjs');
 const { requireTool } = require('../../install/load-module.cjs');
 const { buildPreview } = require('../../../../preview/tools/build-preview.cjs');
 const { listFiles } = require('../../../../preview/tools/generate/write-if-changed.cjs');
+const { libraryRootsOf } = require('../../../../preview/tools/strip-paths.cjs');
+const { findMachineFolders } = require('./machine-folders.cjs');
 const { runExtraction } = require('../library-steps.cjs');
 const { removeDataScripts } = require('./guides-build.cjs');
 const { bundleShell } = require('./bundle-shell.cjs');
@@ -25,6 +29,7 @@ const { writeHashed } = require('./hashed-file.cjs');
 const { lazyDataFiles } = require('./lazy-data.cjs');
 const { addLibraryFiles } = require('./libraries/library-files.cjs');
 const { createPhaseTimer } = require('../../profile/phase-timer.cjs');
+const { addBuildBundle } = require('../../analyze/site/bundle-data.cjs');
 const { buildGroups, hashGroupStyles } = require('../../../../preview/tools/workspace/build-workspace.cjs');
 const { groupOutput } = require('../../../../preview/tools/profiles/preview-groups.cjs');
 
@@ -82,6 +87,11 @@ function findForbidden(outDir) {
   });
 }
 
+/** Text files of the output that hold the home folder, the workspace root, a library root or the tmp folder of this machine. */
+function findMachinePaths(outDir) {
+  return findMachineFolders(outDir, [ROOT, process.cwd(), HOME, ...libraryRootsOf(readConfig())]);
+}
+
 /** The data files of a build: its own data folder, so a running `neo-docs dev` is not touched. */
 const overridesOf = (dataDir) => ({ data: path.join(dataDir, 'library.json'), sidecarData: path.join(dataDir, 'sidecars.js'), layoutData: path.join(dataDir, 'layout.js') });
 
@@ -111,6 +121,7 @@ async function finishSite(config, { siteRoot, outDir, timer, slugs = null, varia
   await buildSitePreview(config, { outDir, timer, slugs, variant });
   const libraryFiles = timer.measure('library data files (hashes)', () => addLibraryFiles({ dataDir, outDir }));
   const esbuild = esbuildOf(config);
+  await timer.measure('bundle analysis (analyze.enabled)', () => addBuildBundle(config, dataDir));
   const assets = await timer.measure('shell bundle (esbuild, fonts, hashes)', () => bundleShell({ esbuild, siteRoot, dataDir, outDir, cacheDir: FONT_CACHE, theme: config.theme, dashboard: config.dashboard }));
   fs.rmSync(path.join(dataDir, 'library.js'));
   fs.rmSync(path.join(dataDir, 'sidecars.js'));
@@ -121,6 +132,8 @@ async function finishSite(config, { siteRoot, outDir, timer, slugs = null, varia
   fs.writeFileSync(path.join(outDir, '_headers'), HEADERS);
   const forbidden = timer.measure('output check (no dev code)', () => findForbidden(outDir));
   if (forbidden.length) throw new Error(`the build output names dev or remote code:\n  ${forbidden.join('\n  ')}`);
+  const leaks = timer.measure('output check (no machine paths)', () => findMachinePaths(outDir));
+  if (leaks.length) throw new Error(`the build output names a folder of the build machine (it would publish the home folder or runner path):\n  ${leaks.join('\n  ')}`);
   return [...libraryFiles, ...assets];
 }
 
@@ -145,4 +158,4 @@ async function buildSite({ siteRoot, outDir }) {
   return { outDir, assets };
 }
 
-module.exports = { buildSite, findForbidden, finishSite, extractSite, resetOutput, overridesOf, BUILD_MARK };
+module.exports = { buildSite, findForbidden, findMachinePaths, finishSite, extractSite, resetOutput, overridesOf, BUILD_MARK };

@@ -12,12 +12,15 @@
  * preview, never half of one. An index.html with the same text is not written again.
  * The minified code is kept per script and content hash: in `neo-docs dev` a rebuild that gives the
  * same script (a comment or a whitespace edit) does not minify the 8 MB again (about 0.4 s).
+ * Last, the folders of the build machine are removed from all text (strip-paths.cjs): no home folder or project name in a published site.
  */
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
 const { listFiles, writeIfChanged } = require('./generate/write-if-changed.cjs');
+const { pathRoots, stripPaths, libraryRootsOf, TEXT_FILE } = require('./strip-paths.cjs');
+const { readConfig, ROOT, HOME, CACHE } = require('./read-config.cjs');
 
 const DIST = path.join(__dirname, '../dist');
 const SKIPPED = new Set(['index.html', 'prerendered-routes.json']);
@@ -41,12 +44,19 @@ function checkOutput(outputPath) {
   if (!isPreview) throw new Error(`inline-scripts: ${outputPath} is not a preview output. Pick an empty folder.`);
 }
 
-function inlinedHtml(distDir, isMinified) {
+/** A file of the build: text files without the build machine folders, other files as they are. */
+function fileText(distDir, file, roots) {
+  const content = fs.readFileSync(path.join(distDir, file));
+  return TEXT_FILE.test(file) ? Buffer.from(stripPaths(content.toString('utf8'), roots)) : content;
+}
+
+function inlinedHtml(distDir, isMinified, roots) {
   let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8').replace(/<link rel="modulepreload"[^>]*>/g, '');
+  html = stripPaths(html, roots);
   return html.replace(/<script src="([^"]+\.js)" type="module"><\/script>/g, (tag, file) => {
     const built = fs.readFileSync(path.join(distDir, file), 'utf8');
     const code = isMinified ? minifyOnce(file, built) : built;
-    return `<script type="module">\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
+    return `<script type="module">\n${stripPaths(code, roots).replace(/<\/script/gi, '<\\/script')}\n</script>`;
   });
 }
 
@@ -56,17 +66,19 @@ function inlinedHtml(distDir, isMinified) {
  * @param options.isMinified false in `neo-docs dev`, so a rebuild is quicker
  * @param options.keepFolders sub-folders of the output that another build writes (the preview groups
  *   of more than one library, preview/<name>/): their files are not removed
+ * @param options.previewFolders the Angular workspace folders of this build (written as `<preview>/` in the output)
  */
-function inlineScripts(outputPath, { distDir = DIST, isMinified = true, keepFolders = [] } = {}) {
+function inlineScripts(outputPath, { distDir = DIST, isMinified = true, keepFolders = [], previewFolders = [] } = {}) {
   const chunks = fs.readdirSync(distDir).filter((name) => /^chunk-.*\.js$/.test(name));
   if (chunks.length) throw new Error(`inline-scripts: the build has lazy chunks (${chunks.join(', ')}). Remove the dynamic import that makes them.`);
   checkOutput(outputPath);
-  const html = inlinedHtml(distDir, isMinified);
+  const roots = pathRoots({ libraryRoots: libraryRootsOf(readConfig()), previewRoots: [...previewFolders, HOME], otherRoots: [ROOT, CACHE] });
+  const html = inlinedHtml(distDir, isMinified, roots);
   const files = listFiles(distDir).filter((file) => !SKIPPED.has(file) && !/^[^/\\]+\.js$/.test(file));
   const wanted = new Set([...files, 'index.html']);
   const isKept = (file) => keepFolders.some((folder) => file.startsWith(`${folder}${path.sep}`));
   listFiles(outputPath).filter((file) => !wanted.has(file) && !isKept(file)).forEach((file) => fs.rmSync(path.join(outputPath, file)));
-  files.forEach((file) => writeIfChanged(path.join(outputPath, file), fs.readFileSync(path.join(distDir, file))));
+  files.forEach((file) => writeIfChanged(path.join(outputPath, file), fileText(distDir, file, roots)));
   const indexFile = path.join(outputPath, 'index.html');
   const isSame = fs.existsSync(indexFile) && fs.readFileSync(indexFile, 'utf8') === html;
   if (!isSame) {

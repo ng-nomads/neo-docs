@@ -1,0 +1,44 @@
+/*
+ * The treemap of the Bundle page (js/bundle/treemap/). The tiles are placed by the script (left,
+ * top, width, height in percent). Quiet fills from the theme tokens: the accent tint marks initial
+ * files and your code; packages and lazy files are neutral.
+ */
+.tm { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.tm-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 36px; margin-bottom: 8px; font-size: 14px; }
+.tm-trail .ms { font-size: 18px; color: var(--ink-3); }
+.tm-crumb { min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; text-align: left; }
+.tm-crumb:hover { background: var(--primary-weak); text-decoration: underline; }
+.tm-crumb:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.tm-here { padding: 4px 8px; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+
+.tm-frame { position: relative; height: 420px; overflow: hidden; border-radius: var(--radius-sm); }
+.tm-cell { position: absolute; box-sizing: border-box; padding: 1px; }
+.tm-cell > .tm-tile { width: 100%; height: 100%; }
+.tm-tile {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; box-sizing: border-box;
+  min-width: 0; padding: 6px 8px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 4px;
+  background: var(--surface-2); color: var(--ink); font: inherit; text-align: left;
+}
+button.tm-tile { cursor: pointer; }
+button.tm-tile:hover { border-color: var(--primary); }
+button.tm-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-color: var(--primary); }
+.tm-tile.is-initial, .tm-tile.is-own { background: var(--primary-weak-2); }
+.tm-tile.is-lazy, .tm-tile.is-package { background: var(--surface-3); }
+.tm-tile.is-generated, .tm-tile.is-rest { background: var(--surface-2); border-style: dashed; }
+.tm-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12.5px/16px var(--mono); }
+.tm-size { color: var(--ink-2); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.tm-tile.is-small .tm-label, .tm-tile.is-small .tm-size { display: none; }
+
+.tm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; color: var(--ink-3); font-size: 13px; }
+.tm-key { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--line-2); border-radius: 3px; }
+.tm-key:not(:first-child) { margin-left: 8px; }
+.tm-key.is-initial, .tm-key.is-own { background: var(--primary-weak-2); }
+.tm-key.is-lazy, .tm-key.is-package { background: var(--surface-3); }
+.tm-key.is-generated { background: var(--surface-2); border-style: dashed; }
+.tm-hint { margin-left: auto; }
+
+@media (max-width: 700px) {
+  .tm { padding: 8px; }
+  .tm-frame { height: 320px; }
+  .tm-hint { margin-left: 0; flex-basis: 100%; }
+}

@@ -8,7 +8,7 @@
 @media (max-width: 900px) {
   .top { gap: 4px; padding: 0 8px 0 4px; }
   .top-nav { order: -1; margin-left: 0; }
-  .top-nav #dashboardLink { display: none; }
+  .top-nav #dashboardLink, .top-nav #bundleLink { display: none; }
   .top-link { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .top-link-text, .top-link-caret { display: none; }
   .top-link-icon { display: inline-block; font-size: 24px; }

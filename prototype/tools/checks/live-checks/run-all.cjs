@@ -8,6 +8,7 @@
  * The multi-library check runs its own dev server for trial-multi/ on a free port.
  * The multi-library builds check builds the fixture (one site, --split, --cache, two preview groups)
  * into .cache/live-checks/library-builds and serves it on :8896 itself.
+ * The bundle page check runs neo-docs analyze on examples/demo-app and its own dev server on a free port.
  * Usage: node prototype/tools/checks/live-checks/run-all.cjs (or npm run checks)
  * Exit code 1 when one suite fails. The FAIL lines of each suite are printed under the table.
  */
@@ -35,6 +36,7 @@ const SUITES = [
   { name: 'dashboard and tree', script: 'checks/live-checks/dashboard/run-dashboard.cjs' },
   { name: 'guides and diagrams', script: 'checks/live-checks/guides/run-guides.cjs' },
   { name: 'multi-library site', script: 'checks/live-checks/multi-library/run-multi-library.cjs' },
+  { name: 'bundle page', script: 'checks/live-checks/bundle/run-bundle.cjs' },
 ];
 
 /**

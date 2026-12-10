@@ -41,7 +41,7 @@ test('no inventory file: the page is the same and nothing is written', () => {
   const { root, dataDir, outDir } = makeFolders();
   try {
     assert.deepStrictEqual(addLazyData(PAGE, { dataDir, outDir }), { html: PAGE, written: [] });
-    assert.deepStrictEqual(lazyDataFiles(), ['inventory.js']);
+    assert.deepStrictEqual(lazyDataFiles(), ['inventory.js', 'bundle.js']);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

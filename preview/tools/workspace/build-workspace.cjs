@@ -36,7 +36,7 @@ async function buildGroups(config, { outputPath, slugs = null, variant = '', dis
     }));
     const target = groupOutput(outputPath, group);
     const keepFolders = group.isDefault ? otherGroupFolders(groups) : [];
-    timer.measure('preview > inline scripts', () => inlineScripts(target, { distDir: path.join(distDir, 'browser'), keepFolders }));
+    timer.measure('preview > inline scripts', () => inlineScripts(target, { distDir: path.join(distDir, 'browser'), keepFolders, previewFolders: [group.workspace.dir] }));
   }
   return groups;
 }

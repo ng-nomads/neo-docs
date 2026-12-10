@@ -1,5 +1,7 @@
 # Anatomy tags: a guide for library authors
 
+This is the reference for tags and docs files. For the big picture, a worked example and the layout editor, read [How the anatomy works](anatomy.md).
+
 neo-docs shows a component with notes around it. Each note is a **section**: a short title, a few inputs, and an arrow to a part of the component. You can set the sections in the library source with one JSDoc tag, `@anatomy`. You can also set them in a docs file next to the library. This guide shows both.
 
 ## 1. The `@anatomy` tag
@@ -81,7 +83,7 @@ A doc-only arg, such as `reserveStartIconSpace`, is not an input of the componen
 | Doc-only args | Added from the docs file `anatomy` | Added | None |
 | Real inputs listed in the docs file `anatomy` | Ignored (warning in `gaps`) | Used | Not applicable |
 
-**Auto.** With neither tags nor a docs file, neo-docs picks at most 6 inputs. Required inputs come first, then switches and selects, then numbers and text. It skips deprecated inputs and inputs that are not editable. It groups them by a name rule into "Set the content", "Set the state", "Pick the style" and "Set the options". Auto sections have no arrow target.
+**Auto.** With neither tags nor a docs file, neo-docs picks at most 6 inputs. Required inputs come first, then switches and selects, then numbers and text. It skips deprecated inputs and inputs that are not editable. It groups them by a name rule into "Set the content", "Set the state", "Pick the style" and "Set the options". Auto sections have no `part`. The arrow target is guessed from the name of the first input (see [anatomy.md](anatomy.md)).
 
 ## 5. Full example
 

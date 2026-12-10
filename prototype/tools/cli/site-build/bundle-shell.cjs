@@ -6,6 +6,7 @@
  * - data scripts (`data/*.js`, classic scripts) come from the build's own data folder, hashed (assets/);
  * - lazy data files (the inventory) are hashed too and named in a meta tag (lazy-data.cjs), only
  *   when `site.dashboard` is on; off: no Dashboard link and the off meta tag (dashboard-option.cjs);
+ *   the bundle analysis too, when `analyze.enabled` wrote data/bundle.js (analyze/site/bundle-data.cjs);
  * - the guides (index and pages) are hashed and the index is named in a meta tag (guides-build.cjs);
  * - the Mermaid chunk is bundled only when a page has a diagram (mermaid-chunk.cjs);
  * - the local stylesheet is bundled with its @import files, minified and hashed;
@@ -69,7 +70,7 @@ async function bundleShell(options) {
   written.push(...dataFiles, ...moduleFiles);
   const tags = [...dataFiles.map((file) => `<script src="${file}"></script>`), ...moduleFiles.map((file) => `<script type="module" src="${file}"></script>`)];
   html = html.replace(DATA_SCRIPT, '').replace(MODULE_SCRIPT, '').replace('</body>', `${tags.join('\n')}\n</body>`);
-  const lazy = isDashboardOn ? addLazyData(html, options) : { html, written: [] };
+  const lazy = addLazyData(html, { ...options, isDashboardOn });
   const guides = addGuides(lazy.html, options);
   const mermaid = addMermaid(guides.html, options);
   fs.writeFileSync(path.join(outDir, 'index.html'), mermaid.html);

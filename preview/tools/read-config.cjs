@@ -13,6 +13,7 @@ const { readThemeConfig } = require('../../prototype/tools/theme/read-theme-conf
 const { readDashboardOption } = require('../../prototype/tools/site-options/dashboard-option.cjs');
 const { readGuidesConfig } = require('../../prototype/tools/extract/guides/guides-config.cjs');
 const { readRelationsConfig } = require('../../prototype/tools/config/relations-config.cjs');
+const { readAnalyzeConfig } = require('../../prototype/tools/analyze/config/analyze-config.cjs');
 const { readLibraryPlan } = require('../../prototype/tools/config/library-plan.cjs');
 const { libraryArguments } = require('../../prototype/tools/config/library-filter.cjs');
 const { hasProjectPackage } = require('../../prototype/tools/install/load-module.cjs');
@@ -144,6 +145,8 @@ function readConfig() {
     guides: readGuidesConfig(raw.guides),
     /** The relation views: `exclude` hides package items (config/relations-config.cjs). Default: nothing hidden. */
     relations: readRelationsConfig(raw.relations),
+    /** The bundle analyzer: off unless `analyze.enabled` is true (analyze/config/analyze-config.cjs). */
+    analyze: readAnalyzeConfig(raw, file),
   };
 }
 

@@ -26,12 +26,18 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             examples/ui-kit/package-lock.json
+            examples/demo-app/package-lock.json
       - name: Install and pack neo-docs
         run: |
           npm ci
           npm pack --pack-destination "$RUNNER_TEMP"
-      - name: Build the demo site
+      - name: Install the sample library
         working-directory: examples/ui-kit
+        run: npm ci
+      # The demo site: the docs of examples/ui-kit, and the Bundle page of the sample app
+      # (examples/demo-app/neo-docs.config.json has "analyze": { "enabled": true }).
+      - name: Build the demo site
+        working-directory: examples/demo-app
         run: |
           npm ci
           npm install --no-save "$RUNNER_TEMP"/ng-nomads-neo-docs-*.tgz

@@ -38,6 +38,8 @@ import { needsOtherLibrary } from '../libraries/boot/boot-library.js';
 import { startSwitcher } from '../libraries/switcher/library-switcher.js';
 import { bindSitePages } from '../libraries/home/site-pages.js';
 import { bindNavMenu, openNavMenu } from '../navigation/menu/nav-menu.js';
+import { bindBundle } from '../bundle/bundle-page.js';
+import { addBundleLink } from '../bundle/bundle-header.js';
 
 /**
  * Opens the page of a component, by setting the hash of the address.
@@ -173,7 +175,9 @@ export function startApp() {
   bindSearch(go);
   bindAiDialog();
   hideDashboardLinks();
+  addBundleLink();
   bindDashboard($('#page'));
+  bindBundle($('#page'));
   bindGuides($('#page'));
   bindRelationTrees($('#page'));
   bindDiagrams($('#page'));

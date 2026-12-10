@@ -6,7 +6,8 @@
  * no dev request, the live stage and every frame render, the icon shows its glyph at once, no
  * page or console errors, the saved note layout is in the site data, the inventory is a hashed
  * asset named by its meta tag (loaded only when needed), and the layout editor
- * (dev only) is in no output file and not on the page.
+ * (dev only) is in no output file and not on the page, and no output file names the home folder,
+ * the workspace root or the tmp folder of the build machine.
  * Usage: node prototype/tools/checks/live-checks/static-build/run-build-check.cjs
  */
 const fs = require('fs');
@@ -15,7 +16,7 @@ const { execFileSync } = require('child_process');
 const { chromium, OUT, makeReport } = require('../live-browser.cjs');
 const { probeScript } = require('../icon-font/frame-probe.cjs');
 const { startStaticServer } = require('./static-server.cjs');
-const { findForbidden } = require('../../../cli/site-build/build-site.cjs');
+const { findForbidden, findMachinePaths } = require('../../../cli/site-build/build-site.cjs');
 const { readConfig } = require('../../../../../preview/tools/read-config.cjs');
 const { readLayout } = require('../../../../../preview/tools/generate/layout-file.cjs');
 const { PREFIX } = require('../library-names.cjs');
@@ -45,6 +46,8 @@ async function checkLayout(page) {
   report.check('the saved note layout is baked into the site data', baked === JSON.stringify(readLayout(readConfig().layout)), baked.slice(0, 60));
   const forbidden = findForbidden(SITE);
   const onPage = await page.evaluate(() => !!document.querySelector('[data-act="edit-layout"]') || 'neoDocsDev' in window || !!document.querySelector('script[src*="layout-edit"], script[src*="dev-client"]'));
+  const leaks = findMachinePaths(SITE);
+  report.check('no absolute path of the build machine in the output (home, workspace root, tmp)', !leaks.length, leaks.slice(0, 2).join(' '));
   report.check('no layout editor or dev code in the output', !forbidden.length && !onPage, forbidden.slice(0, 2).join(' '));
 }
 

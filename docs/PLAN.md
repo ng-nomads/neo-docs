@@ -158,7 +158,7 @@ Arrows (2026-12-08): each arrow has three handles, shown for the note under the 
 
 ### Page and tree
 
-- Component page: anatomy hero, "Variants", "Examples" (title, description, live render, code with Copy: the full generated file with imports, plus a template-only tab), "Used in examples".
+- Component page: anatomy view, "Variants", "Examples" (title, description, live render, code with Copy: the full generated file with imports, plus a template-only tab), "Used in examples".
 - Tree: "Examples" lists pattern pages, grouped by folder. A pattern page shows its examples the same way.
 
 ## 0. Decisions at a glance
@@ -646,6 +646,22 @@ data/guides.json                       # the workspace guides
 
 Preview and build fields (phases 6 and 7, docs/MULTI-LIBRARY.md 13.3). `libraries[].preview` is the preview folder of the library (`preview/`, or `preview/<group>/` for a second preview group); the frame URL is `<preview>index.html?lib=<slug>&entry=<id>`. In the static build, `libraries[].fileUrls` has the hashed URL (`assets/libraries/<slug>/<name>.<hash>.js`) of each `files` value, and `site.js` has those URLs in `files`. A `neo-docs build --split` site has `split: true`, one library (its data files in the data root) and `otherLibraries: [{ slug, name, version, title, url: '../<slug>/' }]`.
 
+### 3.7 Bundle analysis (`analyze.json`, schema 1; section 4.b)
+
+One JSON object, no time stamps, every list sorted (same input, same bytes). Sizes are bytes.
+
+```text
+schema, project, configuration, angular (version of @angular/core), builder
+totals     { initial, lazy, all }: { files, raw, gzip, brotli }  (sums of the measured files)
+chunks[]   { file, name, type: script|style, isInitial, routes[], entry, raw, gzip, brotli, metafileBytes,
+             packages[]: { name, kind: package|own|generated, raw, files[]: { path, raw } } }   (raw of a part: share of the raw size)
+packages[] { name, kind, raw, gzip, brotli (estimates), percent (of all raw), chunks[] }
+inputs[]   the 20 biggest source files: { path, package, kind, raw, chunks[] }
+budgets[]  { type, name?, label, size, count, over, status: ok|warning|error|skipped, limits[]: { severity, side: max|min, text, bytes } }
+```
+
+Site data (only with `analyze.enabled`): dev `data/bundle.js` (`window.NEO_BUNDLE`) and `data/bundle.json`; the static build hashes the script to `assets/bundle.<hash>.js` and names it in `<meta name="neo-data-bundle">` (lazy data, `cli/site-build/lazy-data.cjs`); `data/bundle.json` stays for tools. The shell shows the "Bundle" header item and the `#/bundle` route only when that meta tag is there.
+
 ## 4. Config file
 
 `neo-docs.config.ts` at the library repo root. It is loaded with `jiti`, so enums and imports work. `defineConfig()` gives types. `neo-docs check` validates the config with the same schema (zod).
@@ -839,6 +855,36 @@ Package items such as `NgClass` (used in a template) or `CommonModule` (imported
 - More than one library: the block is allowed at the top level and in `libraries.settings.<package>`. The two lists are joined (union), not replaced.
 - A wrong value (not an object, a list with a non-string, an unknown key) stops the run with one line that names the option.
 - Code: `prototype/tools/config/relations-config.cjs`, `prototype/tools/extract/inventory/relations/exclude-externals.cjs`, `prototype/js/dashboard/views/hidden-note.js`. Tests next to each file.
+
+### 4.b Production bundle analyzer (`analyze`, built; owner request, 2026-12-10)
+
+`neo-docs analyze` measures the production build of an Angular app. The Bundle page shows it only when the config turns it on.
+
+```json
+"analyze": { "enabled": true, "project": "demo-app", "configuration": "production", "statsFile": "dist/demo-app/browser-stats.json" }
+```
+
+- `enabled`: default `false`. Off, `neo-docs build` and `neo-docs dev` do not run or read an analysis, and the site has no Bundle item, route or data, also when `.neo-docs/analyze/**/analyze.json` exists. The output is the same as before. `neo-docs analyze` runs in both cases; off, it prints "The Bundle page is off. Set analyze.enabled to true in neo-docs.config.json to show it."
+- `project`: the application project (`projectType: "application"`) of `angular.json`. Default: the only one. More than one and no `project` (or `--project`): the command lists them and stops.
+- `configuration`: default `production`. Its `budgets` (else the budgets of the build options) are checked.
+- `statsFile`: an esbuild stats file of an earlier `ng build --stats-json`. Then nothing is built; the output files must be in its `browser` folder (or next to it).
+- The Angular workspace is `workspace.root`, else the config folder.
+- On, `neo-docs build` runs a new analysis (one extra `ng build`; a budget error does not stop the build). `neo-docs dev` never builds the app: on each page load it shows the last analysis that `neo-docs analyze` wrote.
+- A wrong value (not an object, `enabled` not a boolean, an empty text, an unknown key) stops with one line that names the option. The block is for the whole site: `libraries.settings.<package>.analyze` is an error.
+
+How it works (`prototype/tools/analyze/`):
+
+1. Build: the project's own Angular CLI (found from the workspace up, as the preview build finds it) runs `ng build <project> --configuration <c> --stats-json --output-path <analysis folder>/build`, so the project's `dist/` is not touched. Builder `@angular/build:application` (or `@angular-devkit/build-angular:application`) only; the webpack `browser` builder stops with "not supported yet". A failed `ng build` that wrote a stats file (a budget error) goes on.
+2. Owners: each metafile input is a package (the part after the last `node_modules/`, so nested and pnpm `.pnpm/<x>/node_modules/<pkg>` paths work; `@scope/name`), "your code" (a path relative to the workspace; a component stylesheet `angular:styles/component:...;<file>` is `<file> (styles)`), or "angular (generated)" (other virtual inputs). No absolute path is written: outside the workspace a path keeps its last two parts.
+3. Initial and lazy: initial files are the scripts, stylesheets and module preloads of the built `index.html` and their static imports (kind `import-statement`), transitively. Every other JS or CSS output is lazy.
+4. Routes (best effort): a lazy chunk whose entry file is loaded by `import('<original>')` gets the `path` of the route object around that call, with the paths of the objects around it and the route of a lazy routes file in front. A shared lazy chunk gets the routes of the lazy chunks that import it. Else the table shows the file name.
+5. Sizes: raw, gzip (zlib level 9) and brotli (quality 11) of each file on disk. `bytesInOutput` of esbuild is counted before the Angular optimizer runs, so the parts of a chunk are scaled to its raw size (largest remainder, whole bytes): the parts add up to the raw size exactly. These are "shares of the raw size". The package gzip and brotli values in `analyze.json` are estimates (the chunk's compressed size in proportion).
+6. Budgets: the Angular CLI rules (`@angular/build` `utils/bundle-calculator`): 1 kb = 1000 bytes, `%` of `baseline`, `maximum*`, `minimum*`, `warning`/`error` (both sides). Types `initial`, `all`, `allScript`, `any`, `anyScript`, `anyComponentStyle` (the component `.css` outputs of the metafile), `bundle` (by name). Another type is `skipped`. Status: the worst limit, `ok`, `warning` or `error`.
+7. Exit code of `neo-docs analyze`: 1 when a budget has the status `error` (for CI), else 0.
+
+Analysis folder: installed `<project>/.neo-docs/analyze/<app>/` (`analyze.json`, `build/`); checkout `.cache/analyze/<app>/`. `--out <folder>` writes it elsewhere (the site does not read that folder).
+
+Code: `prototype/tools/analyze/` (config, build, metafile, sizes, budgets, report, site), shell `prototype/js/bundle/`, live check `prototype/tools/checks/live-checks/bundle/`. Tests next to each file; fixture in `prototype/tools/analyze/fixtures/`.
 
 ## 5. Runtime: live rendering
 
@@ -1153,7 +1199,7 @@ A library author can set the notes in the source with `@anatomy <Section title>`
 ### 7.1 Look
 
 - Angular Material 3 with `mat.theme((color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette), typography: Roboto, density: 0))`. Light and dark, from `theme.mode`.
-- The anatomy hero keeps the anatomy look: `--anatomy-paper: #f5f8fd`, `--anatomy-accent: #0062c4`, ink `#1f2a3a`, Architects Daughter for the note titles only.
+- The anatomy view keeps the anatomy look: `--anatomy-paper: #f5f8fd`, `--anatomy-accent: #0062c4`, ink `#1f2a3a`, Architects Daughter for the note titles only.
 - Owner UI rules: Roboto for all UI text; a restrained accent; no pale tinted pills with mono text; no tiny uppercase labels; no rounded-full everything. Selectors and types show as plain code text in tables, not as pills.
 
 **Theming (owner request, 2026-12-09).** All colours are CSS custom properties (`prototype/css/shell/tokens.css`, light and dark). Full guide for library teams: `docs/theming.md`.
@@ -1163,7 +1209,7 @@ A library author can set the notes in the source with `@anatomy <Section title>`
 - A seed gives six tokens per mode: `--primary`, `--primary-hover`, `--on-primary`, `--primary-weak`, `--primary-weak-2`, `--tok-key`. The tools keep the hue and change the OKLCH lightness until each text pair has a WCAG contrast of 4.5 or more. Pure JavaScript. No package.
 - The dev server and the build replace `<!-- neo-docs:theme -->` in the head with one `<style>` and one small script. The script reads the saved choice and sets `data-theme`, `data-theme-mode` and `data-accent` on `<html>` before the first paint. There is no flash of the wrong theme.
 - The viewer menu (header, right) has Light, Dark, Auto and the accent. It saves the choice in `localStorage` (`neo-theme`, `neo-accent`). The config gives the default. When `tokens` set `--primary`, the menu shows no accent choice.
-- The anatomy hero keeps its paper, ink and layout. Only the active note, the wires and the light wash follow `--primary`; dark mode uses its existing variables. The preview iframe is not themed: the library themes its component.
+- The anatomy view keeps its paper, ink and layout. Only the active note, the wires and the light wash follow `--primary`; dark mode uses its existing variables. The preview iframe is not themed: the library themes its component.
 
 ### 7.2 Routes
 
@@ -1230,14 +1276,14 @@ More than one library (docs/MULTI-LIBRARY.md 4.3, 13.2). The shell adds the slug
   - Composition diagram (`composition/`), "Uses and used by" with a "Diagram | Tree" switch (Diagram from 900 px, Tree below; the reader's pick stays). The entity in the middle, users on the left, what it encompasses (package classes too) on the right, each side in groups: Template, Queries, Injection, Model types; more than 8 in a group shows "+N more". Template use and imports: solid line, open arrow; injection, queries and types: dashed line, open arrow (UML dependency). Labels in plain words. A "+" control on a member opens one more level right under it, indented, with an elbow line; the child box names the relation (lazy; the entity and the member are left out, so no cycle). Opening makes the diagram taller, never wider. The entity is centred on the shorter side, so each bus ends at its last line. The tree (Encompasses, Used by, External) stays, with its keys.
   - Phone menu sheet (`navigation/menu/sheet-guides.js`): a top row Components, Guides, Dashboard (the shown part has the accent line); Guides shows the guide groups, then the guides of a group with "All groups" to go back, as Components does. On a guide page the sheet opens at Guides.
   - Library map (`map/`, `#/dashboard/map`, linked from the overview), redesigned after owner review: one card per base (a class, interface or package class that something extends or implements), biggest first. The card head is the base (icon, name, package or Kind · Public/Internal) and a sentence ("Implemented by 25 components"). The children are a wrapped grid (no sideways scroll), joined to the base by one rail line (solid for extends, dashed for implements, a hollow triangle at the base); a child that also extends or implements other bases says so on a quiet line with links; more than 12 children show "Show all N". A base that is the child of a base is nested in its parent's card (a chain reads top down). An index of all bases with counts (sticky on wide screens, a list to open on narrow ones) jumps to a card. Filters: Kind and Access menu buttons in the look of the search filters, with counts. On a phone a card shows 6 children before "Show all N". The item-view class diagram scales down (to 70 %) before it scrolls.
-- Component page. "Technical implementation details" comes after the API section. It shows the relation tree of the component, with the import line. The anatomy hero does not change.
+- Component page. "Technical implementation details" comes after the API section. It shows the relation tree of the component, with the import line. The anatomy view does not change.
 - Search. Services, models, functions and the other declarations are in the search after the inventory loads. The search does not load it at the start: the search of components stays instant, and a reader who looks for a component does not get 0.5 MB. The Kind filter lists every kind with its count from `library.json`; a kind that only the inventory has loads it. "Include services, models and functions" under the results loads it too. A hit opens its item view.
 - Check: `prototype/tools/checks/live-checks/dashboard/`.
 
 **Component page (center, max 1200 px).**
 
 1. **Title block.** Name, one-line summary, selector and import line as code with a copy button, deprecation notice if any, links to source and to the playground.
-2. **Anatomy hero.** The preview iframe on the anatomy paper. Direct strategy, anatomy on. Notes edit args live. A "Reset" button and an "Open in playground" button carry the current args.
+2. **Anatomy view.** The preview iframe on the anatomy paper. Direct strategy, anatomy on. Notes edit args live. A "Reset" button and an "Open in playground" button carry the current args.
 3. **API section.** Tables in this order: Inputs (grouped by category; columns: name, type, default, description; required inputs first with the word "Required"; a filter field when there are more than 12 inputs), Two-way bindings (`model`), Outputs (name, payload, description), Slots (selector, description, conditional), Host (bindings and listeners), Forms (CVA, validator), Public methods. An empty table is not shown.
 4. **Docs section.** Loads when it comes near the viewport (`@defer (on viewport)`).
    - One page: it renders with no tab bar.
@@ -1283,7 +1329,7 @@ More than one library (docs/MULTI-LIBRARY.md 4.3, 13.2). The shell adds the slug
 ### 7.6 Code viewer and full tree (owner request, 2026-12-03)
 
 - **Full list.** The header menu (section 7.3; it replaced the left tree on 2026-12-09) shows every public component, directive and pipe in the manifest, grouped by folder or story title, with a count per group. Search covers the same set. Entities that are not exported from the entry file (for example library demo components) are hidden by default and shown with an "Internal" label when `navigation.showHidden` is on.
-- **Code viewer.** Every component page has a "Code" section under the anatomy hero. It shows the code for the current state, so teams can copy it into their apps.
+- **Code viewer.** Every component page has a "Code" section under the anatomy view. It shows the code for the current state, so teams can copy it into their apps.
   - HTML: the usage template with non-default inputs and all required inputs, bound outputs as handlers, and projected content.
   - TypeScript: a minimal standalone host with the public import path (from the library entry point), the imports the template needs, typed fields and handler stubs.
   - Each tab has Copy. On success it shows "Code copied". On failure it shows "Copy failed. Select the code and press Ctrl+C." The caller gives the message text ("Config copied" for the MCP config).
@@ -1321,6 +1367,7 @@ The npm package is `@ng-nomads/neo-docs`. Its one bin is `neo-docs`. The table u
 | `neo-docs build --library <slug or package>`… | Only the named libraries (a config with more than one library). The extract, the preview and the site have only those libraries. An unknown name stops the build with one sentence. |
 | `neo-docs build --split` | One site per library in `<out>/<slug>/`. Links to the other libraries are relative (`../<slug>/`). One extract for all libraries. |
 | `neo-docs build --cache <dir>` | Keeps each built site (or each split site) under a key of its inputs. A hit copies the folder: the same bytes as a fresh build. Keys: docs/MULTI-LIBRARY.md 13.3 item 10. |
+| `neo-docs analyze [--project <name>] [--stats <file>] [--out <folder>]` | Production bundle analyzer (section 4.b): `ng build --stats-json` of the app, `analyze.json` (section 3.7) and a summary. Exit 1 on a budget error. The Bundle page shows it with `analyze.enabled: true`. |
 | `neo-docs libraries [--changed <git ref>]` | Prints the libraries of the config, their dependsOn and preview groups. `--changed` prints only the libraries that a change since the ref needs (for CI). |
 | `neo-docs serve [dir]` | Serves a built site for a local check. It sends the CORS header for `/preview/*`. With `ai.mcp` on, it also serves MCP over streamable HTTP at `/mcp` (section 8.5). |
 | `neo-docs skill --out <dir>` | Writes the Agent Skill for the library to a folder (section 8.5). |
@@ -1328,7 +1375,7 @@ The npm package is `@ng-nomads/neo-docs`. Its one bin is `neo-docs`. The table u
 
 Port of `dev`: `--port`, else `NEO_DOCS_PORT` or `PORT`, else 8888. A port in use moves to the next free port, unless `--strict-port` is set. `dev` has hot reload. The static build has no watch code.
 
-Prototype status: the CLI in this repo has `dev`, `build`, `check` and `libraries`. The other rows are planned. All flags are in the root `README.md`.
+Prototype status: the CLI in this repo has `dev`, `build`, `check`, `libraries` and `analyze`. The other rows are planned. All flags are in the root `README.md`.
 
 Common options: `-c, --config <file>`, `--root <repo>`, `--base-href <path>`, `--out <dir>`.
 
@@ -1587,7 +1634,7 @@ Validate on the trial library: navigation by `storyTitle` matches the order of t
 
 ### M3: Live render and anatomy (2–3 weeks)
 
-Deliver: `anatomy-core` extracted and released (addon 0.3.0 still green); `preview` package with the direct and example strategies, the required-sample rule, `twoWayBinding` for models, args store, event recorder, anatomy mount and bridge; the sandboxed iframe with the memory-storage shim; generated registry; preview build in `neo-docs build` and `neo-docs dev` (both send the preview CORS header); the anatomy hero on component pages; automatic notes; sidecar support; the `codegen` package and the code viewer with the C8 compile job in CI.
+Deliver: `anatomy-core` extracted and released (addon 0.3.0 still green); `preview` package with the direct and example strategies, the required-sample rule, `twoWayBinding` for models, args store, event recorder, anatomy mount and bridge; the sandboxed iframe with the memory-storage shim; generated registry; preview build in `neo-docs build` and `neo-docs dev` (both send the preview CORS header); the anatomy view on component pages; automatic notes; sidecar support; the `codegen` package and the code viewer with the C8 compile job in CI.
 
 Acceptance:
 

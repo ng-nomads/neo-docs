@@ -1,7 +1,7 @@
 // @ts-check
 /*
- * The routes of the pages that are not a component page: the Dashboard (#/dashboard...) and the
- * guides (#/guides...). They keep the component state (values, content, event log) as it is.
+ * The routes of the pages that are not a component page: the Dashboard (#/dashboard...), the
+ * guides (#/guides...) and the Bundle page (#/bundle, only with the analysis). They keep the component state (values, content, event log) as it is.
  * More than one library: the site pages first (libraries home, all-libraries dashboard, old-link
  * chooser; libraries/home/site-pages.js); a library page reads its local address (core/site-scope.js).
  * The header marks the menu of the open page (aria-current). app.js asks here first, then routes a
@@ -16,9 +16,10 @@ import { removePresent } from '../present/present-mode.js';
 import { isMultiLibrary, isSitePage, libraryHref, localHash } from '../core/site-scope.js';
 import { routeSitePage } from '../libraries/home/site-pages.js';
 import { refreshSwitcher } from '../libraries/switcher/library-switcher.js';
+import { isBundleHash, renderBundle } from '../bundle/bundle-page.js';
 
 /** The views that are not a component page. */
-const OTHER_VIEWS = ['pattern', 'dashboard', 'guides', 'libraries'];
+const OTHER_VIEWS = ['pattern', 'dashboard', 'guides', 'libraries', 'bundle'];
 
 /**
  * Tells if a view is not a component page (a pattern page, the Dashboard, a guide).
@@ -48,6 +49,7 @@ function enterOtherPage(view) {
  * @returns {boolean} True when it drew a page.
  */
 export function routeOtherPage() {
+  if (isBundleHash()) { enterOtherPage('bundle'); renderBundle(); return true; }
   if (routeSitePage(enterOtherPage)) return true;
   openHomeAsDashboard();
   if (isDashboardHash()) { enterOtherPage('dashboard'); renderDashboard(); return true; }
@@ -66,7 +68,7 @@ export function markHeaderLinks() {
     $('a.brand')?.setAttribute('href', '#/');
     refreshSwitcher();
   }
-  [['#dashboardLink', 'dashboard'], ['#guidesOpen', 'guides']].forEach(([selector, view]) => {
+  [['#dashboardLink', 'dashboard'], ['#guidesOpen', 'guides'], ['#bundleLink', 'bundle']].forEach(([selector, view]) => {
     const link = $(selector);
     if (!link) return;
     if (state.view === view) link.setAttribute('aria-current', 'page');

@@ -1,0 +1,27 @@
+{
+  "name": "@ng-nomads/demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small sample Angular app with lazy routes. neo-docs analyzes its production bundle for the live demo.",
+  "license": "MIT",
+  "scripts": {
+    "build": "ng build",
+    "analyze": "neo-docs analyze"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.0"
+  }
+}

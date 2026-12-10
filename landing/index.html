@@ -291,13 +291,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <img src="assets/anatomy-hero-light.png" width="1080" height="711" alt="The anatomy view of a text input. The live field is in the centre. Handwritten notes such as Name the field and Pick a field style sit around it, each with controls, and hand-drawn arrows point at the parts they change.">
         </picture>
       </div>
-      <figcaption>The anatomy hero of a text input. Each note sets the part its arrow points to.</figcaption>
+      <figcaption>The anatomy of a text input. Each note sets the part its arrow points to.</figcaption>
     </figure>
   </div>
 
   <section aria-labelledby="anatomy-title">
     <div class="wrap">
-      <h2 id="anatomy-title">The anatomy hero</h2>
+      <h2 id="anatomy-title">Anatomy</h2>
       <p class="intro">Each component page opens with the component itself, not a picture of it. The reader sees the parts and changes them in one place.</p>
       <div class="parts">
         <div><h3>The real component</h3><p>Your library builds the preview with its own Angular. The component in the centre is the code you ship.</p></div>
@@ -367,6 +367,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <h3>Node only</h3>
           <p>It uses the Angular, TypeScript and esbuild in your <code>node_modules</code>. You install nothing else.</p>
         </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M12 12h9M16.5 12v9"/></svg>
+          <h3>Production bundle analyzer</h3>
+          <p><code>neo-docs analyze</code> shows the initial and lazy chunks, the packages in them and your budgets. It stops CI on a budget error.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -403,6 +408,46 @@ npx @ng-nomads/neo-docs build    <span class="c"># static site in ./site</span><
       - <span class="k">run</span>: npm ci
       - <span class="k">run</span>: npx @ng-nomads/neo-docs check
       - <span class="k">run</span>: npx @ng-nomads/neo-docs build</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="make" aria-labelledby="make-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="make-title">Make an anatomy</h2>
+        <p class="intro">An anatomy needs two small things in your library: tags on inputs, and an examples file. Then run the site.</p>
+        <ol class="steps">
+          <li><strong>Tag the inputs</strong>Put <code>@anatomy</code> and a note title in the JSDoc of an input. Inputs with the same title share one note.</li>
+          <li><strong>Write an examples file</strong>A <code>*.examples.md</code> file holds titles, a short text and a <code>html example</code> block. The first example sets the start state.</li>
+          <li><strong>Run the site</strong>Start <code>neo-docs dev</code>. Move the notes and arrows with Edit layout, then save.</li>
+        </ol>
+        <p><a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/anatomy.md">How the anatomy works</a> · <a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/examples.md">Write examples</a></p>
+      </div>
+      <div>
+        <div class="code">
+          <div class="code-head"><span>button.component.ts</span><button class="copy" aria-live="polite" type="button" data-copy="mk-tag" aria-label="Copy the tagged input">Copy</button></div>
+<pre tabindex="0" id="mk-tag"><code><span class="c">/**
+ * The look of the button.
+ * @anatomy Pick a style
+ */</span>
+readonly variant = input&lt;ButtonVariant&gt;(<span class="s">'filled'</span>);</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>button.examples.md</span><button class="copy" aria-live="polite" type="button" data-copy="mk-md" aria-label="Copy the examples file">Copy</button></div>
+<pre tabindex="0" id="mk-md"><code>## Main action
+
+Use one filled button for the main action.
+
+```html example
+&lt;nn-button variant="filled"&gt;Save changes&lt;/nn-button&gt;
+```</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Terminal</span><button class="copy" aria-live="polite" type="button" data-copy="mk-dev" aria-label="Copy the terminal commands">Copy</button></div>
+<pre tabindex="0" id="mk-dev"><code>npx neo-docs check    <span class="c"># compile every example</span>
+npx neo-docs dev      <span class="c"># live site on localhost:8888</span></code></pre>
         </div>
       </div>
     </div>
@@ -523,6 +568,16 @@ npx neo-docs build    <span class="c"># static site in ./dist/neo-docs</span></c
           <div class="code">
             <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-dashboard" aria-label="Copy the site.dashboard example">Copy</button></div>
 <pre tabindex="0" id="o-dashboard"><code>{ <span class="k">"site"</span>: { <span class="k">"dashboard"</span>: false } }</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>analyze</code><span>Show the Bundle page: the production bundle of your app. Default: off.</span></summary>
+          <div class="opt-body">
+          <p>This is the minimum. <code>neo-docs build</code> then builds the app and adds the page. Add <code>"project"</code> when <code>angular.json</code> has more than one app.</p>
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-analyze" aria-label="Copy the analyze example">Copy</button></div>
+<pre tabindex="0" id="o-analyze"><code>{ <span class="k">"analyze"</span>: { <span class="k">"enabled"</span>: true } }</code></pre>
           </div>
           </div>
         </details>

@@ -1,6 +1,6 @@
 {
   "name": "@ng-nomads/neo-docs",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Docs site generator for Angular component libraries: live component anatomy, API docs, playground, dashboard.",
   "keywords": [
     "angular",
@@ -35,6 +35,7 @@
     "prototype/tools/cli/**/*",
     "prototype/tools/config/**/*",
     "prototype/tools/extract/**/*",
+    "prototype/tools/analyze/**/*",
     "prototype/tools/install/**/*",
     "prototype/tools/quality/**/*",
     "prototype/tools/site-options/**/*",

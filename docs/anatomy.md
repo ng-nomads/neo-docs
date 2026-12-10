@@ -1,0 +1,209 @@
+# How the anatomy works
+
+The top of each component page is the anatomy. This guide tells you what the reader sees, where the notes come from, and how you make your own. Every rule here comes from the code of neo-docs.
+
+Quick links: [the tag reference](ANATOMY-TAGS.md), [how to write examples](examples.md), [the live demo](https://ng-nomads.github.io/neo-docs/demo/#/nn-button/overview).
+
+## What the reader sees
+
+![The anatomy of nn-button: the live button in the centre, two handwritten notes with controls, and an arrow from each note to the button](images/anatomy-example.png)
+
+- **The live component** is in the centre. It is your real component, built with your own Angular.
+- **Notes** are around it. Each note has a handwritten title and the controls of its inputs. A switch, a set of buttons, a list, a number box or a text box: the type of the input decides the control.
+- **An arrow** joins each note to the part of the component that the note changes.
+- **A change in a control** changes the live component at once.
+- **The foot of the stage** shows how many inputs the notes cover, for example "3 of 3 inputs shown". The link next to it opens the Playground with all inputs.
+
+## Where the notes come from
+
+neo-docs picks the notes in this order. The first source that has notes wins.
+
+| Order | Source | `anatomy.source` in `library.json` |
+| --- | --- | --- |
+| 1 | `@anatomy` tags on inputs in your source | `tags` |
+| 2 | The `anatomy` map of a docs file (`*.docs.json`) | `sidecar` |
+| 3 | Automatic notes | `auto` |
+
+### 1. Tag the inputs
+
+Put `@anatomy <note title>` in the JSDoc of an input. The title becomes the title of the note.
+
+```ts
+/**
+ * The look of the button.
+ * @anatomy Pick a style
+ */
+readonly variant = input<ButtonVariant>('filled');
+/**
+ * The size of the button.
+ * @anatomy Pick a style
+ */
+readonly size = input<ButtonSize>('medium');
+/**
+ * Stops clicks and dims the button.
+ * @anatomy Pause the button
+ */
+readonly disabled = input(false);
+```
+
+- Inputs with the same title (same spelling) join one note. Above, `variant` and `size` share the note "Pick a style".
+- A note lists its inputs in source order.
+- Notes are in the order in which their titles first appear in the source. Inherited inputs come first. Add `| order=2` after the title to move a note to position 2: `@anatomy Pick a style | order=2`. Another option name adds a warning to `gaps`.
+- Write the title with a verb and 2 to 5 words, for example "Name the field".
+- The tag works on `input()`, `input.required()`, `model()`, `@Input()` on a property, `@Input()` on a setter, and on the property of a name in `inputs: []`. An inherited input keeps its tag.
+- The tag reads only the first line of its text.
+- When one input has a tag, only tagged inputs make notes. Inputs with no tag are not on the stage. Use the Playground to edit them.
+- A tagged input that the reader cannot edit (a function, a class instance, a `TemplateRef`) has no control. neo-docs leaves it out and adds a warning to `gaps`.
+
+### 2. Let neo-docs pick (no tags)
+
+With no tags and no docs file, neo-docs picks the notes itself:
+
+1. It keeps inputs that have a control (switch, select, buttons, number, text). It skips deprecated inputs and inputs that need a function, a class instance or an object.
+2. It takes at most **6** inputs. Required inputs come first. Then switches and selects. Then numbers and text. Source order breaks a tie.
+3. It puts them in up to four notes, by a name rule, in this order:
+
+| Note | Inputs that go in it |
+| --- | --- |
+| Set the content | A name with label, name, title, text, placeholder, value, help, hint or description |
+| Set the state | A switch, or a name with disabled, readonly, loading, checked, selected or active |
+| Pick the style | A select or a set of buttons |
+| Set the options | Everything else |
+
+The foot of the stage then says "Notes picked automatically. Add `@anatomy` tags to choose them". Treat this as a start. Tags give clearer notes.
+
+### 3. A docs file (optional)
+
+A docs file is a JSON file, one per component, named `*.docs.json`. Set where they are with the config key `docs.sidecars`:
+
+```json
+{ "docs": { "sidecars": "src/**/*.docs.json" } }
+```
+
+The key `sidecars` (a folder) also works. The only supported form is `*.docs.json`. A `*.docs.ts` file is not read.
+
+```json
+{
+  "component": "TextFieldComponent",
+  "sections": {
+    "Name the field": { "part": "label", "side": "left" },
+    "Pause editing": { "part": "field", "side": "right", "note": "Needs the field part" }
+  }
+}
+```
+
+The keys of a docs file are `component` (required), `sections`, `slots`, `samples`, `args`, `anatomy`, `content`, `formValue` and `variants`. [ANATOMY-TAGS.md](ANATOMY-TAGS.md) describes `sections`, `slots`, `samples` and `anatomy` in full. Tags win over the `anatomy` map of a docs file. The `sections` map (part, side, note) works with all three sources.
+
+## Where the arrow points
+
+Each note has a `part`: the name of the part of the component that its arrow points to.
+
+- A note with no `part` gets a guess from the name of its first input: a name with `icon` aims at `icon`; a name that starts with label, title, name, text, subtitle, heading, header, placeholder, caption or hint aims at `label` or `button`; a boolean named disabled, readonly, required, checked or selected aims at `input`, `choice` or `button`. All guesses end at `root`, the box of the whole component.
+- A note can name more than one part, separated by a space: `"part": "label field"`. The arrow goes to the first one that is on screen. If none is on screen, it goes to `root`.
+- neo-docs finds these parts in every component with no setup: `label`, `input`, `icon`, `hint`, `error`, `button`, `choice` and `list`. It finds them by tag, role and ARIA attribute (for example `input` is `input`, `textarea`, `select` and elements with a textbox, combobox, spinbutton or slider role).
+- Use the part `root` for the whole component.
+
+### Point an arrow at an inner part
+
+When the built-in parts are not enough, give a part a name and a CSS selector. Put the selector in the front-matter of the component's `*.examples.md` file:
+
+```md
+---
+anatomy:
+  parts:
+    field: input
+    help: .hint
+---
+```
+
+Then name the part in the `sections` map of the docs file: `"Pause editing": { "part": "field" }`. A name that you set here wins over a built-in part with the same name. A docs file can also hold the `parts` map in its `anatomy` key. The front-matter wins over the docs file.
+
+You need the docs file for `part`. A tag has no `part` option, and the front-matter does not set sections.
+
+## Samples, required inputs and content
+
+- **Samples.** The stage has a Sample picker when there is more than one set of values. The first set is the start state. neo-docs makes the sets from your examples: a static attribute (`label="Email"`), a bound literal (`[count]="3"`) and a bound member that the `ts example` block sets, on the one root component of an example. The title of the example is the name of the set. Other bindings are skipped. A docs file `samples` key is used only when no example gives a set.
+- **Required inputs.** A required input that a set does not fill gets a default by type: `"Sample text"` for text, `1` for a number, `false` for a switch, the first option for a select. Change these in the config key `samples`, for example `"samples": { "string": "Sample text", "number": 1, "boolean": false }`. Other types get a generated sample.
+- **Stories.** When a `*.stories.ts` file with a `component:` meta is next to the component, neo-docs reads `args` of the `Playground` story as start values. A docs file `args` key wins over them. Set the config key `stories` to `false` to stop this.
+- **A bad sample.** A sample that names an unknown input, or a value that is not an option, adds a warning to `gaps`.
+- **Content.** The Playground has a Content tab for the content between the tags. The text between the tags of the first example (for example `Save changes` in `<nn-button>Save changes</nn-button>`) is the start content. Only plain text is taken. A docs file `content` key is the next choice. The tab tells which slot each piece of content goes to, and warns about content that matches no slot.
+
+## Move notes and arrows: Edit layout
+
+neo-docs puts the notes and arrows in the best place it can find. In `neo-docs dev`, you can move them:
+
+1. Open a component page and press **Edit layout** (or press `E`).
+2. Drag a note, or drag an arrow handle. You can also focus one and use the arrow keys. Notes snap to 8 px. An arrow tip stays on its part.
+3. Press **Save** (`Cmd+S` or `Ctrl+S`). **Undo**, **Reset note**, **Reset arrow**, **Reset all** and **Re-measure** are in the bar. **Cancel** (`Esc`) leaves without saving.
+
+Save writes the file `neo-docs.layout.json`, next to your config file. Use the config key `site.layout` for another path. Commit this file. The built site uses it. Edit layout is not in the built site, and it is off on a narrow, stacked stage.
+
+The file holds the move of each note from its automatic place, and the change of each arrow:
+
+```json
+{
+  "nn-button": {
+    "pick-a-style": { "dx": 8, "dy": -16, "wire": { "tip": { "edge": "top", "at": 0.4 } } }
+  }
+}
+```
+
+The first key is the component id. The second is the note key: the title in lower case, with dashes. `tip` is the edge of the part and the place along it (0 to 1). `bend` and `start` can also be in `wire`. The dev server checks the file and writes it in a fixed order, so a change gives a clean diff. You can edit it by hand, but the editor is easier.
+
+## Worked example: nn-button
+
+The button of `examples/ui-kit` is this component, with two tags and no docs file.
+
+**1. Tag the inputs** in [button.component.ts](../examples/ui-kit/src/lib/button/button.component.ts):
+
+```ts
+export class ButtonComponent {
+  /**
+   * The look of the button.
+   * @anatomy Pick a style
+   */
+  readonly variant = input<ButtonVariant>('filled');
+  /**
+   * The size of the button.
+   * @anatomy Pick a style
+   */
+  readonly size = input<ButtonSize>('medium');
+  /**
+   * Stops clicks and dims the button.
+   * @anatomy Pause the button
+   */
+  readonly disabled = input(false);
+  /** Sent when the user presses the button. */
+  readonly pressed = output<void>();
+}
+```
+
+**2. Write the first example** in [button.examples.md](../examples/ui-kit/src/lib/button/button.examples.md). It gives the start state, a filled button with the content `Save changes`:
+
+````md
+## Main action
+
+Use one filled button for the main action of a screen.
+
+```html example
+<nn-button variant="filled">Save changes</nn-button>
+```
+````
+
+**3. Run `npx neo-docs dev`** and open the page of the button. The result is the picture at the top of this guide:
+
+- The note "Pick a style" has two controls: `variant` and `size`, both sets of buttons, because each type is a union of 3 short words.
+- The note "Pause the button" has one switch for `disabled`.
+- Neither note names a part, so each arrow uses the guess. `variant` matches no rule, so "Pick a style" points at `root`, the box of the component. `disabled` is a boolean with a state name, so "Pause the button" looks for `input`, `choice` and `button`, and finds the `button` element.
+- `pressed` is an output. Outputs are not notes. They show in the Events tab of the Playground.
+
+The live page is at [the demo](https://ng-nomads.github.io/neo-docs/demo/#/nn-button/overview).
+
+## Check your work
+
+```sh
+npx neo-docs check    # compiles every example; prints file:line problems
+npx neo-docs build    # writes the site and library.json
+```
+
+Read `gaps` in `library.json`. Each warning names the component, the input and the fix.

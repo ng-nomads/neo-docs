@@ -1,0 +1,55 @@
+/*
+ * The Bundle page (js/bundle/): the summary figures, the budget list and the sortable tables.
+ * Existing tokens only; the status of a budget has an icon and a word, not only a colour.
+ */
+.bundle-page { margin-top: 28px; }
+.bundle-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.bundle-figure { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; min-width: 0; }
+.bundle-figure + .bundle-figure { border-left: 1px solid var(--line); }
+.bundle-figure .figure-value { font-size: 28px; line-height: 36px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bundle-figure:last-child .figure-value { font-size: 18px; line-height: 36px; }
+
+.bundle-section { margin-top: 40px; }
+.bundle-section h2 { margin: 0 0 4px; font-size: 18px; line-height: 28px; font-weight: 500; color: var(--ink); }
+.bundle-note { max-width: 860px; margin: 0 0 12px; color: var(--ink-3); font-size: 13px; line-height: 1.5; }
+
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.bundle-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.bundle-table th { padding: 0; text-align: left; font-weight: 500; color: var(--ink-3); font-size: 13px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.bundle-table thead tr > th:not(:has(button)) { padding: 10px 16px; }
+.bundle-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+.bundle-table tr:last-child td { border-bottom: 0; }
+.bundle-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bundle-table code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.sort-btn {
+  display: inline-flex; align-items: center; gap: 4px; width: 100%; min-height: 40px; padding: 8px 16px; border: 0; background: none;
+  color: inherit; font: inherit; text-align: inherit; cursor: pointer;
+}
+th.num .sort-btn { justify-content: flex-end; }
+.sort-btn:hover, th[aria-sort] .sort-btn { color: var(--ink); }
+.sort-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.sort-mark { font-size: 16px; }
+.bundle-path { font-family: var(--mono); font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; }
+.bundle-name { display: block; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.bundle-dim { display: block; color: var(--ink-3); font-size: 12.5px; }
+td .bundle-dim:only-child, .bundle-table td > .bundle-dim:first-child { display: inline; }
+
+.bundle-status { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; white-space: nowrap; }
+.bundle-status .ms { font-size: 18px; color: var(--ink-3); }
+.bundle-status.is-warning, .bundle-status.is-warning .ms { color: var(--ink); }
+.bundle-status.is-error, .bundle-status.is-error .ms { color: var(--error); }
+
+@media (max-width: 900px) {
+  .bundle-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bundle-figure:nth-child(3) { border-left: 0; }
+  .bundle-figure:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .bundle-page { margin-top: 20px; }
+  .bundle-summary { grid-template-columns: 1fr; }
+  .bundle-figure { padding: 16px; }
+  .bundle-figure + .bundle-figure { border-left: 0; border-top: 1px solid var(--line); }
+  .bundle-section { margin-top: 32px; }
+  .bundle-table td { padding: 10px 12px; }
+  .sort-btn { padding: 8px 12px; }
+}

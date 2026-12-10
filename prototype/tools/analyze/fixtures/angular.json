@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "projects": {
+    "nn-shop": {
+      "projectType": "application",
+      "root": "",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": { "browser": "src/main.ts" },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "1kb", "maximumError": "2kb" },
+                { "type": "anyComponentStyle", "maximumWarning": "200b", "maximumError": "250b" },
+                { "type": "bundle", "name": "main", "baseline": "1000b", "maximumWarning": "10%" },
+                { "type": "allScript", "maximumError": "1mb" },
+                { "type": "anyScript", "maximumWarning": "900b" },
+                { "type": "unknownType", "maximumError": "1kb" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "nn-ui": { "projectType": "library", "root": "projects/nn-ui", "architect": { "build": { "builder": "@angular/build:ng-packagr" } } }
+  }
+}

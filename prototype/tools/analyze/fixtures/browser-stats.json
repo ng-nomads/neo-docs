@@ -1,0 +1,233 @@
+{
+ "inputs": {
+  "node_modules/@angular/core/fesm2022/core.mjs": {
+   "bytes": 900,
+   "imports": []
+  },
+  "node_modules/.pnpm/rxjs@7.8.2/node_modules/rxjs/dist/esm/index.js": {
+   "bytes": 300,
+   "imports": []
+  },
+  "src/main.ts": {
+   "bytes": 100,
+   "imports": []
+  },
+  "src/app/app.routes.ts": {
+   "bytes": 200,
+   "imports": [
+    {
+     "path": "src/app/home.ts",
+     "kind": "dynamic-import",
+     "original": "./home"
+    },
+    {
+     "path": "src/app/reports/reports.ts",
+     "kind": "dynamic-import",
+     "original": "./reports/reports"
+    },
+    {
+     "path": "src/app/admin/admin.routes.ts",
+     "kind": "dynamic-import",
+     "original": "./admin/admin.routes"
+    }
+   ]
+  },
+  "node_modules/a-lib/node_modules/@scope/inner/index.js": {
+   "bytes": 60,
+   "imports": []
+  },
+  "angular:jit-helpers": {
+   "bytes": 20,
+   "imports": []
+  },
+  "src/app/home.ts": {
+   "bytes": 50,
+   "imports": []
+  },
+  "src/app/reports/reports.ts": {
+   "bytes": 300,
+   "imports": []
+  },
+  "node_modules/chart-lite/index.js": {
+   "bytes": 700,
+   "imports": []
+  },
+  "src/app/admin/admin.routes.ts": {
+   "bytes": 90,
+   "imports": [
+    {
+     "path": "src/app/admin/users.ts",
+     "kind": "dynamic-import",
+     "original": "./users"
+    }
+   ]
+  },
+  "src/app/admin/users.ts": {
+   "bytes": 120,
+   "imports": []
+  },
+  "src/app/shared/util.ts": {
+   "bytes": 40,
+   "imports": []
+  },
+  "angular:styles/global:styles": {
+   "bytes": 0,
+   "imports": []
+  },
+  "src/styles.css": {
+   "bytes": 80,
+   "imports": []
+  },
+  "angular:styles/component:css;abc123;src/app/app.ts": {
+   "bytes": 300,
+   "imports": []
+  }
+ },
+ "outputs": {
+  "main-AAAAAAAA.js": {
+   "bytes": 1200,
+   "inputs": {
+    "node_modules/@angular/core/fesm2022/core.mjs": {
+     "bytesInOutput": 900
+    },
+    "node_modules/.pnpm/rxjs@7.8.2/node_modules/rxjs/dist/esm/index.js": {
+     "bytesInOutput": 300
+    },
+    "src/main.ts": {
+     "bytesInOutput": 100
+    },
+    "src/app/app.routes.ts": {
+     "bytesInOutput": 200
+    }
+   },
+   "imports": [
+    {
+     "path": "chunk-SHAREDAA.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "chunk-REPORTSA.js",
+     "kind": "dynamic-import"
+    },
+    {
+     "path": "chunk-ADMINAAA.js",
+     "kind": "dynamic-import"
+    },
+    {
+     "path": "chunk-HOMEAAAA.js",
+     "kind": "dynamic-import"
+    }
+   ],
+   "entryPoint": "src/main.ts"
+  },
+  "chunk-SHAREDAA.js": {
+   "bytes": 64,
+   "inputs": {
+    "node_modules/a-lib/node_modules/@scope/inner/index.js": {
+     "bytesInOutput": 60
+    },
+    "angular:jit-helpers": {
+     "bytesInOutput": 20
+    }
+   },
+   "imports": []
+  },
+  "chunk-HOMEAAAA.js": {
+   "bytes": 50,
+   "inputs": {
+    "src/app/home.ts": {
+     "bytesInOutput": 50
+    }
+   },
+   "imports": [
+    {
+     "path": "main-AAAAAAAA.js",
+     "kind": "import-statement"
+    }
+   ],
+   "entryPoint": "src/app/home.ts"
+  },
+  "chunk-REPORTSA.js": {
+   "bytes": 800,
+   "inputs": {
+    "src/app/reports/reports.ts": {
+     "bytesInOutput": 300
+    },
+    "node_modules/chart-lite/index.js": {
+     "bytesInOutput": 700
+    }
+   },
+   "imports": [
+    {
+     "path": "chunk-UTILAAAA.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "main-AAAAAAAA.js",
+     "kind": "import-statement"
+    }
+   ],
+   "entryPoint": "src/app/reports/reports.ts"
+  },
+  "chunk-ADMINAAA.js": {
+   "bytes": 90,
+   "inputs": {
+    "src/app/admin/admin.routes.ts": {
+     "bytesInOutput": 90
+    }
+   },
+   "imports": [
+    {
+     "path": "chunk-UTILAAAA.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "chunk-USERSAAA.js",
+     "kind": "dynamic-import"
+    }
+   ],
+   "entryPoint": "src/app/admin/admin.routes.ts"
+  },
+  "chunk-USERSAAA.js": {
+   "bytes": 101,
+   "inputs": {
+    "src/app/admin/users.ts": {
+     "bytesInOutput": 120
+    }
+   },
+   "imports": [],
+   "entryPoint": "src/app/admin/users.ts"
+  },
+  "chunk-UTILAAAA.js": {
+   "bytes": 40,
+   "inputs": {
+    "src/app/shared/util.ts": {
+     "bytesInOutput": 40
+    }
+   },
+   "imports": []
+  },
+  "styles-STYLESAA.css": {
+   "bytes": 80,
+   "inputs": {
+    "angular:styles/global:styles": {
+     "bytesInOutput": 0
+    },
+    "src/styles.css": {
+     "bytesInOutput": 80
+    }
+   },
+   "imports": [],
+   "entryPoint": "angular:styles/global:styles"
+  },
+  "app-COMPSTYL.css": {
+   "bytes": 300,
+   "inputs": {
+    "angular:styles/component:css;abc123;src/app/app.ts": {
+     "bytesInOutput": 300
+    }
+   },
+   "imports": []
+  }
+ }
+}

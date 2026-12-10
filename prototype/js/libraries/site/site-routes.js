@@ -4,13 +4,14 @@
  *   #/                         the libraries home            (site page)
  *   #/dashboard                the all-libraries dashboard    (site page)
  *   #/guides, #/guides/<slug>  the workspace guides           (site page)
+ *   #/bundle                   the Bundle page               (site page; a library slug `bundle` wins)
  *   #/<slug>                   the home of one library
  *   #/<slug>/<local address>   a page of one library: <id>/overview, examples/<id>, guides/..., dashboard/...
  * Any other address is an old link from the time of one library (`#/<id>/overview`): the shell finds
  * the library that has the id. With one library the shell uses no prefix and none of this runs.
  */
 
-/** @typedef {{ scope: 'site', page: 'home' | 'dashboard' | 'guides' }} SitePage */
+/** @typedef {{ scope: 'site', page: 'home' | 'dashboard' | 'guides' | 'bundle' }} SitePage */
 /** @typedef {{ scope: 'library', slug: string, local: string }} LibraryPage */
 /** @typedef {{ scope: 'old', local: string }} OldLink */
 /** @typedef {SitePage | LibraryPage | OldLink} SiteRoute */
@@ -35,6 +36,7 @@ export function readSiteHash(hash, slugs) {
   if (!first) return { scope: 'site', page: 'home' };
   if (first === 'dashboard' && !rest.replace(/\/$/, '')) return { scope: 'site', page: 'dashboard' };
   if (first === 'guides') return { scope: 'site', page: 'guides' };
+  if (first === 'bundle' && !slugs.includes('bundle')) return { scope: 'site', page: 'bundle' };
   if (slugs.includes(first)) return { scope: 'library', slug: first, local: `#${rest || '/'}${query}` };
   return { scope: 'old', local: hash.startsWith('#') ? hash : `#${hash}` };
 }

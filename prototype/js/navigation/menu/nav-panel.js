@@ -13,6 +13,7 @@ import { EXAMPLES_KEY, entryGroups, findGroup, patternFolders } from '../model/n
 import { isDashboardOn } from '../../dashboard/dashboard-option.js';
 import { guideCount } from '../../guides/guide-load.js';
 import { otherLibrariesHtml, sheetLibraryHtml } from '../../libraries/switcher/switcher-html.js';
+import { sheetBundleHtml } from '../../bundle/bundle-header.js';
 
 /** @typedef {import('../model/group-model.js').GroupNode} GroupNode */
 
@@ -97,8 +98,8 @@ export function itemsHtml(key) {
 }
 
 /**
- * The top row of the narrow sheet: Components, Guides (when the site has them) and Dashboard (when
- * it is on). The shown part has the accent line, as the current page in the header.
+ * The top row of the narrow sheet: Components, Guides (when the site has them), Dashboard (when
+ * it is on) and Bundle (when the site has the analysis). The shown part has the accent line, as the current page in the header.
  *
  * @param {'components' | 'guides'} shown
  * @returns {string}
@@ -106,7 +107,7 @@ export function itemsHtml(key) {
 export function sheetSwitchHtml(shown) {
   const part = (id, label) => `<button type="button" class="nav-switch-item" data-sheet="${id}" aria-pressed="${shown === id}">${label}</button>`;
   const parts = [part('components', 'Components'), guideCount() > 0 && part('guides', 'Guides'),
-    isDashboardOn() && `<a class="nav-switch-item" href="${isSitePage() ? '#/dashboard' : libraryHref('#/dashboard')}" data-option>Dashboard</a>`].filter(Boolean);
+    isDashboardOn() && `<a class="nav-switch-item" href="${isSitePage() ? '#/dashboard' : libraryHref('#/dashboard')}" data-option>Dashboard</a>`, sheetBundleHtml()].filter(Boolean);
   return `${sheetLibraryHtml()}<nav class="nav-switch" aria-label="Menu parts">${parts.join('')}</nav>`;
 }
 

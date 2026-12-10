@@ -41,6 +41,36 @@ You need no config. neo-docs finds every library in `angular.json`, in an Nx `pr
 
 neo-docs writes its work files to `.neo-docs/`. The folder ignores itself, and it is safe to delete. neo-docs never writes into `node_modules`.
 
+## Make an anatomy
+
+The top of a component page is the anatomy: the live component, handwritten notes with controls, and an arrow from each note to the part it changes. You make it in three steps.
+
+1. **Tag the inputs.** Put `@anatomy` and a note title in the JSDoc of an input. Inputs with the same title share one note.
+
+   ```ts
+   /**
+    * The look of the button.
+    * @anatomy Pick a style
+    */
+   readonly variant = input<ButtonVariant>('filled');
+   ```
+
+2. **Write an examples file.** Save a `*.examples.md` file next to the component. The first example sets the start state.
+
+   ````md
+   ## Main action
+
+   Use one filled button for the main action.
+
+   ```html example
+   <nn-button variant="filled">Save changes</nn-button>
+   ```
+   ````
+
+3. **Run the site.** `npx neo-docs check` compiles every example. `npx neo-docs dev` starts the live site. Use Edit layout to move the notes and arrows, then save.
+
+Read more: [How the anatomy works](docs/anatomy.md) and [Write examples](docs/examples.md).
+
 ## Config
 
 No config is needed to start. Add a key only when you need to change something. Paths are relative to the config file.
@@ -76,6 +106,7 @@ Each key is optional. Put it in the same file.
 | `relations.exclude` | Hide package items in the relation trees and diagrams. | nothing hidden | `"relations": { "exclude": ["rxjs*"] }` |
 | `site.dashboard` | Turn the dashboard off. | on | `"site": { "dashboard": false }` |
 | `libraries` | Document some libraries of a monorepo, not all. See [docs/monorepos.md](docs/monorepos.md). | all | `"libraries": { "exclude": ["@ng-nomads/ui-testing"] }` |
+| `analyze` | Show the Bundle page: the production bundle of your app. See [Bundle analyzer](#bundle-analyzer). | off | `"analyze": { "enabled": true }` |
 
 `relations.exclude` removes package items from the relation trees and diagrams. A pattern is a package (`@angular/common`), a glob (`@angular/*`, `rxjs*`) or one item (`@angular/core#ElementRef`, `*#Ng*`). Your own library items always stay. The dashboard shows how many items are hidden.
 
@@ -100,6 +131,10 @@ The config file is `--config <file>`, else the `NEO_DOCS_CONFIG` variable, else 
 | | `--cache <folder>` | Copy a site from this folder when its key did not change. |
 | `neo-docs check` | `--config <file>` | Use this config file. |
 | | `--library <slug or package>` | Check only this library. Repeat it for more. |
+| `neo-docs analyze` | `--config <file>` | Use this config file. |
+| | `--project <name>` | Analyze this application project of `angular.json`. Needed when there is more than one. |
+| | `--stats <file>` | Read this esbuild stats file (`ng build --stats-json`). Do not build. |
+| | `--out <folder>` | Write the analysis here. Default: `.neo-docs/analyze/<project>/`. |
 | `neo-docs libraries` | `--config <file>` | Use this config file. |
 | | `--json` | Print JSON. |
 | | `--changed <git ref>` | Print only the slugs of the libraries that changed since the ref, and the libraries that use them. |
@@ -110,6 +145,35 @@ Notes:
 - `build` has no watch code and no dev code. The same input gives the same bytes.
 - `libraries` only reads. It exits with 1 on a config error.
 - `check` exits with 1 when a check fails.
+- `analyze` exits with 1 when a budget has an error.
+
+## Bundle analyzer
+
+`neo-docs analyze` builds your Angular app for production and measures it. It needs the `@angular/build:application` builder.
+
+```sh
+npx neo-docs analyze                     # the only app in angular.json
+npx neo-docs analyze --project shop      # one app of many
+```
+
+It prints the initial and lazy sizes (raw, gzip and brotli), the biggest packages and the result of each budget in `angular.json`. It writes `.neo-docs/analyze/<project>/analyze.json`. Your `dist` folder does not change.
+
+The Bundle page is off by default. Turn it on to see the chunks, the packages, a treemap, the biggest source files and the budgets in the site:
+
+```json
+{ "analyze": { "enabled": true } }
+```
+
+With it on, `neo-docs build` runs the analysis. `neo-docs dev` shows the last analysis: run `neo-docs analyze` again to update it. Other keys: `project`, `configuration` (default `production`) and `statsFile` (an existing stats file; then nothing is built).
+
+Sizes of files are measured. Sizes of packages and source files are shares of the raw size: esbuild counts them before the Angular optimizer runs, and neo-docs scales them to the real file size.
+
+Stop CI on a budget error:
+
+```yaml
+- run: npm ci
+- run: npx neo-docs analyze   # exit code 1 when a budget has an error
+```
 
 ## Monorepos
 
@@ -121,7 +185,7 @@ Light and dark mode, presets, a seed colour and tokens. See [docs/theming.md](do
 
 ## Features
 
-- Anatomy hero: the live component with notes and arrows around it.
+- Anatomy: the live component with notes and arrows around it.
 - API from the AST: inputs, outputs, slots, types and defaults come from the code.
 - Examples: plain Angular in `*.examples.md` files. The check compiles them.
 - Playground: change every input, the content and the template. Copy the code.
@@ -130,6 +194,7 @@ Light and dark mode, presets, a seed colour and tokens. See [docs/theming.md](do
 - Themes: light and dark, presets, a seed colour, tokens and extra CSS.
 - Quality reports: lint, test and coverage results on each component page.
 - Multi-library: one site for a monorepo, with a switcher, search scope and split sites.
+- Bundle analyzer: initial and lazy chunks, packages, a treemap and your budgets. It stops CI on a budget error.
 
 ## Requirements
 

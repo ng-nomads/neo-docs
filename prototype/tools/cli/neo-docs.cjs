@@ -21,6 +21,10 @@
  *       The libraries the config documents, their entry points, preview groups and skipped projects,
  *       and why (cli/libraries/print-libraries.cjs). Read only. Exit 1 on a config error.
  *       --changed: only the slugs of the libraries that changed since the ref (and their users).
+ *   neo-docs analyze [--config <file>] [--project <name>] [--stats <file>] [--out <folder>]
+ *       The production bundle analyzer (tools/analyze/): ng build of the app with --stats-json, then
+ *       analyze.json and a summary. Exit 1 when a budget has an error. `analyze.enabled: true` in the
+ *       config shows the analysis on the Bundle page of the site.
  *
  * The config is --config <file>, else NEO_DOCS_CONFIG, else (checkout) trial/neo-docs.config.json,
  * (installed) neo-docs.config.json in the working folder, else a default config that documents every
@@ -44,6 +48,11 @@ function optionOf(name, fallback) {
 }
 
 const COMMANDS = {
+  analyze: async () => {
+    const { configFile } = require('../../../preview/tools/read-config.cjs');
+    const options = { configFile: configFile(), project: optionOf('project', undefined), statsFile: optionOf('stats', undefined), outFolder: optionOf('out', undefined) };
+    process.exitCode = await require('../analyze/analyze-command.cjs').analyzeCommand(options);
+  },
   dev: () => require('./dev/start-dev.cjs').startDev({
     siteRoot: path.resolve(optionOf('site', PROTOTYPE)),
     port: require('./dev/server/listen-port.cjs').readWantedPort(optionOf('port', undefined)),
@@ -73,7 +82,7 @@ const COMMANDS = {
 
 const command = process.argv[2];
 if (!Object.hasOwn(COMMANDS, command)) {
-  console.log('Usage: neo-docs <dev | build | check | libraries> [--config <file>] [--library <slug>]... [--port <n>] [--strict-port] [--out <folder>] [--split] [--cache <folder>] [--json] [--changed <git ref>]');
+  console.log('Usage: neo-docs <dev | build | check | libraries | analyze> [--config <file>] [--library <slug>]... [--port <n>] [--strict-port] [--out <folder>] [--split] [--cache <folder>] [--json] [--changed <git ref>] [--project <name>] [--stats <file>]');
   process.exit(command ? 1 : 0);
 }
 Promise.resolve().then(() => COMMANDS[command]()).catch((error) => {
