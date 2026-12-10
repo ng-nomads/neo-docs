@@ -62,7 +62,8 @@
     "test": "node --test \"prototype/tools/**/*.test.cjs\" \"preview/tools/**/*.test.cjs\" \"prototype/js/**/*.test.mjs\"",
     "checks": "node prototype/tools/checks/live-checks/run-all.cjs",
     "types": "tsc -p prototype/jsconfig.json",
-    "bench": "node prototype/tools/profile/bench-extract.cjs"
+    "bench": "node prototype/tools/profile/bench-extract.cjs",
+    "version": "node prototype/tools/release/sync-version.cjs && git add prototype/js/core/site-config.js"
   },
   "engines": {
     "node": ">=22.12.0"
