@@ -102,6 +102,7 @@ No AI, no network. The resolver (`prototype/tools/extract/examples/resolve/`):
 - `exampleProblems[]`: the problems of `neo-docs check`.
 - `stats.kinds` (0.4.0): the number of declarations of each kind. The full inventory is in a different file (section 3.5).
 - `stats.guides` (0.5.0): the number of guides. The guides are in a different file (section 4.g).
+- Optional `stats.hiddenExternals` in `inventory.json` (`{ count, patterns }`, written only when `relations.exclude` is set; no schema bump, section 4.r).
 - 0.6.0 (multi-library, section 3.6): `importFrom` is the entry point that exports the declaration (`@x/y/icons`, not always the package). Optional `entryPoint` (the sub path of a secondary entry point) and `alsoExportedFrom` (other import paths that export the same declaration). A pipe has `importFrom` and `entryPoint` only for a secondary entry point. With more than one library: `reexports` on the library and `crossRefs` in the inventory.
 
 ### Samples from examples
@@ -820,6 +821,24 @@ The site shows the markdown files of the library that belong to no component: RE
 - Data: `guides.json` (for tools) and `guides.js` (`window.NEO_GUIDES`: the index with titles, groups, summaries and headings), plus one script per guide (`data/guides/<slug>.js`, `window.NEO_GUIDE_PAGES`). The shell loads the index when a guide route, the Guides menu or the search needs it, and a page when it opens. `index.html` does not grow. The build hashes all of them (`assets/guides.<hash>.js`, `assets/guides/...`) and names the index in `<meta name="neo-data-guides">`.
 - Dev: the watcher sees the markdown files (library root and `docs/`). An edit extracts again, and the open guide changes in place (same route, same scroll position).
 - Code: `prototype/tools/extract/guides/`, `cli/site-build/guides-build.cjs`, `prototype/js/guides/`, CSS `prototype/css/guides/`. Check: `checks/live-checks/guides/`.
+
+### 4.r Hide package items from the relation views (`relations`, built; owner request, 2026-12-10)
+
+Package items such as `NgClass` (used in a template) or `CommonModule` (imported) are noise in the relation views. `relations.exclude` removes them.
+
+```json
+"relations": {
+  "exclude": ["@angular/common", "@angular/core#ElementRef", "rxjs*", "*#Ng*"]
+}
+```
+
+- Default: `[]`. Nothing is hidden and the output is the same as before.
+- A pattern is `<package glob>` or `<package glob>#<name glob>`. `*` is a wildcard and it also crosses `/` (the glob of `libraries.include`, `config/match-package.cjs`). Examples: `@angular/common` (one package), `@angular/*` (a scope), `rxjs*` (`rxjs` and `rxjs/operators`), `@angular/core#ElementRef` (one item), `*#Ng*` (every item whose name starts with `Ng`).
+- A pattern only matches package items. A declaration of the library itself is never hidden, also a component that the `components` rules left out.
+- When: at extract time. The inventory has no matching external node and no edge to or from it, so the dashboard, the class and composition diagrams, the library map and the technical section of a component page all drop them. `stats.hiddenExternals` is `{ count, patterns }`; the dashboard summary shows "12 external items hidden by relations.exclude." when the count is more than 0. `stats.totals.edges`, `stats.totals.externals` and `stats.packages` count what is left.
+- More than one library: the block is allowed at the top level and in `libraries.settings.<package>`. The two lists are joined (union), not replaced.
+- A wrong value (not an object, a list with a non-string, an unknown key) stops the run with one line that names the option.
+- Code: `prototype/tools/config/relations-config.cjs`, `prototype/tools/extract/inventory/relations/exclude-externals.cjs`, `prototype/js/dashboard/views/hidden-note.js`. Tests next to each file.
 
 ## 5. Runtime: live rendering
 

@@ -13,6 +13,7 @@ const { readExampleDocs, finishExamples } = require('./examples/examples-step.cj
 const { readGroupsConfig } = require('../../../preview/tools/read-groups-config.cjs');
 const { mapFolders } = require('./groups/map-folders.cjs');
 const { readConfig } = require('../../../preview/tools/read-config.cjs');
+const { readRelationsConfig } = require('../config/relations-config.cjs');
 const { readGuidesConfig, readLibraryGuidesConfig, addEntryPointGuides } = require('./guides/guides-config.cjs');
 const { buildGuides } = require('./guides/build-guides.cjs');
 const { readLibraryPlan } = require('../config/library-plan.cjs');
@@ -41,6 +42,7 @@ function guideRulesOf(library, guidesRoot, isSite) {
 function extractOneLibrary(library, common) {
   const { repoRoot, configFile, shared = null, isSite = false, scope = null } = common;
   const docsConfig = library.settings;
+  const relationRules = readRelationsConfig(docsConfig.relations);
   const configDir = path.dirname(configFile);
   const sidecarGaps = [];
   const sidecars = readSidecars(configDir, docsConfig, sidecarGaps);
@@ -59,7 +61,7 @@ function extractOneLibrary(library, common) {
   const guideRules = guideRulesOf(library, guidesRoot, isSite);
   const guides = timer.measure('guides', () => buildGuides({ libraryRoot: guidesRoot, configDir, sourceDir, entries: extracted.entries, rules: guideRules, renderMarkdown, dataDir: common.dataDir || null, keepImages: isSite }));
   const gaps = [...sidecarGaps, ...extracted.gaps, ...groupGaps, ...guides.problems];
-  return { library, packageJson, groups, entries: extracted.entries, gaps, examples, configFile, extracted, guides: guides.guides };
+  return { library, packageJson, relationRules, groups, entries: extracted.entries, gaps, examples, configFile, extracted, guides: guides.guides };
 }
 
 /**

@@ -1,0 +1,15 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "baseUrl": "./",
+    "paths": { "@ng-nomads/ui-kit": ["src/public-api.ts"] }
+  },
+  "angularCompilerOptions": { "strictTemplates": true }
+}

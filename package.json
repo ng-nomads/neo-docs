@@ -1,20 +1,21 @@
 {
   "name": "@ng-nomads/neo-docs",
-  "version": "0.1.1",
-  "description": "A docs site generator for Angular libraries: API data, an anatomy stage with the live component, examples, a playground and an AI connection.",
+  "version": "0.2.0",
+  "description": "Docs site generator for Angular component libraries: live component anatomy, API docs, playground, dashboard.",
   "keywords": [
     "angular",
+    "angular-library",
     "documentation",
-    "docs",
     "docs-generator",
     "component-library",
     "design-system",
-    "anatomy",
-    "playground",
+    "storybook-alternative",
     "api-docs",
-    "storybook-alternative"
+    "playground",
+    "monorepo",
+    "nx"
   ],
-  "homepage": "https://github.com/ng-nomads/neo-docs#readme",
+  "homepage": "https://ng-nomads.github.io/neo-docs/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ng-nomads/neo-docs.git"
@@ -59,7 +60,7 @@
     "check": "node prototype/tools/cli/neo-docs.cjs check",
     "test": "node --test \"prototype/tools/**/*.test.cjs\" \"preview/tools/**/*.test.cjs\" \"prototype/js/**/*.test.mjs\"",
     "checks": "node prototype/tools/checks/live-checks/run-all.cjs",
-    "types": "node preview/node_modules/typescript/bin/tsc -p prototype/jsconfig.json",
+    "types": "tsc -p prototype/jsconfig.json",
     "bench": "node prototype/tools/profile/bench-extract.cjs"
   },
   "engines": {

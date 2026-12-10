@@ -1,0 +1,11 @@
+{
+  "library": {
+    "root": ".",
+    "entry": "src/public-api.ts",
+    "sourceDir": "src/lib",
+    "importName": "@ng-nomads/ui-kit"
+  },
+  "components": { "include": ["**"], "publicOnly": true },
+  "guides": { "include": ["README.md", "docs/**/*.md"] },
+  "site": { "theme": { "mode": "auto", "preset": "teal" } }
+}

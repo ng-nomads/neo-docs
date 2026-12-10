@@ -35,7 +35,7 @@ function checkFiles(report) {
   const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
   const indexUrl = metaOf(html, 'neo-data-guides');
   const indexText = indexUrl && fs.existsSync(path.join(SITE, indexUrl)) ? fs.readFileSync(path.join(SITE, indexUrl), 'utf8') : '';
-  const index = indexText.startsWith('window.NEO_GUIDES = ') ? JSON.parse(indexText.slice(20).replace(/;\s*$/, '')) : null;
+  const index = indexText.startsWith('window.NEO_GUIDES = ') ? JSON.parse(indexText.slice('window.NEO_GUIDES = '.length).replace(/;\s*$/, '')) : null;
   const pagesOk = index && index.guides.every((guide) => fs.existsSync(path.join(SITE, index.pageUrls[guide.slug] || 'missing')));
   report.check('the guide index is a hashed asset named by its meta tag, with hashed page URLs', /^assets\/guides\.[0-9a-f]{10}\.js$/.test(indexUrl) && !!pagesOk, `${indexUrl}, ${index ? index.count : 0} guides`);
   const isDataClean = !fs.existsSync(path.join(SITE, 'data/guides.js')) && !fs.existsSync(path.join(SITE, 'data/guides')) && fs.existsSync(path.join(SITE, 'data/guides.json'));

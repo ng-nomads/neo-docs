@@ -149,6 +149,8 @@ interface Inventory {
     edgesByType: Partial<Record<InventoryEdgeType, number>>;
     packages: Record<string, number>;
     unreferenced: string[];
+    /** The `relations.exclude` result: how many external items the config hid, and the patterns (schema 0.6.0, optional). */
+    hiddenExternals?: { count: number; patterns: string[] };
   };
   entities: InventoryEntity[]; externals: InventoryExternal[]; edges: InventoryEdge[];
   /** More than one library: the declarations of other libraries that the edges name (site ids). */

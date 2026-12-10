@@ -6,6 +6,7 @@ const fs = require('fs');
 const { BASE, SHOTS } = require('../live-browser.cjs');
 const { INVENTORY, usedByOf, entitiesOfKind, formatCount, mostUsedOfKind, openItem } = require('./dashboard-inventory.cjs');
 const { PREFIX } = require('../library-names.cjs');
+const { createExternalMatcher } = require('../../../extract/inventory/relations/exclude-externals.cjs');
 
 const STATS = INVENTORY.stats;
 
@@ -30,8 +31,27 @@ async function checkOverview(page, report) {
   const expected = { undocumented: STATS.totals.undocumented, deprecated: STATS.totals.deprecated, unreferenced: STATS.unreferenced.length };
   const differing = Object.keys(expected).filter((key) => figures[key] !== formatCount(expected[key]));
   report.check('health figures equal the undocumented, deprecated and unreferenced counts', !differing.length, JSON.stringify(figures));
+  await checkHiddenNote(page, report);
   fs.mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: `${SHOTS}/dashboard-overview.png` });
+}
+
+/**
+ * `relations.exclude`: the live suite has no config variant, so this checks the data the site has.
+ * With patterns, no external node matches one and the summary says how many were hidden; with no
+ * patterns there is no note. (The pattern rules have their own unit tests.)
+ */
+async function checkHiddenNote(page, report) {
+  const hidden = STATS.hiddenExternals;
+  const note = page.locator('[data-hidden-externals]');
+  if (!hidden || !hidden.count) {
+    report.check('no relations.exclude hit: the summary has no hidden-items note', (await note.count()) === 0);
+    return;
+  }
+  const matches = createExternalMatcher(hidden.patterns);
+  const left = INVENTORY.externals.filter((external) => !external.isExcluded && matches(external)).map((external) => external.id);
+  report.check('relations.exclude: no external node of the inventory matches a pattern', !left.length, left.slice(0, 3).join(', '));
+  report.check('relations.exclude: the summary says how many items are hidden', (await note.textContent()).trim() === `${formatCount(hidden.count)} external ${hidden.count === 1 ? 'item' : 'items'} hidden by relations.exclude.`);
 }
 
 const rowCount = (page) => page.locator('.list-table tbody tr').count();

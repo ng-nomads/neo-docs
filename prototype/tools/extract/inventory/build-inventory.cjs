@@ -12,6 +12,7 @@ const { findDeclarations } = require('./declarations/find-declarations.cjs');
 const { describeRecord } = require('./declarations/describe-record.cjs');
 const { assignIds } = require('./declarations/assign-ids.cjs');
 const { readRelations } = require('./relations/read-relations.cjs');
+const { hideExternals } = require('./relations/exclude-externals.cjs');
 const { countInventory, KIND_ORDER, KIND_GROUPS } = require('./count-inventory.cjs');
 const { SCHEMA_VERSION } = require('../write-library.cjs');
 const { extractTimer: timer } = require('../../profile/phase-timer.cjs');
@@ -43,8 +44,9 @@ function makeTools(extracted, packageName) {
  * Step 1: the declarations of the library, with ids and records.
  * @param extracted    { context, publicApi, entries } of extract-library.cjs
  * @param packageJson  `{ name, version }` of the library
+ * @param relationRules  `{ exclude }` of `relations` (config/relations-config.cjs); none: nothing is hidden
  */
-function findInventory(extracted, packageJson) {
+function findInventory(extracted, packageJson, relationRules = { exclude: [] }) {
   const tools = makeTools(extracted, packageJson.name);
   const keptEntries = new Map(extracted.entries.map((entry) => [`${entry.path}#${entry.className}`, entry]));
   const allFound = timer.measure('inventory > declarations', () => findDeclarations(tools, keptEntries));
@@ -53,7 +55,7 @@ function findInventory(extracted, packageJson) {
   foundList.forEach((found) => {
     found.record = { id: found.id, ...describeRecord(tools, found) };
   });
-  return { tools, packageJson, entries: extracted.entries, foundList, excludedList: allFound.filter((found) => found.isExcluded) };
+  return { tools, packageJson, relationRules, entries: extracted.entries, foundList, excludedList: allFound.filter((found) => found.isExcluded) };
 }
 
 /**
@@ -62,9 +64,10 @@ function findInventory(extracted, packageJson) {
  * @param foreignByNode  declaration node -> { siteId, found, library } of the other libraries of the site (none: one library)
  * @returns the inventory object (see docs/PLAN.md 3.5); `foreignTargets`: the ids of other libraries that an edge names
  */
-function finishInventory({ tools, packageJson, entries, foundList, excludedList }, foreignByNode = null) {
+function finishInventory({ tools, packageJson, relationRules, entries, foundList, excludedList }, foreignByNode = null) {
   const relationTools = { ...tools, foreignByNode: foreignByNode || new Map() };
-  const { edges, externals } = timer.measure('inventory > relations', () => readRelations(relationTools, foundList, excludedList, entries));
+  const read = timer.measure('inventory > relations', () => readRelations(relationTools, foundList, excludedList, entries));
+  const { edges, externals, hidden } = hideExternals(read.edges, read.externals, (relationRules || {}).exclude || [], packageJson.name);
   const entities = sortEntities(foundList.map((found) => found.record));
   return {
     /** The same version as library.json: the two files change together. */
@@ -72,7 +75,7 @@ function finishInventory({ tools, packageJson, entries, foundList, excludedList 
     name: packageJson.name,
     version: packageJson.version,
     kindGroups: KIND_GROUPS,
-    stats: countInventory(entities, edges, externals),
+    stats: { ...countInventory(entities, edges, externals), ...(hidden ? { hiddenExternals: hidden } : {}) },
     entities,
     externals,
     edges,
@@ -80,8 +83,8 @@ function finishInventory({ tools, packageJson, entries, foundList, excludedList 
 }
 
 /** One library: both steps. */
-function buildInventory(extracted, packageJson) {
-  return finishInventory(findInventory(extracted, packageJson));
+function buildInventory(extracted, packageJson, relationRules) {
+  return finishInventory(findInventory(extracted, packageJson, relationRules));
 }
 
 module.exports = { buildInventory, findInventory, finishInventory };

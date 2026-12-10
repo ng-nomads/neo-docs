@@ -6,10 +6,12 @@
  * the config folder. `{library}` and `{generated}` keep their meaning (preview/tools/read-config.cjs).
  */
 
+const { mergeRelations } = require('./relations-config.cjs');
+
 /** The keys a library block may set, with a short note for the error line. */
 const LIBRARY_KEYS = Object.freeze([
   'components', 'groups', 'quality', 'guides', 'docs', 'examples', 'stories', 'sidecars', 'samples', 'preview',
-  'slug', 'title', 'description', 'root', 'entry', 'sourceDir',
+  'relations', 'slug', 'title', 'description', 'root', 'entry', 'sourceDir',
 ]);
 /** Keys that are for the whole site: a library block cannot set them. */
 const SITE_KEYS = Object.freeze(['site', 'ai', 'playground', 'workspace', 'data', 'library', 'libraries']);
@@ -55,7 +57,10 @@ function defaultBlocks(raw) {
  */
 function mergeLibrarySettings(raw, settings = {}, folders = {}) {
   const own = Object.fromEntries(Object.entries(settings).filter(([key]) => !IDENTITY_KEYS.includes(key) && !key.startsWith('$')));
-  return replacePlaceholders(mergeBlock(defaultBlocks(raw), own), folders);
+  const merged = mergeBlock(defaultBlocks(raw), own);
+  const relations = mergeRelations(raw.relations, own.relations);
+  if (relations) merged.relations = relations;
+  return replacePlaceholders(merged, folders);
 }
 
 module.exports = { mergeLibrarySettings, mergeBlock, replacePlaceholders, LIBRARY_KEYS, SITE_KEYS, IDENTITY_KEYS };

@@ -2,6 +2,16 @@
 
 # @ng-nomads/neo-docs
 
+Docs for Angular libraries, with the live component in the centre.
+
+[![npm version](https://img.shields.io/npm/v/@ng-nomads/neo-docs)](https://www.npmjs.com/package/@ng-nomads/neo-docs)
+[![License: MIT](https://img.shields.io/npm/l/@ng-nomads/neo-docs)](LICENSE)
+[![CI](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml)
+
+**[Live demo](https://ng-nomads.github.io/neo-docs/demo/)** · [Website](https://ng-nomads.github.io/neo-docs/) · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
+
+![The neo-docs anatomy view of a text input: the live field in the centre, handwritten notes with controls around it](https://ng-nomads.github.io/neo-docs/assets/anatomy-hero-light.png)
+
 neo-docs makes a docs site for an Angular library. It reads the source and writes the API tables, the examples, a playground and a live anatomy view of each component. It also checks the docs and writes a static site that any host can serve.
 
 ## Install
@@ -44,11 +54,14 @@ One file, `neo-docs.config.json`. This example documents one library. The names 
     "importName": "@ng-nomads/ui-kit"
   },
   "components": { "include": ["**"], "publicOnly": true },
+  "relations": { "exclude": ["@angular/common", "@angular/core#ElementRef", "rxjs*"] },
   "site": { "theme": { "mode": "auto", "preset": "azure" } }
 }
 ```
 
 Paths are relative to the config file. The component selectors can use any prefix, for example `nn-button` and `nn-text-input`. All options are in [docs/PLAN.md](docs/PLAN.md).
+
+`relations.exclude` removes package items from the relation trees and diagrams. A pattern is a package (`@angular/common`), a glob (`@angular/*`, `rxjs*`) or one item (`@angular/core#ElementRef`, `*#Ng*`). Your own library items always stay. The dashboard shows how many items are hidden.
 
 ## Commands
 

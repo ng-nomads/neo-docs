@@ -13,6 +13,7 @@ import { mostUsed } from '../inventory/inventory-index.js';
 import { dashboardGroups, HEALTH_LISTS } from '../inventory/inventory-lists.js';
 import { kindIcon, kindWord } from '../inventory/relation-words.js';
 import { itemHref } from '../tree/tree-html.js';
+import { hiddenNoteHtml } from './hidden-note.js';
 import { crumbsHtml, formatCount, headHtml, listHref } from './view-frame.js';
 import { guideCount } from '../../guides/guide-load.js';
 
@@ -67,7 +68,7 @@ function summaryHtml(stats) {
   const graph = stats.totals ? `${formatCount(stats.totals.edges)} relations · ${formatCount(stats.totals.externals)} package classes` : '';
   return `<section class="dash-summary card" aria-label="Summary">
     <div class="dash-total"><span class="figure-label">Declarations</span><span class="hero-value">${formatCount(total)}</span>
-      <span class="figure-share">${split}</span><span class="figure-hint">${graph}</span></div>${healthHtml(stats)}</section>`;
+      <span class="figure-share">${split}</span><span class="figure-hint">${graph}</span>${hiddenNoteHtml(stats)}</div>${healthHtml(stats)}</section>`;
 }
 
 /** The guides of the library (README, CONTRIBUTING, docs/): one count tile that opens #/guides. */

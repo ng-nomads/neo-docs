@@ -4,6 +4,7 @@
  * The package root is the nearest folder above `library.entry` with an ng-package.json (or `ngPackage`
  * in package.json); its package.json gives the name and version, and its ng-package.json files give
  * the entry points. `library.entry` is the primary entry file (the config wins over `lib.entryFile`).
+ * When no such folder exists, the package.json of `library.root` is the package when its name is `importName`.
  * A library with no ng-package.json (a test fixture) has one entry point: `library.entry`.
  */
 const fs = require('fs');
@@ -30,6 +31,12 @@ function findPackageRoot(entryFile, sourceDir, workspaceRoot) {
     || null;
 }
 
+/** The workspace root when its package.json is the library's own (its name is `importName`, or no importName is set). */
+function findRootPackage(workspaceRoot, importName) {
+  const packageJson = readJsonFile(path.join(workspaceRoot, 'package.json'));
+  return packageJson && packageJson.name && (!importName || packageJson.name === importName) ? workspaceRoot : null;
+}
+
 /**
  * @param raw     the config (form A)
  * @param folders.libraryRoot  the workspace root (`library.root`, or the --root / test value)
@@ -39,7 +46,7 @@ function findPackageRoot(entryFile, sourceDir, workspaceRoot) {
 function readSingleLibrary(raw, { libraryRoot, sourceDir }) {
   const library = raw.library || {};
   const entryFile = library.entry ? path.join(libraryRoot, library.entry) : path.join(sourceDir, '../public-api.ts');
-  const packageRoot = findPackageRoot(entryFile, sourceDir, libraryRoot);
+  const packageRoot = findPackageRoot(entryFile, sourceDir, libraryRoot) || findRootPackage(libraryRoot, library.importName);
   const packageJson = (packageRoot && readJsonFile(path.join(packageRoot, 'package.json'))) || {};
   const name = packageJson.name || library.importName || 'library';
   const importName = library.importName || name;

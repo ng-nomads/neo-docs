@@ -50,7 +50,7 @@ function extractLibraries(slugs, state) {
   const stages = order.map((library) => {
     const entries = resultOf(library.slug).entries;
     const view = libraryView(context, library);
-    return { library, stage: findInventory({ context: view, publicApi, entries }, { name: library.name, version: library.version }) };
+    return { library, stage: findInventory({ context: view, publicApi, entries }, { name: library.name, version: library.version }, resultOf(library.slug).relationRules) };
   });
   const byNode = indexDeclarations(stages);
   const changed = new Set();

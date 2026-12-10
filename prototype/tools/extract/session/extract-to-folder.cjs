@@ -27,7 +27,7 @@ function problemLines(examples, label = '') {
 
 /** One library: today's layout. */
 function writeOneLibrary(outputDir, result) {
-  const inventory = timer.measure('inventory', () => buildInventory(result.extracted, result.packageJson));
+  const inventory = timer.measure('inventory', () => buildInventory(result.extracted, result.packageJson, result.relationRules));
   const extraStats = { kinds: countKinds(inventory.entities), guides: result.guides.length };
   timer.measure('write library', () => writeLibrary(outputDir, result.packageJson, result.entries, result.gaps, result.examples, result.groups, extraStats));
   timer.measure('write inventory', () => writeInventory(outputDir, inventory));
