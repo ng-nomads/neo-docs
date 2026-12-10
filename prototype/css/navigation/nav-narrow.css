@@ -1,0 +1,45 @@
+/*
+ * The header menu on narrow screens: a sheet under the header that covers the page. It shows the
+ * groups or the entries of one group (data-step), with 48 px rows and a way back to the groups.
+ * A top row switches between Components and Guides and links to the Dashboard.
+ */
+@media (max-width: 900px) {
+  .nav-panel {
+    position: fixed; top: var(--top-h); bottom: 0; display: flex; flex-direction: column;
+    border-bottom: 0; box-shadow: none; border-top: 1px solid var(--line);
+  }
+  .nav-panel-inner { display: block; flex: 1; min-height: 0; width: 100%; margin: 0; padding: 0; overflow: auto; }
+  .nav-groups { padding: 8px; border-right: 0; overflow: visible; max-height: none; }
+  .nav-items { padding: 0 8px 16px; overflow: visible; max-height: none; }
+  .nav-panel[data-step='items'] .nav-groups, .nav-panel[data-step='groups'] .nav-items { display: none; }
+  .nav-tab, .nav-link { min-height: 48px; }
+  .nav-tab { font-size: 15px; }
+  .nav-items-head {
+    position: sticky; top: 0; z-index: 1; flex-wrap: wrap; gap: 0 8px; margin: 0 -8px 4px; padding: 4px 8px 8px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .nav-back {
+    display: inline-flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 8px;
+    border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-weight: 500;
+  }
+  .nav-back:hover { background: var(--surface-2); }
+  .nav-items-title { font-size: 18px; }
+  .nav-browse { min-height: 44px; }
+  .nav-columns { columns: 1; }
+  /* The top row: Components, Guides, Dashboard. The shown part has the accent line, as the current page in the header. */
+  .nav-switch { display: flex; flex: none; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+  .nav-switch-item {
+    position: relative; flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; background: none; color: var(--ink-2); font-weight: 500; text-decoration: none;
+  }
+
+  .nav-switch-item[aria-pressed='true'] { color: var(--ink); }
+  .nav-switch-item[aria-pressed='true']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--primary); }
+  .guide-panel-status { padding: 16px; color: var(--ink-2); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .nav-columns { columns: 2; }
+}
+@media (max-width: 900px) and (hover: hover) {
+  .nav-switch-item:hover { color: var(--ink); background: var(--surface-2); }
+}

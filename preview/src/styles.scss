@@ -1,0 +1,231 @@
+// Preview page chrome only. The library styles and fonts come from the neo-docs config.
+// The component sits on an opaque canvas, the same as the library Storybook (white). Its state
+// layers (hover, focus, pressed) are see-through, so on the shell's tinted paper, grid and
+// moving wash they showed other colours. A library can set --neo-preview-canvas in its styles.
+html {
+  margin: 0;
+  // Colour and opacity come from the config (preview.canvas), ?canvas= or the shell slider (boot/canvas.ts).
+  background: color-mix(in srgb, var(--neo-preview-canvas, #fff) calc(var(--neo-preview-canvas-opacity, 1) * 100%), transparent);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  padding: 12px 8px 16px;
+  overflow: hidden;
+}
+
+.neo-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  > * {
+    max-width: 100%;
+  }
+
+  &.is-wide > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.neo-highlight {
+  position: fixed;
+  pointer-events: none;
+  border: 1.5px solid rgb(0 98 196 / 85%);
+  border-radius: 6px;
+  background: rgb(0 98 196 / 5%);
+  z-index: 10000;
+}
+
+.neo-card {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  padding: 14px 16px;
+  border: 1px solid #e3b6b1;
+  border-radius: 12px;
+  background: #fff8f6;
+  color: #3a1d1a;
+  font-size: 13px;
+  line-height: 1.45;
+
+  &.is-info {
+    border-color: #c8cbd6;
+    background: #f7f8fb;
+    color: #2b2a3e;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+}
+
+.neo-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 14px;
+
+  .neo-card-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: currentColor;
+    font-size: 12px;
+    font-weight: 700;
+
+    &::first-line {
+      color: #fff;
+    }
+  }
+}
+
+.neo-card-tag {
+  font-family: ui-monospace, Menlo, monospace !important;
+  opacity: 0.8;
+}
+
+.neo-card-message {
+  margin: 0 0 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 5%);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace !important;
+}
+
+// One example (?example=<id>): the generated host fills the width, so forms and lists lay out as in an app.
+.neo-example {
+  padding: 4px 8px;
+
+  > * {
+    display: block;
+  }
+}
+
+html.neo-is-grid {
+  background: transparent;
+
+  body {
+    padding: 1px;
+  }
+}
+
+// The variant grid (?variants=<entry id>): real renders on white cells with a mono caption, in the
+// paper/Azure family of the shell (thin cool-grey lines, Azure only on focus inside the component).
+.neo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+
+  &.is-wide {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.neo-cell {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  // The same canvas as a single preview: colour and opacity from the config, ?canvas= or the shell slider.
+  background: color-mix(in srgb, var(--neo-preview-canvas, #fff) calc(var(--neo-preview-canvas-opacity, 1) * 100%), transparent);
+  overflow: hidden;
+}
+
+.neo-cell-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  padding: 16px 14px;
+
+  > * {
+    max-width: 100%;
+  }
+}
+
+.neo-grid.is-wide .neo-cell-stage {
+  place-items: center stretch;
+}
+
+.neo-cell-caption {
+  padding: 7px 12px;
+  border-top: 1px solid #eceff4;
+  background: #f7f9fc;
+  color: #4b5565;
+  font: 400 11.5px/16px ui-monospace, 'Roboto Mono', Menlo, monospace !important;
+  overflow-wrap: anywhere;
+}
+
+.neo-grid-note {
+  margin: 10px 2px 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+// The friendly error card (report/error-card.component.ts): reason, fix, snippet, link, raw error in a fold.
+.neo-card-reason {
+  opacity: 0.9;
+}
+
+.neo-card-fix {
+  margin-top: 8px !important;
+  font-weight: 500;
+}
+
+.neo-card-snippet {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 5%);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace !important;
+  user-select: all;
+}
+
+.neo-card-link {
+  margin: 2px 0 8px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.neo-card-details {
+  margin-top: 6px;
+  font-size: 12px;
+
+  summary {
+    cursor: pointer;
+    opacity: 0.75;
+  }
+
+  .neo-card-message {
+    margin-top: 6px;
+  }
+}
+
+// "Shown inside <parent>": the stage shows the entry inside its parent (a render help).
+.neo-host-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>neo-docs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 512 512%22%3E%3Cstyle%3E.t%7Bfill:%230062C4%7D%40media %28prefers-color-scheme:dark%29%7B.t%7Bfill:%234D9BEA%7D%7D%3C/style%3E%3Crect class=%22t%22 width=%22512%22 height=%22512%22 rx=%22112%22/%3E%3Cg fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-width=%2248%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M80 150c80-60 200-60 252 40%22/%3E%3Cpath d=%22M266 168l70 50 30-80%22/%3E%3C/g%3E%3Crect x=%2296%22 y=%22268%22 width=%22320%22 height=%22168%22 rx=%2240%22 fill=%22%23FFFFFF%22/%3E%3Crect class=%22t%22 x=%22148%22 y=%22330%22 width=%22216%22 height=%2244%22 rx=%2222%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<!-- neo-docs:theme -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#/dashboard" aria-label="neo-docs home: dashboard">
+    <span class="brand-mark" aria-hidden="true"><!-- brand/neo-docs-mark.svg --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" focusable="false"><rect width="512" height="512" rx="112" fill="#0062C4"/><g fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M84 178c46-6 96-34 90-78-4-30-50-30-50 4 0 48 92 56 132 34 44-24 72 6 80 66"/><path d="M296 176l40 40 34-44"/></g><rect x="112" y="260" width="300" height="164" rx="36" fill="#FFFFFF"/><rect x="156" y="312" width="212" height="24" rx="12" fill="#0062C4"/><rect x="156" y="358" width="132" height="24" rx="12" fill="#0062C4" opacity="0.4"/></svg></span><span class="brand-name">neo-docs</span>
+  </a>
+  <span class="brand-sep" aria-hidden="true"></span>
+  <span class="brand-lib"><span id="libName"></span> <span class="brand-ver" id="libVer"></span></span>
+  <!-- More than one library: the library switcher (js/libraries/switcher/); hidden with one library. -->
+  <span class="lib-switch" id="libSwitch" hidden></span>
+
+  <nav class="top-nav" aria-label="Main">
+    <button type="button" class="top-link" id="navOpen" aria-expanded="false" aria-controls="navPanel" title="Components (arrow down opens)">
+      <span class="ms top-link-icon" aria-hidden="true">menu</span><span class="top-link-text">Components</span><span class="ms top-link-caret" aria-hidden="true">expand_more</span>
+    </button>
+    <!-- Guides: the menu of the library guides (js/guides/menu/guide-menu.js); the shell removes it when the site has no guides. -->
+    <button type="button" class="top-link" id="guidesOpen" aria-expanded="false" aria-controls="guidePanel" title="Guides (arrow down opens)">
+      <span class="top-link-text">Guides</span><span class="ms top-link-caret" aria-hidden="true">expand_more</span>
+    </button>
+    <!-- Dashboard: route #/dashboard (js/dashboard/dashboard-page.js). -->
+    <a class="top-link" id="dashboardLink" href="#/dashboard"><span class="top-link-text">Dashboard</span></a>
+  </nav>
+
+  <button type="button" class="search-open" id="searchOpen" aria-haspopup="dialog" aria-label="Search components">
+    <span class="ms" aria-hidden="true">search</span><span class="search-open-text">Search components</span><kbd class="search-kbd" id="searchKbd">⌘ K</kbd>
+  </button>
+
+  <div class="top-end">
+    <button class="top-btn" id="aiOpen" hidden title="Connect your AI coding assistant to this library" aria-haspopup="dialog">
+      <span class="ms" aria-hidden="true">smart_toy</span><span class="lbl">Use with AI</span>
+    </button>
+    <span class="theme-menu">
+      <button type="button" class="icon-btn" id="themeOpen" aria-label="Theme" title="Theme" aria-haspopup="menu" aria-expanded="false" aria-controls="themePanel">
+        <span class="ms" aria-hidden="true">contrast</span>
+      </button>
+      <div class="theme-panel" id="themePanel" role="menu" aria-label="Theme" hidden></div>
+    </span>
+  </div>
+
+  <div class="nav-panel" id="navPanel" hidden></div>
+  <div class="nav-panel" id="guidePanel" hidden></div>
+</header>
+<div class="nav-scrim" id="navScrim" hidden></div>
+
+<main class="main" id="main" tabindex="-1">
+  <div class="page" id="page"></div>
+</main>
+
+<dialog class="cmd" id="searchDialog" aria-label="Search">
+  <div class="cmd-head">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="searchInput" type="text" role="combobox" aria-expanded="true" aria-controls="searchList" aria-autocomplete="list"
+      aria-label="Search components and guides" placeholder="Search by name, selector, class or guide heading" autocomplete="off" spellcheck="false">
+    <button type="button" class="icon-btn" data-act="close-search" aria-label="Close search"><span class="ms" aria-hidden="true">close</span></button>
+  </div>
+  <div class="cmd-facets" id="searchFacets" role="toolbar" aria-label="Filters"></div>
+  <ul class="cmd-list" id="searchList" role="listbox" aria-label="Results"></ul>
+  <div class="cmd-foot"><span id="searchCount" aria-live="polite"></span>
+    <span class="cmd-keys"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></span></div>
+</dialog>
+
+<dialog class="dlg" id="aiDialog" aria-labelledby="aiTitle">
+  <div class="dlg-head"><h2 id="aiTitle">Use with AI</h2>
+    <button class="icon-btn" data-close aria-label="Close"><span class="ms">close</span></button></div>
+  <p class="dlg-lead">Let your AI coding assistant look up this library while it writes code. It gets the same components, usage and docs as this site, through MCP (Model Context Protocol).</p>
+  <h3>1. Add the server to your editor</h3>
+  <p class="dlg-step">Paste this into the MCP settings of your editor, for example <code>.mcp.json</code> in the repo root.</p>
+  <div class="dlg-code"><pre id="aiConfig"></pre>
+    <button class="btn" id="aiCopy"><span class="ms" aria-hidden="true">content_copy</span><span class="lbl">Copy</span></button></div>
+  <h3>2. Ask in your own words</h3>
+  <p class="dlg-step">The assistant picks these tools by itself. Try “Add an acme-text-input for the email”.</p>
+  <dl class="dlg-tools" id="aiTools"></dl>
+  <p class="dlg-foot"><span class="ms" aria-hidden="true">auto_awesome</span><span>Run <code>neo-docs build</code> to also write an Agent Skill for this library.</span></p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/library.js"></script>
+<script src="data/sidecars.js"></script>
+<script src="data/layout.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

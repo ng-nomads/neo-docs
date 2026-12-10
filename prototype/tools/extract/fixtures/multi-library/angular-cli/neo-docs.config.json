@@ -1,0 +1,9 @@
+{
+  "$comment": "neo-docs config of a multi-library test fixture (docs/MULTI-LIBRARY.md 10.1): no library key, so every library of the workspace is found. The settings give the preview styles of two libraries; @acme/ui-forms gets the @acme/ui-core theme through dependsOn (6.2).",
+  "libraries": {
+    "settings": {
+      "@acme/ui-core": { "preview": { "styles": ["{lib}/styles/_index.scss"] } },
+      "@acme/ui-charts": { "preview": { "styles": ["{lib}/src/styles/theme.scss"] } }
+    }
+  }
+}

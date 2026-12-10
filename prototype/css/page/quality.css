@@ -1,0 +1,41 @@
+/*
+ * The Quality line under the page header and its details (js/quality/). Quiet on purpose: plain
+ * text in the page colours, no tinted chips. Only lint errors and failed tests use the error colour.
+ */
+.quality { margin: 10px 0 0; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+.quality-line {
+  display: inline-block; margin: 0 0 0 -6px; padding: 2px 6px;
+  border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.quality-line:hover { background: var(--surface-3); color: var(--ink-2); }
+.quality-line.is-empty { cursor: default; margin-left: 0; padding: 2px 0; }
+.quality-line .ms { font-size: 18px; margin-left: 4px; vertical-align: -4px; }
+.q-label { color: var(--ink-2); font-weight: 500; }
+.q-dot { margin: 0 10px; color: var(--line-2); }
+.q-error { color: var(--error); }
+.q-status { margin-left: 12px; color: var(--ink-3); }
+.q-status:empty { display: none; }
+
+.quality-details {
+  max-width: 960px; margin: 10px 0 4px; padding: 4px 16px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.quality-details[hidden] { display: none; }
+.q-head { margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.q-none { margin: 4px 0; color: var(--ink-3); }
+.q-list { list-style: none; margin: 0; padding: 0; }
+.q-row { display: grid; grid-template-columns: minmax(160px, 300px) 1fr auto; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); }
+.q-row:first-child { border-top: 0; }
+.q-place { color: var(--ink-2); overflow-wrap: anywhere; }
+.q-row.is-error .q-place { color: var(--error); }
+.q-text { color: var(--ink); overflow-wrap: anywhere; }
+.q-message { display: block; margin-top: 2px; color: var(--ink-3); white-space: pre-wrap; }
+.q-rule { color: var(--ink-3); }
+.q-table { border-collapse: collapse; width: 100%; max-width: 640px; }
+.q-table th, .q-table td { padding: 5px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
+.q-table thead th { border-top: 0; color: var(--ink-3); }
+.q-table th:first-child { text-align: left; color: var(--ink-2); overflow-wrap: anywhere; }
+.q-table td { color: var(--ink); font-variant-numeric: tabular-nums; width: 96px; }
+
+/* The tree marker: one small dot, for lint errors and failed tests only. */
+.tree-item .t-mark { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--error); }

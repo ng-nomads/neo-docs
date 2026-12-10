@@ -1,0 +1,37 @@
+/* The filter row of the search: a menu button per facet, check items with counts, "Clear filters". */
+.cmd-facets { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.facet { position: relative; }
+.facet-btn {
+  height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px 0 12px;
+  border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink-2); font-size: 13px;
+}
+.facet-btn:hover { background: var(--surface-2); color: var(--ink); }
+.facet-btn b { color: var(--ink); font-weight: 500; }
+.facet-btn.is-active { border-color: var(--ink-3); color: var(--ink); }
+.facet-btn .ms { font-size: 18px; color: var(--ink-3); }
+.facet-btn[aria-expanded='true'] { background: var(--surface-3); }
+.facet-clear { font-size: 13px; }
+.facet-menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 5; min-width: 240px; max-height: 340px; overflow: auto; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+}
+.facet-menu[hidden] { display: none; }
+.facet-option {
+  width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left;
+}
+.facet-option:hover, .facet-option:focus-visible { background: var(--surface-2); }
+.facet-check { font-size: 20px; color: var(--ink-3); }
+.facet-option[aria-checked='true'] .facet-check { color: var(--primary); }
+.facet-label { flex: 1; }
+.facet-count { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.facet-option[aria-disabled='true'] { color: var(--ink-3); cursor: default; }
+.facet-option[aria-disabled='true']:hover { background: none; }
+
+@media (max-width: 700px) {
+  .cmd-facets { padding: 8px 12px; }
+  .facet { position: static; }
+  .facet-btn { height: 40px; }
+  .facet-menu { top: calc(100% - 4px); left: 12px; right: 12px; max-height: 50vh; }
+  .facet-option { min-height: 44px; }
+}

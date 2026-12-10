@@ -1,0 +1,69 @@
+/*
+ * The relation tree (js/dashboard/tree/): the root with its access line and import line, then the
+ * sections as top tree items and the nodes under them. A row: expand mark, kind icon, name with
+ * "Kind · Access" under it, the relation in plain words, the count of a closed node.
+ */
+.rtree-root { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.rtree-root-icon { font-size: 24px; color: var(--ink-3); margin-top: 2px; }
+.rtree-root-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.rtree-root-title { font-size: 18px; line-height: 28px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.rtree-root-kind { color: var(--ink-3); }
+
+.access-line { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; color: var(--ink-2); }
+.access-line .ms { font-size: 20px; color: var(--ink-3); }
+.access-line strong { font-weight: 500; color: var(--ink); }
+.access-line.is-public .ms { color: var(--primary); }
+.access-line code { font-family: var(--mono); font-size: 13px; }
+.import-line { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 4px 4px 4px 12px; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid var(--line); }
+.import-line code { flex: 1; min-width: 0; font: 400 13px/20px var(--mono); color: var(--ink); overflow-wrap: break-word; }
+.import-line .icon-btn { flex: none; }
+.import-line .icon-btn.is-done { color: var(--primary); }
+
+.rtree-body { padding: 8px 8px 4px; }
+.rtree-list, .rtree-group { margin: 0; padding: 0; list-style: none; }
+.rtree-group { margin-left: 19px; padding-left: 8px; border-left: 1px solid var(--line); }
+.rtree-section > .rtree-group { margin-left: 11px; }
+.rtree-section + .rtree-section { margin-top: 4px; }
+
+.rtree-row {
+  display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) minmax(0, auto) auto; align-items: center; gap: 4px 10px;
+  min-height: 44px; padding: 4px 12px 4px 6px; border-radius: var(--radius-sm); cursor: default;
+}
+.rtree-item[aria-expanded] > .rtree-row, .rtree-more > .rtree-row { cursor: pointer; }
+.rtree-row:hover { background: var(--surface-2); }
+.rtree-item:focus-visible { outline: none; }
+.rtree-item:focus-visible > .rtree-row { outline: 2px solid var(--primary); outline-offset: -2px; }
+.rtree-mark { width: 20px; font-size: 20px; color: var(--ink-3); transition: transform 0.12s; }
+.rtree-item[aria-expanded='true'] > .rtree-row .rtree-mark { transform: rotate(90deg); }
+.rtree-icon { font-size: 20px; color: var(--ink-3); }
+
+.rtree-section > .rtree-row { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 44px; }
+.rtree-section-name { font-size: 15px; font-weight: 500; color: var(--ink); }
+.rtree-section-count { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.rtree-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+.rtree-name { color: var(--ink); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+a.rtree-name:hover { color: var(--primary); text-decoration: underline; }
+.rtree-meta { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 13px; }
+.rtree-lock { font-size: 14px; }
+.rtree-relation { color: var(--ink-2); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+.rtree-count { min-width: 24px; color: var(--ink-3); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.rtree-row.is-cycle .rtree-name { color: var(--ink-2); font-weight: 400; }
+.rtree-more .rtree-name { color: var(--primary); }
+.rtree-empty { margin: 0 0 4px 36px; padding: 0 0 8px; color: var(--ink-3); font-size: 13.5px; }
+
+/* The component page section. */
+.tech-card { overflow: hidden; }
+.tech-card > .dash-skeleton { margin: 16px; }
+.tech-note { margin: 0; padding: 20px; color: var(--ink-2); }
+
+@media (max-width: 700px) {
+  .rtree-root { padding: 16px; grid-template-columns: 24px minmax(0, 1fr); }
+  .rtree-body { padding: 4px 4px 4px 0; }
+  .rtree-group { margin-left: 12px; padding-left: 4px; }
+  .rtree-row { grid-template-columns: 20px 20px minmax(0, 1fr) auto; min-height: 48px; padding: 6px 8px 6px 4px; gap: 2px 8px; }
+  .rtree-relation { grid-column: 3 / -1; grid-row: 2; text-align: left; }
+  .rtree-count { grid-column: 4; grid-row: 1; }
+  .rtree-empty { margin-left: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .rtree-mark { transition: none; } }

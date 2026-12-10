@@ -1,0 +1,54 @@
+/*
+ * The header menu "Components" on wide screens: the groups on the left, the entries of the selected
+ * group on the right in columns. The panel drops under the header and spans the page width.
+ */
+.nav-panel {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-pop);
+}
+.nav-panel[hidden] { display: none; }
+.nav-panel-inner {
+  max-width: 1320px; margin: 0 auto; padding: 16px 40px 24px;
+  display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px;
+  --nav-panel-max: min(600px, calc(100vh - var(--top-h) - 104px));
+}
+.nav-groups, .nav-items { max-height: var(--nav-panel-max); }
+
+/* Groups: a vertical tab list. The selected group is neutral; the accent marks the open page only. */
+.nav-groups { overflow: auto; padding-right: 16px; border-right: 1px solid var(--line); }
+.nav-tab {
+  width: 100%; min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink-2); text-align: left;
+}
+.nav-tab:hover { background: var(--surface-2); color: var(--ink); }
+.nav-tab[aria-selected='true'] { background: var(--surface-3); color: var(--ink); font-weight: 500; }
+.nav-tab-label { flex: 1; min-width: 0; }
+.nav-count { color: var(--ink-3); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.nav-sep { height: 1px; background: var(--line); margin: 8px 12px; }
+
+/* Entries of the selected group. */
+.nav-items { overflow: auto; min-width: 0; padding-right: 4px; }
+.nav-items-head { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: 0 0 8px; }
+.nav-items-title { margin: 0 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 500; }
+.nav-items-count { color: var(--ink-3); }
+.nav-browse { margin-left: auto; }
+.nav-browse .ms { font-size: 18px; }
+.nav-back { display: none; }
+.nav-columns { columns: 220px; column-gap: 24px; }
+/* A short group (8 links or fewer) is one list, not links spread over wide columns. */
+.nav-columns.is-short { columns: auto; max-width: 400px; }
+.nav-sub { break-inside: avoid; margin: 0 0 16px; }
+.nav-sub.is-own { break-inside: auto; }
+.nav-sub-head { margin: 0; padding: 6px 8px 4px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
+.nav-list { list-style: none; margin: 0; padding: 0; }
+.nav-list li { break-inside: avoid; }
+.nav-link {
+  display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 5px 8px;
+  border-radius: 6px; color: var(--ink); text-decoration: none;
+}
+.nav-link:hover { background: var(--surface-2); }
+.nav-link[aria-current='page'] { background: var(--primary-weak); color: var(--primary); font-weight: 500; }
+.nav-name { min-width: 0; }
+.nav-flag { margin-left: auto; padding-left: 8px; color: var(--ink-3); font-size: 12.5px; font-weight: 400; white-space: nowrap; }
+.t-mark { width: 6px; height: 6px; border-radius: 50%; background: var(--error); flex: none; }
+.nav-switch { display: none; }

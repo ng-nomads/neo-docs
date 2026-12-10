@@ -1,0 +1,57 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "newProjectRoot": ".",
+  "projects": {
+    "preview": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "generated/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": {
+              "base": "dist",
+              "browser": ""
+            },
+            "baseHref": "./",
+            "polyfills": [],
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "generated/assets",
+                "output": "assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "generated/fonts",
+                "output": "fonts"
+              }
+            ],
+            "styles": [
+              "generated/global-styles.scss",
+              "src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "development": {
+              "optimization": false,
+              "sourceMap": false,
+              "outputHashing": "none",
+              "extractLicenses": false
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

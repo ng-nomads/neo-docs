@@ -1,0 +1,79 @@
+/*
+ * neo-docs prototype: the measured layers over the real component (box-model backdrop, layout
+ * slots with captions and leaders, the Box model inspector) and the frame of an empty component.
+ * Lines only over content; only empty space is hatched. One azure family, no rainbow.
+ */
+.stage {
+  --slot-line: rgba(0, 110, 210, 0.42); --slot-guide: rgba(0, 110, 210, 0.14); --slot-hatch: rgba(0, 110, 210, 0.24);
+  --caption: #6a7889; --bm-line: rgba(0, 98, 196, 0.22); --bm-margin: rgba(86, 101, 122, 0.07);
+}
+:root[data-theme='dark'] .stage {
+  --slot-line: rgba(168, 199, 255, 0.45); --slot-guide: rgba(168, 199, 255, 0.14); --slot-hatch: rgba(168, 199, 255, 0.22);
+  --caption: #95a2b3; --bm-line: rgba(168, 199, 255, 0.24); --bm-margin: rgba(168, 199, 255, 0.05);
+}
+.anatomy-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+/* ---------- box model: quiet backdrop (lines) and inspector (filled rings, tag) ---------- */
+.bm { position: absolute; }
+.bm div { width: 100%; height: 100%; border-style: solid; border-color: transparent; }
+.bm-num {
+  position: absolute; transform: translate(-50%, -50%); font: 500 10px/1 var(--sans); color: #2c3a4c;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  /* A light halo: the number stays readable on a dark or saturated component (a filled button). */
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px rgba(255, 255, 255, 0.9);
+}
+.bm.is-backdrop .bm-margin { border-color: var(--bm-margin); }
+/* Each line has a light partner line next to it, so it shows on light and on dark component colours. */
+.bm.is-backdrop .bm-border { outline: 1px solid var(--bm-line); outline-offset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.bm.is-backdrop .bm-content { outline: 1px dashed var(--slot-line); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
+/* With slots drawn, the content outline only doubles their dashed lines: leave it out. */
+.anatomy-layer:has(.slot) .bm.is-backdrop .bm-content { outline: none; box-shadow: none; }
+.bm.is-inspect { z-index: 2; }
+.bm.is-inspect .bm-margin { border-color: rgba(86, 101, 122, 0.2); }
+.bm.is-inspect .bm-border { border-color: rgba(31, 42, 58, 0.35); }
+.bm.is-inspect .bm-padding { border-color: rgba(0, 98, 196, 0.2); }
+.bm.is-inspect .bm-content { background: rgba(0, 98, 196, 0.26); }
+.bm.is-inspect .bm-num { color: #1f2a3a; }
+.bm-tag {
+  position: absolute; left: 0; padding: 3px 7px; border-radius: 4px; background: #1f2a3a; color: #fff;
+  font: 400 11px/1.4 var(--sans); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---------- layout slots ---------- */
+.slots { position: absolute; inset: 0; }
+.slot { position: absolute; border-radius: 4px; outline: 1px dashed var(--slot-line); outline-offset: -1px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45); }
+.slot::before, .slot::after { content: ''; position: absolute; top: -10px; bottom: -10px; border-left: 1px solid var(--slot-guide); }
+.slot::before { left: 0; }
+.slot::after { right: 0; }
+.slot.is-column::before, .slot.is-column::after { top: auto; bottom: auto; left: -10px; right: -10px; border-left: 0; border-top: 1px solid var(--slot-guide); }
+.slot.is-column::before { top: 0; }
+.slot.is-column::after { bottom: -1px; }
+.slot.is-grid::before, .slot.is-grid::after { display: none; }
+.slot.is-kept, .slot.is-reserved { background: repeating-linear-gradient(-45deg, var(--slot-hatch) 0 1px, transparent 1px 6px); }
+.slot.is-reserved { outline-color: var(--primary); }
+.slot-leaders { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.slot-leaders path { fill: none; stroke: var(--slot-line); stroke-width: 1; stroke-dasharray: 2 3; }
+.slot-caption { position: absolute; font: 400 11px/15px var(--sans); color: var(--caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.slot-caption.is-reserved { color: var(--primary); }
+/* A caption inside its slot: a small tag, readable on any component colour. */
+.slot-caption.is-inside { padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); box-shadow: 0 0 0 1px var(--bm-line); }
+
+/* ---------- live frame and the frame of a component that shows nothing ---------- */
+/* Hidden, but it keeps its width: the preview can measure again after the shell sets samples. */
+.stage[data-live-status='empty'] .live-frame { position: absolute; height: 1px; opacity: 0; pointer-events: none; }
+.empty-frame { display: none; }
+.stage[data-live-status='empty'] .empty-frame { display: grid; }
+.empty-frame {
+  width: min(100%, 340px); gap: 10px; padding: 16px; border-radius: 10px; outline: 1px dashed var(--slot-line); outline-offset: -1px;
+  background: color-mix(in srgb, var(--canvas) 70%, transparent);
+}
+.ef-tag { margin: 0; font: 500 14px/20px var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.ef-bracket { color: var(--ink-3); }
+.ef-slots { display: grid; gap: 8px; }
+.ef-slot {
+  position: relative; display: flex; align-items: flex-end; min-height: 44px; padding: 6px 8px; border-radius: 4px;
+  outline: 1px dashed var(--slot-line); outline-offset: -1px;
+  background: repeating-linear-gradient(-45deg, var(--slot-hatch) 0 1px, transparent 1px 6px);
+}
+.ef-slot-name { padding: 0 4px; border-radius: 3px; background: var(--canvas); font: 400 11px/15px var(--sans); color: var(--caption); }
+.ef-why { margin: 0; font-size: 13px; color: var(--ink-2); }

@@ -1,0 +1,65 @@
+/* Design tokens: colours, type and spacing for the light and dark themes. */
+:root {
+  --paper: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f4f8;
+  --surface-3: #e8ecf2;
+  --line: #e0e5ec;
+  --line-2: #c6cdd7;
+  --ink: #191c21;
+  --ink-2: #41474f;
+  --ink-3: #5f6773;
+  --primary: #005cbb;
+  --primary-hover: #004a99;
+  --on-primary: #ffffff;
+  --primary-weak: rgba(0, 92, 187, 0.08);
+  --primary-weak-2: rgba(0, 92, 187, 0.14);
+  --wire: #9aa5b4;
+  --error: #ba1a1a;
+  --field-bg: #e0e3ea;
+  --field-line: #43474e;
+  --ctl-outline: #7c8594;
+  --code-bg: #f3f5f9;
+  --tok-key: #00468f;
+  --tok-str: #36597a;
+  --tok-com: #6c7480;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 8px rgba(16, 24, 40, 0.04);
+  --shadow-pop: 0 8px 28px rgba(16, 24, 40, 0.14), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --hand: 'Architects Daughter', cursive;
+  --sans: 'Roboto', system-ui, sans-serif;
+  --mono: 'Roboto Mono', ui-monospace, monospace;
+  --nav-w: 280px;
+  --top-h: 60px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --paper: #101317;
+  --surface: #181b20;
+  --surface-2: #1f2329;
+  --surface-3: #272b32;
+  --line: #2b3038;
+  --line-2: #3d434d;
+  --ink: #e3e5ea;
+  --ink-2: #c3c7cf;
+  --ink-3: #9aa1ab;
+  --primary: #a8c7ff;
+  --primary-hover: #c6dafe;
+  --on-primary: #00315f;
+  --primary-weak: rgba(168, 199, 255, 0.10);
+  --primary-weak-2: rgba(168, 199, 255, 0.18);
+  --wire: #6d7582;
+  --error: #ffb4ab;
+  --ctl-outline: #848c99;
+  --field-bg: #2c3037;
+  --field-line: #aeb4bd;
+  --code-bg: #14171b;
+  --tok-key: #a8c7ff;
+  --tok-str: #b7c8dc;
+  --tok-com: #8a929d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+

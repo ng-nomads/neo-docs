@@ -1,0 +1,85 @@
+/*
+ * The library map (js/dashboard/map/) and its link on the overview: the filter row, the index of
+ * the bases (sticky on wide screens) and one card per base with its children in a wrapped grid.
+ * One rail per kind of link joins the grid to the base: solid for extends, dashed for implements.
+ */
+.dash-map-link { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding: 16px 20px; color: var(--ink); text-decoration: none; }
+.dash-map-link > .ms { font-size: 24px; color: var(--primary); }
+.dash-map-link:hover { border-color: var(--line-2); }
+.dash-map-link:hover .map-link-title { color: var(--primary); text-decoration: underline; }
+.map-link-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.map-link-title { font-size: 15px; font-weight: 500; }
+.map-link-hint { color: var(--ink-3); font-size: 13.5px; }
+.map-link-go { color: var(--ink-3); }
+
+
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 8px; }
+.map-filters { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.map-filters .facet-btn { height: 36px; font-size: 14px; }
+.map-count { margin: 0 0 16px; color: var(--ink-3); font-size: 13px; }
+
+.map-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.map-index { position: sticky; top: 16px; max-height: calc(100vh - var(--top-h) - 32px); overflow: auto; }
+.map-index-head { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.map-index-head::-webkit-details-marker { display: none; }
+.map-index-list { list-style: none; margin: 0; padding: 0; }
+.map-index-link {
+  width: 100%; min-height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink-2); text-align: left; font-size: 14px;
+}
+.map-index-link[data-depth='1'] { padding-left: 28px; }
+.map-index-link[data-depth='2'], .map-index-link[data-depth='3'] { padding-left: 44px; }
+.map-index-link .ms { font-size: 18px; color: var(--ink-3); }
+.map-index-link:hover { background: var(--surface-2); color: var(--ink); }
+.map-index-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-index-count { color: var(--ink-3); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.map-sections { display: grid; gap: 16px; min-width: 0; }
+.map-section { padding: 20px 20px 16px; scroll-margin-top: 16px; outline: none; }
+.map-section:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
+.map-section.is-nested { padding: 16px 0 0; border-top: 1px solid var(--line); }
+.map-nested { margin: 16px 0 0 24px; display: grid; gap: 4px; }
+.map-base { display: flex; align-items: flex-start; gap: 12px; }
+.map-base .map-icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); }
+.map-base.is-external .map-icon { border-style: dashed; background: var(--surface-2); }
+.map-base-main { min-width: 0; }
+.map-base-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.map-section.is-nested .map-base-name { font-size: 15px; }
+.map-sentence, .map-parents { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
+.map-parents { color: var(--ink-3); font-size: 13px; }
+.map-icon { color: var(--ink-3); font-size: 20px; flex: none; }
+.map-name { color: var(--ink); font-weight: 500; text-decoration: none; overflow-wrap: break-word; min-width: 0; }
+a.map-name:hover { color: var(--primary); text-decoration: underline; }
+.map-meta { color: var(--ink-3); font-size: 13px; font-weight: 400; }
+.map-parents .map-name, .map-also .map-name { font-weight: 400; color: var(--ink-2); }
+
+/* The children and their rail: the line runs from the base icon down the left of the grid. */
+.map-children { position: relative; margin: 12px 0 0 17px; padding: 4px 0 4px 23px; border-left: 1.5px solid var(--ink-3); }
+.map-children.is-implements { border-left-style: dashed; }
+.map-rail-head { position: absolute; left: -6.75px; top: -10px; }
+.map-rail-head path { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; }
+.map-group-label { margin: 0 0 8px; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.map-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.map-child { display: flex; align-items: flex-start; gap: 10px; min-height: 56px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.map-child .map-icon { margin-top: 2px; }
+.map-child-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.map-child-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.map-also { color: var(--ink-3); font-size: 12.5px; }
+.map-jump { min-height: 0; padding: 0; font-size: 12.5px; }
+.map-more { margin-top: 12px; }
+
+@media (max-width: 999px) {
+  .map-layout { grid-template-columns: minmax(0, 1fr); }
+  .map-index { position: static; max-height: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .map-index-head { min-height: 48px; }
+  .map-index-head::after { content: 'expand_more'; margin-left: auto; font-family: 'Material Symbols Outlined'; font-size: 20px; color: var(--ink-3); }
+  .map-index[open] .map-index-head::after { content: 'expand_less'; }
+  .map-index-list { padding: 0 4px 8px; }
+  .map-index-link { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .map-filters .facet-btn { height: 44px; }
+  .map-section { padding: 16px; }
+  .map-nested { margin-left: 12px; }
+  .map-children { margin-left: 17px; padding-left: 16px; }
+}

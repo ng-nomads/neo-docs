@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "target": "ES2022",
+    "module": "es2020",
+    "moduleResolution": "bundler",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "paths": {
+      "@acme/ui-core": ["projects/ui-core/src/public-api.ts"],
+      "@acme/ui-core/icons": ["projects/ui-core/icons/src/public-api.ts"],
+      "@acme/ui-core/testing": ["projects/ui-core/testing/src/public-api.ts"],
+      "@acme/ui-forms": ["projects/ui-forms/src/public-api.ts"],
+      "@acme/ui-charts": ["projects/ui-charts/src/public-api.ts"]
+    }
+  }
+}

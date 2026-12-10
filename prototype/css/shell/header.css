@@ -1,0 +1,42 @@
+/* The header: brand and library, the main menus, the search button, Use with AI and the theme menu. */
+.top {
+  height: var(--top-h); display: flex; align-items: center; gap: 8px;
+  padding: 0 16px 0 20px; border-bottom: 1px solid var(--line); background: var(--paper);
+  position: relative; z-index: 20;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); text-decoration: none; border-radius: 8px; flex: none; }
+.brand-mark { display: inline-block; width: 24px; height: 24px; flex: none; }
+.brand-mark:empty { display: none; }
+.brand-mark svg, .brand-mark img { display: block; width: 100%; height: 100%; }
+.brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.brand-sep { width: 1px; height: 16px; background: var(--line-2); margin: 0 4px; flex: none; }
+.brand-lib { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.brand-ver { color: var(--ink-3); }
+
+/* Main menus: "Components" and "Guides" (disclosures with a group panel) and "Dashboard". */
+.top-nav { display: flex; align-items: center; gap: 4px; margin-left: 20px; flex: none; }
+.top-link {
+  position: relative; height: 40px; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-weight: 500; text-decoration: none;
+}
+/* One system: hover is a light fill; an open menu has dark text and the caret up, no fill (a fill
+   reads as "selected"); the current page has the accent line under it. */
+.top-link:hover { background: var(--surface-2); color: var(--ink); }
+.top-link[aria-expanded='true'] { color: var(--ink); }
+.top-link[aria-expanded='true'] .top-link-caret { transform: rotate(180deg); color: var(--ink); }
+.top-link[aria-current='page'] { color: var(--ink); }
+.top-link[aria-current='page']::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: -10px; height: 2px; border-radius: 2px; background: var(--primary);
+}
+.top-link-caret { font-size: 18px; color: var(--ink-3); transition: transform 0.15s; }
+.top-link-icon { display: none; }
+
+/* The search button looks like a field; it opens the search dialog. */
+.search-open {
+  margin-left: auto; flex: 0 1 380px; min-width: 0; height: 40px; display: flex; align-items: center; gap: 10px;
+  padding: 0 10px 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink-3); text-align: left;
+}
+.search-open:hover { border-color: var(--ink-3); }
+.search-open .ms { color: var(--ink-3); }
+.search-open-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-end { display: flex; align-items: center; gap: 8px; flex: none; }

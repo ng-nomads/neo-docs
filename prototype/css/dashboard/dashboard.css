@@ -1,0 +1,102 @@
+/*
+ * The Dashboard overview (js/dashboard/views/overview-view.js): the summary card with the one hero
+ * figure and the health figures, the count tiles per kind group, the "Most used" and "Packages"
+ * panels; and the parts that every dashboard view shares (skeleton, error).
+ */
+.dash-overview { margin-top: 28px; }
+.dash-summary { display: grid; grid-template-columns: minmax(220px, 1.2fr) 3fr; align-items: stretch; }
+.dash-total { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-right: 1px solid var(--line); }
+.hero-value { font-size: 48px; line-height: 56px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.figure-label { color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.figure-share { color: var(--ink-2); font-size: 14px; }
+.figure-hint { color: var(--ink-3); font-size: 13px; }
+
+.dash-health { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.dash-health li + li { border-left: 1px solid var(--line); }
+.dash-figure {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 20px 24px; color: inherit; text-decoration: none;
+  border-radius: 0; transition: background-color 0.12s;
+}
+.dash-health li:last-child .dash-figure { border-radius: 0 var(--radius) var(--radius) 0; }
+.dash-figure:hover { background: var(--surface-2); }
+.dash-figure .figure-value { font-size: 32px; line-height: 40px; font-weight: 500; color: var(--ink); }
+.dash-figure:hover .figure-label { color: var(--primary); }
+
+.dash-legend { display: flex; align-items: center; gap: 6px; margin: 28px 0 0; color: var(--ink-3); font-size: 13px; }
+.legend-swatch { display: inline-block; width: 12px; height: 4px; border-radius: 2px; }
+.legend-swatch + .legend-swatch, .dash-legend .legend-swatch:not(:first-child) { margin-left: 12px; }
+
+.dash-group { margin-top: 20px; }
+.dash-group h2 { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); }
+.dash-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.dash-tile {
+  display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 16px 18px; color: inherit; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.dash-tile:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.dash-tile:hover .tile-label { color: var(--primary); }
+.tile-label { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-weight: 500; }
+.tile-label .ms { font-size: 20px; color: var(--ink-3); }
+.tile-value { font-size: 32px; line-height: 40px; font-weight: 500; color: var(--ink); }
+.tile-split { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* The public share: a thin bar, public in the accent, internal in a quiet line colour, 2 px gap. */
+.share-bar { display: flex; gap: 2px; height: 4px; margin-top: auto; border-radius: 2px; overflow: hidden; }
+.share-bar > span { flex: 0 0 auto; flex-basis: 0; min-width: 0; }
+.share-bar > span[data-share='0'] { display: none; }
+.share-public { background: var(--primary); }
+.share-internal { background: var(--line-2); }
+.share-bar.is-loading { background: var(--surface-3); }
+
+.dash-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.dash-panel { padding: 8px 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 20px 8px; }
+.panel-head h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.panel-unit { color: var(--ink-3); font-size: 13px; }
+.top-list { margin: 0; padding: 0; list-style: none; }
+.top-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 4px 20px; border-top: 1px solid var(--line); }
+.top-icon { font-size: 20px; color: var(--ink-3); }
+.top-main { display: flex; flex-direction: column; min-width: 0; }
+.top-main a { color: var(--ink); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.top-main a:hover { color: var(--primary); text-decoration: underline; }
+.top-main code { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.top-meta { color: var(--ink-3); font-size: 13px; }
+.top-value { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
+
+/* Shared: loading skeleton and the load error. */
+.dash-skeleton { display: grid; gap: 12px; margin-top: 28px; }
+.skeleton-row { height: 48px; border-radius: var(--radius-sm); background: var(--surface-3); animation: skeleton-pulse 1.4s ease-in-out infinite; }
+.skeleton-row:nth-child(2) { width: 86%; }
+.skeleton-row:nth-child(3) { width: 64%; }
+@keyframes skeleton-pulse { 50% { opacity: 0.55; } }
+.dash-error { display: flex; gap: 12px; margin-top: 28px; padding: 20px 24px; }
+.dash-error > .ms { color: var(--error); }
+.dash-error p { margin: 0 0 8px; color: var(--ink-2); }
+.dash-error code { font-family: var(--mono); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .dash-summary { grid-template-columns: 1fr; }
+  .dash-total { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dash-health li:last-child .dash-figure { border-radius: 0 0 var(--radius) 0; }
+  .dash-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .dash-overview { margin-top: 20px; }
+  .hero-value { font-size: 40px; line-height: 48px; }
+  .dash-total, .dash-figure { padding: 16px; }
+  .dash-health { grid-template-columns: 1fr; }
+  .dash-health li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .dash-health li:last-child .dash-figure { border-radius: 0 0 var(--radius) var(--radius); }
+  .dash-figure { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; }
+  .dash-figure .figure-value { grid-row: 1 / span 3; grid-column: 2; font-size: 28px; }
+  .dash-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dash-tile { min-height: 116px; padding: 14px; }
+  .tile-value { font-size: 28px; line-height: 36px; }
+  .top-row { padding: 4px 16px; }
+  .panel-head { padding: 12px 16px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-row { animation: none; }
+  .dash-tile, .dash-figure { transition: none; }
+}

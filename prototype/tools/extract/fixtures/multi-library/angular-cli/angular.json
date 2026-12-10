@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "ui-core": {
+      "projectType": "library",
+      "root": "projects/ui-core",
+      "sourceRoot": "projects/ui-core/src",
+      "prefix": "acme",
+      "architect": {
+        "build": { "builder": "@angular/build:ng-packagr", "options": { "project": "projects/ui-core/ng-package.json", "tsConfig": "projects/ui-core/tsconfig.lib.json" } }
+      }
+    },
+    "ui-forms": {
+      "projectType": "library",
+      "root": "projects/ui-forms",
+      "sourceRoot": "projects/ui-forms/src",
+      "prefix": "acme",
+      "architect": {
+        "build": { "builder": "@angular/build:ng-packagr", "options": { "project": "projects/ui-forms/ng-package.json", "tsConfig": "projects/ui-forms/tsconfig.lib.json" } }
+      }
+    },
+    "ui-charts": {
+      "projectType": "library",
+      "root": "projects/ui-charts",
+      "sourceRoot": "projects/ui-charts/src",
+      "prefix": "acme",
+      "architect": {
+        "build": { "builder": "@angular/build:ng-packagr", "options": { "project": "projects/ui-charts/ng-package.json", "tsConfig": "projects/ui-charts/tsconfig.lib.json" } }
+      }
+    },
+    "demo-app": {
+      "projectType": "application",
+      "root": "projects/demo-app",
+      "sourceRoot": "projects/demo-app/src",
+      "prefix": "demo",
+      "architect": {
+        "build": { "builder": "@angular/build:application", "options": { "browser": "projects/demo-app/src/main.ts", "tsConfig": "projects/demo-app/tsconfig.app.json" } }
+      }
+    }
+  }
+}

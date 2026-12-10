@@ -1,0 +1,24 @@
+/* ---------- API table ---------- */
+.api-tools { display: flex; gap: 12px; align-items: center; padding: 12px 0; }
+.field-sm { position: relative; }
+.field-sm .ms { position: absolute; left: 10px; top: 9px; font-size: 18px; color: var(--ink-3); }
+.field-sm input { height: 36px; width: 260px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); padding: 0 10px 0 34px; outline: none; }
+.field-sm input:focus { border-color: var(--primary); }
+.api { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.api th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 13px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.api td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.api tr:last-child td { border-bottom: 0; }
+.api col.c-name { width: 21%; }
+.api col.c-type { width: 27%; }
+.api col.c-def { width: 17%; }
+.api .a-name { font: 500 13.5px/20px var(--mono); color: var(--ink); word-break: break-word; }
+.api .a-tags { display: block; margin-top: 4px; color: var(--ink-3); font-size: 12.5px; }
+.api .a-tags .req { color: var(--ink); font-weight: 500; }
+.api .a-type { font: 400 13px/20px var(--mono); color: var(--ink); overflow-wrap: break-word; }
+.api .a-opts { display: block; margin-top: 4px; color: var(--ink-3); font: 400 12.5px/18px var(--mono); }
+.api .a-def { font: 400 13px/20px var(--mono); color: var(--ink-2); overflow-wrap: break-word; }
+.api .a-doc { color: var(--ink-2); }
+.api .a-doc code { font-family: var(--mono); font-size: 12.5px; }
+.api .a-none { color: var(--ink-3); }
+.api-empty { padding: 32px 16px; color: var(--ink-3); text-align: center; }
+

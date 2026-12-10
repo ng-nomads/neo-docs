@@ -1,0 +1,6 @@
+/* The global theme of ui-charts. It must not reach the ui-core or ui-forms previews. */
+:root { --acme-chart-surface: #101820; --acme-chart-ink: #e8eef5; color-scheme: dark; }
+body { background: var(--acme-chart-surface); color: var(--acme-chart-ink); font-family: 'Inter', sans-serif; }
+acme-legend span { margin-right: 12px; }
+acme-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; background: #4fc3f7; }
+acme-chart-badge b { padding: 2px 6px; border-radius: 4px; background: #4fc3f7; color: var(--acme-chart-surface); }

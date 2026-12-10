@@ -1,0 +1,117 @@
+/*
+ * neo-docs prototype: the anatomy stage. A pale paper canvas with a quiet layout grid, the
+ * component in the centre column, notes left and right (and above), hand-drawn wires between.
+ */
+.stage {
+  --canvas: #f5f8fd; --grid-minor: rgba(0, 62, 140, 0.028); --grid-major: rgba(0, 62, 140, 0.06);
+  --wash: color-mix(in srgb, var(--primary) 8.5%, transparent); --canvas-line: #dde5f0; --note-ink: #1f2a3a;
+  position: relative; margin-top: 24px; border: 1px solid var(--canvas-line); border-radius: 16px;
+  background: radial-gradient(ellipse 420px 260px at var(--wash-x, 50%) var(--wash-y, 45%), var(--wash), transparent 72%), var(--canvas);
+  --px: 40px; padding: 36px var(--px) 14px; overflow: hidden; container: stage / inline-size; isolation: isolate;
+}
+:root[data-theme='dark'] .stage {
+  --canvas: #111720; --grid-minor: rgba(168, 199, 255, 0.03); --grid-major: rgba(168, 199, 255, 0.065);
+  --wash: color-mix(in srgb, var(--primary) 7%, transparent); --canvas-line: #263040; --note-ink: #e3e8f0;
+}
+/* The layout grid: 8 px minor lines, 40 px major lines, fading out towards the edges. */
+.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px; background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 30%, transparent 100%);
+}
+.play .stage { margin-top: 0; --px: 24px; }
+
+/* Same layout in both views. The note columns and gaps narrow with the stage (container query tiers). */
+.stage-grid {
+  position: relative; z-index: 1; display: grid; grid-template-columns: minmax(196px, 236px) minmax(260px, 1fr) minmax(196px, 236px);
+  column-gap: 64px; align-items: center; min-height: 380px;
+}
+.notes { display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.notes.left .note-title { text-align: right; }
+.notes.left .note-title span { transform-origin: right center; }
+.center-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.notes.top { flex-direction: row; justify-content: center; gap: 32px; margin-bottom: 40px; }
+.notes.top .note { width: min(100%, 236px); }
+.center { display: grid; place-items: center; min-width: 0; width: 100%; padding: 24px 0; }
+@container stage (max-width: 900px) { .stage-grid { grid-template-columns: 184px minmax(0, 1fr) 184px; column-gap: 44px; } }
+@container stage (max-width: 700px) { .stage-grid { grid-template-columns: 148px minmax(0, 1fr) 148px; column-gap: 24px; } .notes { gap: 28px; } .note-title { font-size: 20px; } }
+
+.note { margin: -10px; padding: 10px; }
+/* A note moved in the layout editor: its saved offset from the automatic position (saved-offsets.js). */
+.note[data-moved] { translate: var(--note-dx, 0) var(--note-dy, 0); }
+.note-title { margin: 0 0 4px; font: 400 22px/1.2 var(--hand); color: var(--note-ink); }
+.note-title span { display: inline-block; transform: rotate(var(--tilt, -1deg)); transform-origin: left center; transition: color 0.18s ease-out; }
+.note.is-active .note-title span { color: var(--primary); }
+
+/* wires: one SVG in page pixels, never scaled, so heads keep their shape */
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.wire path { fill: none; stroke: var(--wire); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; transition: stroke 0.18s, opacity 0.18s; }
+.wire .echo { stroke-width: 1.2; opacity: 0.22; }
+.wire.is-active path { stroke: var(--primary); opacity: 1; stroke-width: 2.25; }
+.wire.is-active .echo { opacity: 0.25; stroke-width: 1.4; }
+.wire.is-active .line, .wire.is-active .echo { stroke-dasharray: 1; animation: draw 450ms cubic-bezier(0.22, 0.68, 0.2, 1) both; }
+.wire.is-active .head { animation: head-in 140ms ease-out 360ms both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes head-in { from { opacity: 0; } to { opacity: 1; } }
+
+.stage-foot {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin: 24px calc(-1 * var(--px)) 0; padding: 12px var(--px) 0; border-top: 1px solid var(--canvas-line); color: var(--ink-3); font-size: 13px;
+}
+.foot-tools { display: inline-flex; align-items: center; gap: 8px; margin-right: -8px; }
+.foot-link {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 8px; border: 0; border-radius: 8px;
+  background: none; color: var(--primary); font-size: 13px; font-weight: 500;
+}
+.foot-link .ms { font-size: 18px; }
+.foot-link:hover, .foot-switch:hover { background: color-mix(in srgb, var(--primary) 7%, transparent); }
+/* The Background control: a short slider with its value, quiet like the switch next to it. */
+.foot-range { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; padding: 0 8px; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.foot-range input { width: 88px; accent-color: var(--primary); }
+.foot-range output { min-width: 40px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* The Box model switch: a small M3 switch and its label, one button with role="switch". */
+.foot-switch {
+  display: inline-flex; gap: 10px; align-items: center; min-height: 36px; padding: 0 10px 0 8px; border: 0; border-radius: 8px;
+  background: none; color: var(--ink-2); font-size: 13px; font-weight: 500;
+}
+.foot-switch-track {
+  position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; border: 1.5px solid var(--ctl-outline);
+  background: transparent; transition: background 0.15s, border-color 0.15s;
+}
+.foot-switch-track::after {
+  content: ''; position: absolute; top: 50%; left: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ctl-outline);
+  transform: translateY(-50%); transition: transform 0.15s, width 0.15s, height 0.15s, background 0.15s;
+}
+.foot-switch[aria-checked='true'] { color: var(--ink); }
+.foot-switch[aria-checked='true'] .foot-switch-track { background: var(--primary); border-color: var(--primary); }
+.foot-switch[aria-checked='true'] .foot-switch-track::after { width: 12px; height: 12px; background: var(--on-primary, #fff); transform: translate(13px, -50%); }
+
+/* ---------- narrow stage: the component first, the notes stack under it, no wires ---------- */
+@container stage (max-width: 560px) {
+  .stage-grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; min-height: 0; }
+  .center-col { order: -1; }
+  .center { padding: 8px 0 24px; }
+  .notes, .notes.top { flex-direction: column; gap: 0; margin: 0; }
+  .notes.top .note { width: auto; }
+  .note { margin: 0; padding: 16px 0; border-top: 1px dashed var(--canvas-line); }
+  .notes.left .note-title { text-align: left; }
+  .note-title { font-size: 20px; }
+  .wires, .anatomy-layer .slot-caption, .anatomy-layer .slot-leaders { display: none; }
+  .note[data-moved] { translate: none; }
+}
+@media (max-width: 600px) { .stage, .play .stage { --px: 16px; padding-top: 16px; border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .wire.is-active path, .wire.is-active .head, .note-title span, .foot-switch-track, .foot-switch-track::after { animation: none !important; transition: none !important; }
+}
+.foot-start { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-width: 0; }
+.foot-start code { font-family: var(--mono); font-size: 12px; }
+.sample-picker { display: inline-flex; align-items: center; gap: 12px; }
+.sample-picker .minis button { font-size: 13px; }
+.sample-picker .sel { min-width: 180px; }
+.sample-picker .sel-btn {
+  width: 100%; height: 32px; padding: 0 2px; border: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--line-2); color: var(--ink); font-size: 13px;
+}
+.sample-picker .sel-btn:focus-visible { box-shadow: inset 0 -2px 0 var(--primary); outline: none; }

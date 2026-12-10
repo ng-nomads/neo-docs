@@ -1,0 +1,35 @@
+/* ---------- narrow pages ---------- */
+@media (max-width: 900px) { .page, .page.is-play { padding: 20px 24px 64px; } }
+@media (max-width: 700px) {
+  .page, .page.is-play { padding: 16px 16px 64px; }
+  .page-head { grid-template-columns: minmax(0, 1fr); }
+  .page-head h1 { font-size: 24px; line-height: 32px; }
+  .page-meta { gap: 2px 12px; }
+  .page-meta .dot::before { margin-right: 12px; }
+  .view-tools { grid-row: auto; grid-column: 1; order: 5; margin-top: 16px; width: 100%; }
+  .seg { flex: 1; }
+  .seg { min-width: 0; }
+  .seg button { flex: 1; justify-content: center; height: 44px; }
+  .page-lead { font-size: 14px; }
+  .code-hint { display: none; }
+  .btn kbd { display: none; }
+  .section { margin-top: 36px; }
+  .section-head { flex-wrap: wrap; gap: 4px 12px; }
+  .md { padding: 20px 16px; }
+  /* API rows stack: name first, then each column with its label */
+  .api thead { display: none; }
+  .api, .api tbody, .api tr, .api td { display: block; width: 100%; }
+  .api tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .api tr:last-child { border-bottom: 0; }
+  .api td { border: 0; padding: 2px 0; }
+  .api td:empty, .api td[data-label=""] { display: none; }
+  .api td:not(:first-child)[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; margin-top: 6px; }
+  .api td.a-doc { margin-top: 2px; }
+  .dlg { padding: 16px; }
+  .dlg-tools { grid-template-columns: 1fr; gap: 2px; }
+  .dlg-tools dd { margin-bottom: 8px; }
+}
+.api-card { padding: 0 16px 4px; }
+.api-tabs { margin: 0 -16px; padding: 0 8px; }
+.code-hint .ms { font-size: 16px; vertical-align: -3px; margin-right: 4px; }
+.ev-scroll { flex: 1; overflow: auto; }

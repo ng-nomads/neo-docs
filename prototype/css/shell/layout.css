@@ -1,0 +1,7 @@
+/* The page frame: the header on top, then the page, which scrolls and gets the full width. */
+.main { height: calc(100% - var(--top-h)); overflow: auto; outline: none; scroll-behavior: smooth; }
+
+/* The page under an open header menu: dimmed, and a click on it closes the menu. */
+.nav-scrim { position: fixed; inset: var(--top-h) 0 0 0; z-index: 15; background: rgba(10, 14, 20, 0.24); }
+.nav-scrim[hidden] { display: none; }
+

@@ -1,0 +1,1 @@
+{ "name": "@acme/pkg-table", "version": "1.0.0", "dependencies": { "@acme/pkg-core": "workspace:*" } }

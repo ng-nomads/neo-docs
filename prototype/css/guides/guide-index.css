@@ -1,0 +1,47 @@
+/*
+ * The guides index (#/guides): the top groups on the left (links with counts), the guides of each
+ * group as rows on the right (title, one-line summary, reading time). 900 px and less: one column.
+ * The Guides menu is in guide-menu.css.
+ */
+.guide-index {
+  display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 40px;
+  align-items: start; margin-top: 28px;
+}
+.guide-jumps { position: sticky; top: 16px; }
+.guide-jumps ul { list-style: none; margin: 0; padding: 0; }
+.guide-jump {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px;
+  padding: 0 10px; border-radius: var(--radius-sm); color: var(--ink-2); text-decoration: none;
+}
+.guide-jump:hover { background: var(--surface-3); color: var(--ink); }
+.guide-jump.is-sub { min-height: 32px; margin-left: 12px; padding-left: 14px; border-left: 1px solid var(--line); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px; }
+
+.guide-groups { display: grid; gap: 20px; min-width: 0; }
+.guide-group { padding: 4px 8px 8px; }
+.guide-group-head { display: flex; align-items: baseline; gap: 12px; padding: 14px 12px 6px; }
+.guide-group-head h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 500; }
+.guide-group-count { color: var(--ink-3); font-size: 13px; }
+.guide-sub-head { margin: 16px 12px 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
+
+.guide-rows { list-style: none; margin: 0; padding: 0; }
+.guide-rows li + li { border-top: 1px solid var(--line); }
+.guide-row {
+  display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 10px 12px;
+  border-radius: var(--radius-sm); color: inherit; text-decoration: none;
+}
+.guide-row:hover { background: var(--surface-2); }
+.guide-row:hover .guide-row-title { color: var(--primary); }
+.guide-row-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.guide-row-title { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.guide-row-summary { color: var(--ink-3); font-size: 13.5px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guide-row-meta { flex: none; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .guide-index { display: block; margin-top: 20px; }
+  .guide-jumps { display: none; }
+  .guide-group { padding: 0 4px 4px; }
+  .guide-group-head { padding: 12px 12px 4px; }
+  .guide-row-summary {
+    white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "target": "ES2022", "module": "es2020", "moduleResolution": "bundler",
+    "experimentalDecorators": true, "useDefineForClassFields": false, "skipLibCheck": true, "strict": true,
+    "paths": {
+      "@acme/nx-core": ["libs/nx-core/src/index.ts"],
+      "@acme/nx-core/icons": ["libs/nx-core/icons/src/index.ts"],
+      "@acme/nx-forms": ["libs/nx-forms/src/index.ts"],
+      "@acme/nx-utils": ["libs/nx-utils/src/index.ts"]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "acme-site", "private": true, "dependencies": { "@acme/pkg-table": "workspace:*" } }

@@ -1,0 +1,19 @@
+/* ---------- Use with AI dialog ---------- */
+.dlg { width: min(560px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-pop); }
+.dlg::backdrop { background: rgba(10, 14, 20, 0.4); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 4px 0; }
+.dlg h2 { margin: 0; font-size: 20px; font-weight: 500; }
+.dlg h3 { margin: 20px 0 8px; font-size: 14px; font-weight: 500; }
+.dlg-lead { margin: 0; color: var(--ink-2); }
+.dlg-step { margin: -4px 0 10px; color: var(--ink-2); font-size: 13px; }
+.dlg-step code, .dlg-lead code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.dlg-code { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.dlg-code pre { margin: 0; padding: 14px 16px; background: var(--code-bg); font: 400 13px/20px var(--mono); }
+.dlg-code .btn { position: absolute; top: 8px; right: 8px; height: 32px; }
+.dlg-tools { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+.dlg-tools dt { font: 500 13px/20px var(--mono); }
+.dlg-tools dd { margin: 0; color: var(--ink-2); }
+.dlg-foot { display: flex; gap: 8px; align-items: flex-start; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); }
+.dlg-foot .ms { color: var(--ink-3); font-size: 18px; margin-top: 1px; }
+.dlg-foot code { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+

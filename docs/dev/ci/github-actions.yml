@@ -1,0 +1,102 @@
+# Example GitHub Actions workflow: build the neo-docs site of an Angular library and publish it
+# on GitHub Pages. Copy it to .github/workflows/docs.yml in the LIBRARY repo.
+#
+# It assumes:
+# - the library repo has neo-docs.config.json at its root (library.root: ".");
+# - neo-docs is checked out next to the library code, in .neo-docs/ (change NEO_DOCS_REPO and
+#   NEO_DOCS_REF). neo-docs needs no install of its own: it uses the library's node_modules
+#   (Angular, esbuild, TypeScript), so `npm ci` of the library is the only install.
+# The checks in prototype/tools/checks/live-checks need a browser and Storybook: they are not here.
+#
+# Optional: the Quality line on each component page (lint, tests, coverage). `neo-docs build`
+# never runs lint or tests; it reads the reports of the two optional steps below, when the
+# config names them:
+#   "quality": { "reports": { "lint": "reports/eslint.json", "tests": "reports/vitest.json",
+#                             "coverage": "reports/coverage/coverage-final.json" } }
+# With more than one project in angular.json, add the library project name after `ng test`.
+# The Vitest JSON report also holds the coverage map, so the coverage report is optional.
+# Remove the two steps (and the config block) to build without quality. A failing lint or test
+# does not stop the docs: the site shows the failures.
+
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NEO_DOCS_REPO: ng-nomads/neo-docs
+  NEO_DOCS_REF: main
+  NEO_DOCS: node .neo-docs/prototype/tools/cli/neo-docs.cjs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the library
+        uses: actions/checkout@v4
+
+      - name: Check out neo-docs
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.NEO_DOCS_REPO }}
+          ref: ${{ env.NEO_DOCS_REF }}
+          path: .neo-docs
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the library
+        run: npm ci
+
+      # Font downloads, generate-step output and the Angular build cache of the preview app.
+      - name: Cache the neo-docs build
+        uses: actions/cache@v4
+        with:
+          path: |
+            .neo-docs/preview/.cache
+            .neo-docs/preview/.angular/cache
+          key: neo-docs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'neo-docs.config.json') }}
+          restore-keys: neo-docs-${{ runner.os }}-
+
+      - name: Lint report (optional, for the Quality line)
+        continue-on-error: true
+        run: npx ng lint --format json --output-file reports/eslint.json
+
+      - name: Test and coverage report (optional, for the Quality line)
+        continue-on-error: true
+        env:
+          VITEST_COVERAGE_DIR: reports/coverage
+        run: >-
+          npx ng test --no-watch --reporters=json --output-file=reports/vitest.json
+          --coverage --coverage-reporters=json
+
+      - name: Check the docs (examples, imports, compile)
+        run: $NEO_DOCS check --config neo-docs.config.json
+
+      - name: Build the static site
+        run: $NEO_DOCS build --config neo-docs.config.json --out site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

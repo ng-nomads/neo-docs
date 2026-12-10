@@ -1,0 +1,18 @@
+{
+  "$comment": "neo-docs test site with more than one library (docs/MULTI-LIBRARY.md): the angular-cli fixture workspace (3 libraries and workspace guides). No library key, so every library is found. The data and the site folder are made in .cache/trial-multi (git-ignored); `npm run dev:multi` makes the site folder and starts the dev server on :8890 with --shell-only, so the preview inputs of the main dev server stay as they are.",
+  "workspace": {
+    "root": "../prototype/tools/extract/fixtures/multi-library/angular-cli"
+  },
+  "data": "../.cache/trial-multi/site/data/library.json",
+  "site": {
+    "layout": "../.cache/trial-multi/neo-docs.layout.json",
+    "theme": {
+      "mode": "auto",
+      "preset": "azure"
+    },
+    "sidecarData": "../.cache/trial-multi/site/data/sidecars.js"
+  },
+  "preview": {
+    "outputPath": "../.cache/trial-multi/site/preview"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "$comment": "The shell modules are ES modules. This lets node --test import them (the *.test.mjs unit tests) with no warning.",
+  "type": "module"
+}

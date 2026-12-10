@@ -1,0 +1,18 @@
+/* ---------- code ---------- */
+.code-card { overflow: hidden; }
+.code-bar { display: flex; align-items: center; padding: 0 8px 0 4px; border-bottom: 1px solid var(--line); }
+.code-bar .tabs { border: 0; }
+.code-bar .grow { flex: 1; }
+.code-hint { color: var(--ink-3); font-size: 12.5px; margin-right: 12px; }
+pre.code, .codeview pre {
+  margin: 0; padding: 16px 20px; overflow: auto; background: var(--code-bg);
+  font: 400 13px/20px var(--mono); color: var(--ink); tab-size: 2;
+}
+.codeview pre { max-height: 420px; background: var(--surface); }
+.token.tag, .token.keyword, .token.builtin, .t-tag, .t-key { color: var(--tok-key); }
+.token.attr-name, .t-attr { color: var(--ink); }
+.token.string, .token.attr-value, .t-str { color: var(--tok-str); }
+.token.comment, .t-com { color: var(--tok-com); font-style: italic; }
+.token.punctuation, .t-pun { color: var(--ink-3); }
+.token.number, .token.boolean { color: var(--tok-key); }
+

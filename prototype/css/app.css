@@ -1,0 +1,41 @@
+/*
+ * The shell stylesheet. It only imports the feature files, in cascade order: a later file wins
+ * over an earlier one at the same specificity, so keep this order when you add a file.
+ */
+@import url('page/page-layout.css');
+@import url('page/quality.css');
+@import url('code-viewer/code-view.css');
+@import url('page/api-table.css');
+@import url('page/docs-section.css');
+@import url('page/markdown-diagram.css');
+@import url('playground/playground.css');
+@import url('shell/ai-dialog.css');
+@import url('page/page-narrow.css');
+@import url('stage/stage.css');
+@import url('stage/mocks.css');
+@import url('stage/live.css');
+@import url('stage/layers.css');
+@import url('stage/note-controls.css');
+@import url('present/present.css');
+@import url('examples/examples.css');
+@import url('dashboard/dashboard.css');
+@import url('dashboard/dashboard-list.css');
+@import url('dashboard/relation-tree.css');
+@import url('dashboard/diagram.css');
+@import url('dashboard/map.css');
+@import url('guides/guide-index.css');
+@import url('guides/guide-menu.css');
+@import url('guides/guide-page.css');
+@import url('shell/tokens.css');
+@import url('shell/base.css');
+@import url('shell/header.css');
+@import url('search/search.css');
+@import url('search/facets.css');
+@import url('shell/layout.css');
+@import url('navigation/nav-panel.css');
+@import url('navigation/crumbs.css');
+@import url('libraries/libraries.css');
+@import url('shell/theme-menu.css');
+@import url('shell/narrow.css');
+@import url('navigation/nav-narrow.css');
+@import url('shell/toast.css');

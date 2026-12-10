@@ -1,0 +1,2 @@
+{ "name": "nx-forms", "projectType": "library", "sourceRoot": "libs/nx-forms/src",
+  "targets": { "build": { "executor": "@nx/angular:ng-packagr-lite", "options": { "project": "libs/nx-forms/ng-package.json" } } } }

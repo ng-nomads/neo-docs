@@ -1,0 +1,9 @@
+{
+  "name": "neo-docs-preview",
+  "private": true,
+  "description": "Spike of the neo-docs preview app (PLAN.md M3). It renders one library component in a sandboxed iframe.",
+  "scripts": {
+    "prepare-build": "node tools/prepare-build.cjs",
+    "build": "node tools/build-preview.cjs"
+  }
+}

@@ -1,0 +1,33 @@
+/*
+ * A Mermaid diagram in rendered markdown (guides and component docs; js/mermaid/mermaid-blocks.js):
+ * the drawing on the surface colour, a quiet bar with "View source", and the source as a code block
+ * when it is open. The colours inside the SVG come from the theme tokens (js/mermaid/mermaid-theme.js).
+ * A diagram keeps at least 560 px (or its own width) on a phone and scrolls in its own box, so the
+ * labels stay readable; the page never scrolls sideways.
+ */
+.md figure.diagram {
+  margin: 20px 0; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); overflow: hidden;
+}
+.diagram-canvas { min-height: 96px; padding: 20px; overflow-x: auto; overscroll-behavior-x: contain; text-align: center; }
+.diagram-canvas svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.diagram-wait { display: block; padding-top: 18px; color: var(--ink-3); font-size: 13px; }
+.diagram-bar {
+  display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 2px 6px 2px 16px;
+  border-top: 1px solid var(--line); background: var(--surface-2);
+}
+.diagram-error { flex: 1; min-width: 0; color: var(--error); font-size: 13px; line-height: 18px; }
+.diagram-error:empty { display: none; }
+.diagram-bar .text-btn { margin-left: auto; font-size: 13px; }
+.diagram-bar .text-btn .ms { font-size: 18px; }
+.md .diagram-source .pre-wrap { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.md .diagram-source pre { margin: 0; }
+
+figure.diagram[data-state='error'] .diagram-canvas { display: none; }
+figure.diagram[data-state='error'] .diagram-bar { border-top: 0; }
+figure.diagram[data-state='loading'] .diagram-canvas { background: var(--surface-2); }
+
+@media (max-width: 900px) {
+  .diagram-canvas { padding: 16px; }
+  .diagram-bar .text-btn { min-height: 44px; }
+}

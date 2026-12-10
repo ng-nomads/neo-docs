@@ -1,0 +1,65 @@
+/*
+ * The diagrams (js/dashboard/diagram/, heritage/, composition/, map/): boxes in the surface colour
+ * with a quiet border, the entity in the accent, package classes with a dashed border. Extends: a
+ * solid line and a hollow triangle; implements: dashed with a hollow triangle; template use: solid
+ * with an open arrow; injection, queries and types: dashed with an open arrow. Tokens only.
+ */
+.rtree-heritage, .rtree-relations { padding: 16px 20px 20px; border-bottom: 1px solid var(--line); }
+.rtree-relations { border-bottom: 0; padding-bottom: 8px; }
+.rtree-block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.rtree-block-title { margin: 0; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--ink); }
+.rtree-relations .rtree-body.is-tree { margin: 0 -20px; }
+.seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.rtree-block-head .seg button { height: 32px; padding: 0 12px; }
+.diagram-empty { margin: 4px 0 8px; color: var(--ink-3); font-size: 13.5px; }
+
+.diagram-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 12px; color: var(--ink-3); font-size: 13px; }
+.diagram-legend span { display: inline-flex; align-items: center; gap: 8px; }
+/* A wide diagram scrolls in its card: a thin scroll bar that stays visible, and a fade at a side with more. */
+.diagram-frame { position: relative; margin: 0 -20px; }
+.diagram-frame::before, .diagram-frame::after { content: ''; position: absolute; top: 0; bottom: 12px; width: 40px; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.diagram-frame::before { left: 0; background: linear-gradient(to right, var(--surface), transparent); }
+.diagram-frame::after { right: 0; background: linear-gradient(to left, var(--surface), transparent); }
+.diagram-frame.is-more-left::before, .diagram-frame.is-more-right::after { opacity: 1; }
+.diagram-scroll { overflow-x: auto; padding: 0 4px 12px; text-align: center; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.diagram-scroll::-webkit-scrollbar { height: 8px; }
+.diagram-scroll::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+.diagram-scroll::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .diagram-frame::before, .diagram-frame::after { transition: none; } }
+.diagram-svg { display: inline-block; max-width: none; vertical-align: top; text-align: left; outline: none; }
+
+.diagram-line { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.diagram-line.is-implements, .diagram-line.is-depends { stroke-dasharray: 6 4; }
+.diagram-head { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; }
+.diagram-arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.diagram-label { fill: var(--ink-3); font-family: var(--sans); font-size: 12px; }
+.diagram-title { fill: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 500; }
+.diagram-heading { fill: var(--ink-3); font-family: var(--sans); font-size: 12.5px; }
+
+.diagram-box rect { fill: var(--surface); stroke: var(--line-2); stroke-width: 1; }
+.diagram-box text { font-family: var(--sans); }
+.diagram-name { fill: var(--ink); font-size: 13.5px; font-weight: 500; }
+.diagram-meta { fill: var(--ink-3); font-size: 12px; }
+.diagram-icon { fill: var(--ink-3); font-family: 'Material Symbols Outlined' !important; font-size: 20px; }
+.diagram-box.is-root rect { stroke: var(--primary); stroke-width: 2; }
+.diagram-box.is-root .diagram-icon { fill: var(--primary); }
+.diagram-box.is-external rect { fill: var(--surface-2); stroke-dasharray: 5 3; }
+.diagram-box.is-more rect { fill: var(--surface); stroke-dasharray: 2 3; }
+.diagram-box.is-more .diagram-name { fill: var(--primary); }
+.diagram-box.is-dimmed { opacity: 0.4; }
+
+a.diagram-box, .diagram-box[role=button], .diagram-control { cursor: pointer; outline: none; }
+a.diagram-box:hover rect, .diagram-box[role=button]:hover rect { stroke: var(--ink-3); fill: var(--surface-2); }
+a.diagram-box:hover .diagram-name { fill: var(--primary); text-decoration: underline; }
+a.diagram-box:focus-visible rect, .diagram-box[role=button]:focus-visible rect { stroke: var(--primary); stroke-width: 2; }
+.diagram-control circle { fill: var(--surface); stroke: var(--line-2); }
+.diagram-control path { stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; }
+.diagram-control:hover circle { stroke: var(--primary); }
+.diagram-control:hover path { stroke: var(--primary); }
+.diagram-control:focus-visible circle { stroke: var(--primary); stroke-width: 2; }
+
+@media (max-width: 700px) {
+  .rtree-heritage, .rtree-relations { padding: 16px; }
+  .diagram-frame { margin: 0 -16px; }
+  .rtree-relations .rtree-body.is-tree { margin: 0 -16px; }
+}

@@ -1,0 +1,2 @@
+{ "compilerOptions": { "baseUrl": ".", "target": "ES2022", "module": "es2020", "moduleResolution": "bundler",
+  "experimentalDecorators": true, "useDefineForClassFields": false, "skipLibCheck": true, "strict": true } }

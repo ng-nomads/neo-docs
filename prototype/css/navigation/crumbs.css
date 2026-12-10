@@ -1,0 +1,26 @@
+/* The breadcrumbs of a page: group crumbs open the header menu; the last crumb opens the sibling list. */
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; margin: 0 0 6px -6px; color: var(--ink-3); font-size: 13px; }
+.crumbs > .ms { font-size: 16px; }
+.crumbs > span:not(.ms), .crumbs > [aria-current] { padding: 0 6px; }
+.crumb {
+  display: inline-flex; align-items: center; gap: 2px; min-height: 28px; padding: 0 6px;
+  border: 0; border-radius: 6px; background: none; color: var(--ink-3); font-size: 13px;
+}
+.crumb:hover { background: var(--surface-3); color: var(--ink); }
+.crumb-here { color: var(--ink-2); font-weight: 500; }
+.crumbs > .crumb-here { padding: 0 6px; }
+.crumb-here .ms { font-size: 16px; color: var(--ink-3); }
+.crumb-switch { position: relative; }
+.crumb-menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 240px; max-height: min(400px, 60vh); overflow: auto;
+  margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-pop); font-size: 14px;
+}
+.crumb-menu[hidden] { display: none; }
+.crumb-link { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.crumb-link:hover, .crumb-link:focus-visible { background: var(--surface-2); }
+.crumb-link[aria-current='page'] { background: var(--primary-weak); color: var(--primary); font-weight: 500; }
+@media (max-width: 700px) {
+  .crumb { min-height: 36px; }
+  .crumb-link { min-height: 44px; }
+}

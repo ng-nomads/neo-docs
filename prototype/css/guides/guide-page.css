@@ -1,0 +1,79 @@
+/*
+ * The reading page of a guide (#/guides/<slug>): the guides of the group on the left, the guide in
+ * the middle at a reading width, "On this page" on the right. 1200 px and less: no right column,
+ * the headings sit under the open guide in the left rail. 900 px and less: one column, the
+ * headings in a "Contents" disclosure, previous and next stacked.
+ */
+.guide-head { margin-bottom: 4px; }
+.guide-head .page-meta { margin-top: 8px; }
+.guide-file { overflow-wrap: anywhere; }
+
+.guide-layout {
+  display: grid; grid-template-columns: 232px minmax(0, 1fr) 208px; gap: 40px;
+  align-items: start; margin-top: 24px;
+}
+.guide-main { min-width: 0; }
+.guide-body { padding: 32px 48px 40px; }
+.guide-body img { max-width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+
+.guide-rail, .guide-toc {
+  position: sticky; top: 16px; max-height: calc(100vh - var(--top-h) - 32px); overflow: auto;
+  padding-bottom: 16px; overscroll-behavior: contain;
+}
+.guide-side-head { margin: 4px 0 8px; padding: 0 10px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ink-3); }
+.guide-rail-list, .guide-rail-toc, .guide-toc-list, .guide-contents-list { list-style: none; margin: 0; padding: 0; }
+.guide-rail-link {
+  display: block; padding: 7px 10px; border-radius: var(--radius-sm); color: var(--ink-2);
+  text-decoration: none; font-size: 14px; line-height: 20px;
+}
+.guide-rail-link:hover { background: var(--surface-3); color: var(--ink); }
+.guide-rail-link[aria-current='page'] { background: var(--primary-weak); color: var(--primary); font-weight: 500; }
+.guide-rail-toc { display: none; margin: 4px 0 8px 12px; border-left: 1px solid var(--line); }
+
+/* Heading lists: the right column, the rail (narrower screens) and the Contents disclosure. */
+.guide-toc-list { border-left: 1px solid var(--line); }
+.guide-toc-list a, .guide-rail-toc a, .guide-contents-list a {
+  display: block; margin-left: -1px; padding: 4px 10px; border-left: 2px solid transparent;
+  color: var(--ink-3); text-decoration: none; font-size: 13px; line-height: 20px;
+}
+.guide-toc-list .d3 a, .guide-rail-toc .d3 a, .guide-contents-list .d3 a { padding-left: 22px; }
+.guide-toc-list a:hover, .guide-rail-toc a:hover, .guide-contents-list a:hover { color: var(--ink); }
+.guide-toc-list a[aria-current='location'], .guide-rail-toc a[aria-current='location'] { color: var(--ink); border-left-color: var(--primary); }
+
+.guide-contents { display: none; }
+
+/* Previous and next in the group. */
+.guide-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.guide-step {
+  display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: inherit; text-decoration: none; min-width: 0;
+}
+.guide-step:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.guide-step:hover .guide-step-title { color: var(--primary); }
+.guide-step.is-next { grid-column: 2; text-align: right; }
+.guide-step-word { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 13px; }
+.guide-step.is-next .guide-step-word { justify-content: flex-end; }
+.guide-step-word .ms { font-size: 16px; }
+.guide-step-title { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+
+@media (max-width: 1199px) {
+  .guide-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  .guide-toc { display: none; }
+  .guide-rail-toc { display: block; }
+  .guide-body { padding: 28px 32px 36px; }
+}
+@media (max-width: 900px) {
+  .guide-layout { display: block; margin-top: 16px; }
+  .guide-rail { display: none; }
+  .guide-contents { display: block; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .guide-contents summary { min-height: 48px; display: flex; align-items: center; padding: 0 16px; font-weight: 500; cursor: pointer; }
+  .guide-contents-list { padding: 0 8px 12px; }
+  .guide-contents-list a { min-height: 40px; display: flex; align-items: center; }
+  .guide-body { padding: 20px 16px 28px; }
+  .guide-steps { grid-template-columns: 1fr; }
+  .guide-step.is-next { grid-column: auto; }
+  .guide-file { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-step { transition: none; }
+}

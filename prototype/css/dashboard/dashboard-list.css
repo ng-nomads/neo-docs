@@ -1,0 +1,79 @@
+/*
+ * The drill-down list (js/dashboard/views/list-view.js) and the item view (views/item-view.js,
+ * item-facts.js). The list is a table with fixed column tracks; on a phone each row stacks.
+ */
+.dash-head .page-meta { margin-top: 6px; }
+.crumbs a.crumb, a.btn, a.text-btn { text-decoration: none; }
+.dash-kind { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.dash-kind .ms { font-size: 18px; color: var(--ink-3); }
+.dash-source { overflow-wrap: anywhere; }
+
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 12px; }
+.list-filter { flex: 1 1 280px; max-width: 420px; }
+.list-filter input { width: 100%; height: 40px; }
+.list-tools .seg button { height: 34px; padding: 0 14px; }
+.list-tools .seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.list-tools .seg .count { margin-left: 2px; color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+.list-count { margin: 0; padding: 12px 20px 0; color: var(--ink-3); font-size: 13px; }
+.list-card { overflow: hidden; }
+.list-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.list-table th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 13px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+.list-table td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.list-table tr:last-child td { border-bottom: 0; }
+.list-table tbody tr:hover { background: var(--surface-2); }
+.list-table th:nth-child(1) { width: 44%; }
+.list-table.is-mixed th:nth-child(1) { width: 36%; }
+.list-table th:nth-child(2) { width: 12%; }
+.list-table.is-mixed th:nth-child(2) { width: 13%; }
+.list-table .list-used { width: 10%; text-align: right; font-variant-numeric: tabular-nums; }
+.list-name a { color: var(--ink); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.list-name a:hover { color: var(--primary); text-decoration: underline; }
+.list-flag { margin-left: 8px; color: var(--ink-2); font-size: 13px; }
+.list-summary { display: -webkit-box; margin-top: 2px; color: var(--ink-2); font-size: 13.5px; line-height: 20px; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-clamp: 2; }
+.list-summary.is-missing { color: var(--ink-3); }
+.list-kind, .list-access { color: var(--ink-2); white-space: nowrap; }
+.list-kind .ms, .list-access .ms { font-size: 16px; margin-right: 6px; color: var(--ink-3); vertical-align: -3px; }
+.list-path { color: var(--ink-3); font-size: 13px; overflow-wrap: anywhere; }
+.list-line { color: var(--ink-3); }
+.list-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 16px; color: var(--ink-2); }
+.list-empty p { margin: 0; }
+
+/* The item view: the relations at full width (the diagrams need the room), then the access and the shape. */
+.item-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 28px; }
+.item-main { padding: 8px 0 12px; min-width: 0; }
+.item-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; align-items: start; min-width: 0; }
+.item-card { padding: 16px 20px; }
+.item-card h2 { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 500; }
+.facts { margin: 0; display: grid; gap: 14px; }
+.fact dt { color: var(--ink-3); font-size: 13px; margin-bottom: 4px; }
+.fact dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.fact dd > code, .fact-type { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.fact-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--code-bg); font: 400 13px/20px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fact-members { margin: 0; padding: 0; list-style: none; }
+.fact-members li { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.fact-members li:first-child { border-top: 0; }
+.fact-member { font-weight: 500; }
+.fact-type { color: var(--ink-2); overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .dash-head .page-meta { flex-direction: column; align-items: flex-start; }
+  .dash-head .page-meta .dot::before { display: none; }
+  .list-tools { gap: 8px; }
+  .list-filter { flex-basis: 100%; max-width: none; }
+  .list-filter input { height: 48px; }
+  .list-tools .seg { flex: 1 1 auto; }
+  .list-tools .seg button { height: 44px; padding: 0 10px; }
+  .list-table thead { display: none; }
+  .list-table, .list-table tbody, .list-table tr { display: block; width: 100%; }
+  .list-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .list-table tr:last-child { border-bottom: 0; }
+  .list-table td { display: block; padding: 0; border: 0; }
+  .list-table .list-name { grid-column: 1 / -1; }
+  .list-table .list-used { width: auto; text-align: right; }
+  .list-table .list-used::before { content: 'Used by '; color: var(--ink-3); }
+  .list-table .list-path { grid-column: 1 / -1; }
+  .list-table .list-kind + .list-access { grid-column: 1; }
+  .list-count { padding: 12px 16px 0; }
+  .item-layout { margin-top: 20px; }
+  .item-card { padding: 16px; }
+}

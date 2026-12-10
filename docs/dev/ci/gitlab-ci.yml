@@ -1,0 +1,61 @@
+# Example GitLab CI pipeline: build the neo-docs site of an Angular library and publish it on
+# GitLab Pages. Copy it into .gitlab-ci.yml of the LIBRARY repo (or include it).
+#
+# It assumes:
+# - the library repo has neo-docs.config.json at its root (library.root: ".");
+# - neo-docs is fetched into .neo-docs/ (change NEO_DOCS_REPO and NEO_DOCS_REF). neo-docs needs
+#   no install of its own: it uses the library's node_modules (Angular, esbuild, TypeScript).
+# The checks in prototype/tools/checks/live-checks need a browser and Storybook: they are not here.
+#
+# Optional: the Quality line on each component page (lint, tests, coverage). `neo-docs build`
+# never runs lint or tests; it reads the reports of the two optional lines in the script, when
+# the config names them:
+#   "quality": { "reports": { "lint": "reports/eslint.json", "tests": "reports/vitest.json",
+#                             "coverage": "reports/coverage/coverage-final.json" } }
+# With more than one project in angular.json, add the library project name after `ng test`.
+# The Vitest JSON report also holds the coverage map, so the coverage report is optional.
+# Remove the two lines (and the config block) to build without quality. `|| true`: a failing
+# lint or test does not stop the docs; the site shows the failures.
+
+variables:
+  NEO_DOCS_REPO: https://github.com/ng-nomads/neo-docs.git
+  NEO_DOCS_REF: main
+  NEO_DOCS: node .neo-docs/prototype/tools/cli/neo-docs.cjs
+
+stages: [docs, publish]
+
+docs:
+  stage: docs
+  image: node:22
+  cache:
+    # The library install, and the neo-docs build caches: font downloads, generate-step output
+    # and the Angular build cache of the preview app.
+    - key:
+        files: [package-lock.json]
+      paths: [.npm/]
+    - key: neo-docs-$CI_COMMIT_REF_SLUG
+      paths:
+        - .neo-docs/preview/.cache/
+        - .neo-docs/preview/.angular/cache/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    # The cache may have made .neo-docs/ already, so fetch into it instead of `git clone`.
+    - git init -q .neo-docs
+    - git -C .neo-docs fetch -q --depth 1 "$NEO_DOCS_REPO" "$NEO_DOCS_REF"
+    - git -C .neo-docs checkout -q FETCH_HEAD
+    # Optional quality reports (see the top of this file).
+    - npx ng lint --format json --output-file reports/eslint.json || true
+    - VITEST_COVERAGE_DIR=reports/coverage npx ng test --no-watch --reporters=json --output-file=reports/vitest.json --coverage --coverage-reporters=json || true
+    - $NEO_DOCS check --config neo-docs.config.json
+    - $NEO_DOCS build --config neo-docs.config.json --out public
+  artifacts:
+    paths: [public]
+
+pages:
+  stage: publish
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  needs: [docs]
+  script: ["true"]
+  artifacts:
+    paths: [public]

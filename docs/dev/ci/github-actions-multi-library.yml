@@ -1,0 +1,134 @@
+# Example GitHub Actions workflow for a workspace with more than one Angular library
+# (docs/MULTI-LIBRARY.md 13.3). Copy it to .github/workflows/docs.yml in the WORKSPACE repo.
+# The set-up (neo-docs checked out in .neo-docs/, no install of its own) is the one of
+# github-actions.yml; read that file first.
+#
+# Two jobs:
+# - site: on main, one site with every library (`neo-docs build`), published on GitHub Pages.
+# - changed: on a pull request, only the libraries that the change needs, one site per library
+#   (`neo-docs build --split --library ...`), uploaded as an artifact for review.
+#
+# Cache keys. `neo-docs build --cache <dir>` keeps each built site under a key of its inputs, and a
+# hit copies the site (the same bytes as a fresh build). A key is the SHA-256 of:
+# - the neo-docs code (shell, styles, tools, preview app) and the TypeScript and Angular versions;
+# - the config text;
+# - one site: the --library values and every file of the workspace (not node_modules, dist, .git, the output and cache folders);
+# - --split: the files of the library root, the keys of the libraries it uses (dependsOn, so a
+#   ui-core change rebuilds ui-forms) and the list of all libraries (the links between the sites).
+#   Not the --library values: a pull request that builds ui-forms only reuses the ui-forms site of main.
+# So the actions/cache key below can be loose (it only selects the newest cache folder); neo-docs
+# decides per library what is still good. The preview workspaces (preview/.cache) keep the Angular
+# build cache between runs.
+
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NEO_DOCS_REPO: ng-nomads/neo-docs
+  NEO_DOCS_REF: main
+  NEO_DOCS: node .neo-docs/prototype/tools/cli/neo-docs.cjs
+  CONFIG: neo-docs.config.json
+
+jobs:
+  site:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.NEO_DOCS_REPO }}
+          ref: ${{ env.NEO_DOCS_REF }}
+          path: .neo-docs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Cache the neo-docs sites and preview workspaces
+        uses: actions/cache@v4
+        with:
+          path: |
+            .neo-docs-cache
+            .neo-docs/preview/.cache
+          key: neo-docs-site-${{ runner.os }}-${{ github.sha }}
+          restore-keys: neo-docs-site-${{ runner.os }}-
+
+      - name: Check the docs of each library
+        run: $NEO_DOCS check --config $CONFIG
+
+      - name: Build the site of all libraries
+        run: $NEO_DOCS build --config $CONFIG --out site --cache .neo-docs-cache
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  changed:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # `libraries --changed` compares with the base branch
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.NEO_DOCS_REPO }}
+          ref: ${{ env.NEO_DOCS_REF }}
+          path: .neo-docs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Cache the neo-docs sites and preview workspaces
+        uses: actions/cache@v4
+        with:
+          path: |
+            .neo-docs-cache
+            .neo-docs/preview/.cache
+          key: neo-docs-split-${{ runner.os }}-${{ github.sha }}
+          restore-keys: neo-docs-split-${{ runner.os }}-
+
+      # One slug per line: the changed libraries and the libraries that use them. A change in a
+      # workspace file (lockfile, angular.json, tsconfig, the config) gives every library.
+      - name: Find the changed libraries
+        id: libraries
+        run: |
+          slugs=$($NEO_DOCS libraries --config $CONFIG --changed origin/${{ github.base_ref }} | xargs)
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "Changed libraries: ${slugs:-none}"
+
+      - name: Check and build the changed libraries
+        if: steps.libraries.outputs.slugs != ''
+        run: |
+          args=""
+          for slug in ${{ steps.libraries.outputs.slugs }}; do args="$args --library $slug"; done
+          $NEO_DOCS check --config $CONFIG $args
+          $NEO_DOCS build --config $CONFIG --out site --split --cache .neo-docs-cache $args
+
+      - name: Upload the sites for review
+        if: steps.libraries.outputs.slugs != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-sites
+          path: site

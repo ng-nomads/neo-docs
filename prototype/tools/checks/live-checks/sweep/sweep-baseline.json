@@ -1,0 +1,10 @@
+{
+  "ok": 154,
+  "perCategory": {
+    "atoms": 35,
+    "directives": 12,
+    "molecules": 68,
+    "old-components-which-need-migration": 8,
+    "organism": 31
+  }
+}

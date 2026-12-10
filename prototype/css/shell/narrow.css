@@ -1,0 +1,25 @@
+/* Narrow screens: the header keeps the menu, the brand and icon buttons with 44 px targets. */
+@media (max-width: 1100px) {
+  .top-btn { width: 40px; padding: 0; justify-content: center; border-color: transparent; background: none; }
+  .top-btn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .top-btn:hover { background: var(--surface-3); }
+  .search-open { flex-basis: 280px; }
+}
+@media (max-width: 900px) {
+  .top { gap: 4px; padding: 0 8px 0 4px; }
+  .top-nav { order: -1; margin-left: 0; }
+  .top-nav #dashboardLink { display: none; }
+  .top-link { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .top-link-text, .top-link-caret { display: none; }
+  .top-link-icon { display: inline-block; font-size: 24px; }
+  .brand { margin-left: 4px; }
+}
+@media (max-width: 700px) {
+  .brand-sep, .brand-lib { display: none; }
+  .search-open { flex: none; width: 44px; height: 44px; padding: 0; justify-content: center; border-color: transparent; background: none; }
+  .search-open .ms { color: var(--ink-2); }
+  .search-open:hover { background: var(--surface-3); }
+  .search-open-text, .search-kbd { display: none; }
+  .icon-btn, .top-btn { width: 44px; height: 44px; }
+  .top-end { gap: 0; }
+}

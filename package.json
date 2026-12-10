@@ -1,0 +1,121 @@
+{
+  "name": "@ng-nomads/neo-docs",
+  "version": "0.1.0",
+  "description": "A docs site generator for Angular libraries: API data, an anatomy stage with the live component, examples, a playground and an AI connection.",
+  "keywords": [
+    "angular",
+    "documentation",
+    "docs",
+    "docs-generator",
+    "component-library",
+    "design-system",
+    "anatomy",
+    "playground",
+    "api-docs",
+    "storybook-alternative"
+  ],
+  "homepage": "https://github.com/ng-nomads/neo-docs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ng-nomads/neo-docs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ng-nomads/neo-docs/issues"
+  },
+  "license": "MIT",
+  "author": "ng-nomads",
+  "bin": {
+    "neo-docs": "prototype/tools/cli/neo-docs.cjs"
+  },
+  "files": [
+    "prototype/index.html",
+    "prototype/css/**/*",
+    "prototype/js/**/*",
+    "prototype/tools/cli/**/*",
+    "prototype/tools/config/**/*",
+    "prototype/tools/extract/**/*",
+    "prototype/tools/install/**/*",
+    "prototype/tools/quality/**/*",
+    "prototype/tools/site-options/**/*",
+    "prototype/tools/theme/**/*",
+    "prototype/tools/profile/phase-timer.cjs",
+    "prototype/tools/checks/check-docs.cjs",
+    "prototype/tools/checks/compile-check/compile-examples.cjs",
+    "prototype/tools/checks/compile-check/compile-snippets.mjs",
+    "preview/angular.json",
+    "preview/tsconfig.json",
+    "preview/src/**/*",
+    "preview/tools/**/*",
+    "!**/*.test.*",
+    "!**/fixtures/**",
+    "!**/fixture-library/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "node prototype/tools/cli/neo-docs.cjs dev",
+    "dev:multi": "node prototype/tools/checks/live-checks/multi-library/multi-site.cjs && node prototype/tools/cli/neo-docs.cjs dev --config trial-multi/neo-docs.config.json --site .cache/trial-multi/site --shell-only --port 8890",
+    "build": "node prototype/tools/cli/neo-docs.cjs build",
+    "check": "node prototype/tools/cli/neo-docs.cjs check",
+    "test": "node --test \"prototype/tools/**/*.test.cjs\" \"preview/tools/**/*.test.cjs\" \"prototype/js/**/*.test.mjs\"",
+    "checks": "node prototype/tools/checks/live-checks/run-all.cjs",
+    "types": "node preview/node_modules/typescript/bin/tsc -p prototype/jsconfig.json",
+    "bench": "node prototype/tools/profile/bench-extract.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "marked": "^18.0.5",
+    "mermaid": "^11.17.2",
+    "prismjs": "^1.30.0",
+    "yaml": "^2.9.0"
+  },
+  "peerDependencies": {
+    "@angular/build": ">=20.0.0 <23.0.0",
+    "@angular/cli": ">=20.0.0 <23.0.0",
+    "@angular/common": ">=20.0.0 <23.0.0",
+    "@angular/compiler": ">=20.0.0 <23.0.0",
+    "@angular/compiler-cli": ">=20.0.0 <23.0.0",
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "@angular/forms": ">=20.0.0 <23.0.0",
+    "@angular/platform-browser": ">=20.0.0 <23.0.0",
+    "typescript": ">=5.8.0 <7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/build": {
+      "optional": true
+    },
+    "@angular/cli": {
+      "optional": true
+    },
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/compiler": {
+      "optional": true
+    },
+    "@angular/compiler-cli": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/forms": {
+      "optional": true
+    },
+    "@angular/platform-browser": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}

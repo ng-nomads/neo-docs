@@ -1,0 +1,71 @@
+/*
+ * neo-docs dev only: the layout editor (the dev server links this file; a build never has it).
+ * Quiet like the stage foot: text buttons with an icon, one tinted Save, a dashed outline on the
+ * movable notes, and a slightly stronger 8 px grid on the paper while editing.
+ */
+.foot-tool {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 0 8px; border: 0; border-radius: 8px;
+  background: none; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.foot-tool .ms { font-size: 18px; }
+.foot-tool:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 7%, transparent); color: var(--ink); }
+.foot-tool:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.foot-tool:disabled { color: var(--ink-3); opacity: 0.55; cursor: default; }
+.foot-tool.is-save { padding: 0 14px; background: color-mix(in srgb, var(--primary) 11%, transparent); color: var(--primary); }
+.foot-tool.is-save:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 17%, transparent); color: var(--primary); }
+
+/* The edit bar takes the place of the foot content. */
+.stage.is-editing .stage-foot > .foot-start, .stage.is-editing .stage-foot > .foot-tools { display: none; }
+.edit-bar { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-width: 0; }
+.edit-bar[hidden] { display: none; }
+.edit-bar-start { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; min-width: 0; }
+.edit-bar-title { color: var(--ink); font-weight: 500; }
+.edit-bar-count { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.edit-bar-tools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-right: -8px; }
+.edit-bar-gap { width: 1px; height: 20px; margin: 0 8px; background: var(--canvas-line); }
+.edit-bar-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The notes while editing: dashed outline, move cursor, controls shown but not usable. */
+.stage.is-editing { --grid-minor: rgba(0, 62, 140, 0.05); --grid-major: rgba(0, 62, 140, 0.1); }
+:root[data-theme='dark'] .stage.is-editing { --grid-minor: rgba(168, 199, 255, 0.06); --grid-major: rgba(168, 199, 255, 0.12); }
+.stage.is-editing .note {
+  position: relative; border-radius: 10px; cursor: move; touch-action: none; user-select: none;
+  outline: 1.5px dashed color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: -1px;
+  background: color-mix(in srgb, var(--canvas) 80%, transparent);
+}
+.stage.is-editing .note .ctl { opacity: 0.6; }
+/* The wires follow the drag at once: no draw-in animation while editing. */
+.stage.is-editing .wire path { animation: none !important; stroke-dasharray: none; }
+.stage.is-editing .note:hover { outline-color: color-mix(in srgb, var(--primary) 75%, transparent); }
+.stage.is-editing .note:focus-visible { outline: 2px solid var(--primary); outline-offset: -1px; }
+.stage.is-editing .note.is-dragging {
+  z-index: 4; cursor: grabbing; outline-style: solid; outline-color: var(--primary);
+  background: color-mix(in srgb, var(--canvas) 88%, transparent); box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+}
+@container stage (max-width: 560px) { .foot-tools > [data-act='edit-layout'] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stage.is-editing .note { transition: none; } }
+
+/*
+ * Arrow handles (wire-edit/): small, quiet marks in the theme primary colour. A 24 px hit area
+ * around a 10 px mark. Tip: a ring; bend: a small diamond; start: a small square. Only the
+ * handles of the current note show; the others show under the pointer or with focus.
+ */
+.wire-grips { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.wire-grip-set { opacity: 0; transition: opacity 0.12s ease-out; }
+.wire-grip-set[hidden] { display: none; }
+.wire-grip-set.is-current, .wire-grip-set:focus-within, .wire-grip-set:hover { opacity: 1; }
+.wire-grip {
+  position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: grab; pointer-events: auto; touch-action: none;
+}
+.wire-grip::before {
+  content: ''; position: absolute; inset: 7px; border: 1.5px solid var(--primary); border-radius: 50%;
+  background: var(--canvas); transition: background 0.12s, transform 0.12s;
+}
+.wire-grip.is-bend::before { inset: 8px; border-radius: 2px; transform: rotate(45deg); }
+.wire-grip.is-start::before { inset: 8px; border-radius: 2px; }
+.wire-grip:hover::before { background: color-mix(in srgb, var(--primary) 22%, var(--canvas)); }
+.wire-grip:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.wire-grip.is-dragging { cursor: grabbing; }
+.wire-grip.is-dragging::before { background: var(--primary); }
+@media (prefers-reduced-motion: reduce) { .wire-grip-set, .wire-grip::before { transition: none; } }

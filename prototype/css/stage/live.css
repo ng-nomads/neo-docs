@@ -1,0 +1,31 @@
+/* neo-docs prototype: the live preview iframe in the centre of the stage, and the mock fallback badge. */
+.center[data-live] { width: 100%; padding: 16px 0; place-items: center; }
+
+/*
+ * The real component renders in its own document with the library theme (light only for now).
+ * On the light shell the frame is clear. On the dark shell it is a light card, so the component
+ * keeps the colours the library gives it.
+ */
+.live-frame {
+  display: block; width: 100%; max-width: 440px; height: 96px; border: 0; border-radius: 12px;
+  background: transparent; color-scheme: light;
+}
+.live-frame.is-wide { max-width: none; }
+
+/* A preview frame is invisible until its preview reports `rendered` (js/stage/live/frame-reveal.js). */
+.live-frame, .ex-frame { transition: opacity 140ms ease-out; }
+.live-frame[data-waiting], .ex-frame[data-waiting] { opacity: 0; }
+:root[data-theme='dark'] .live-frame { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+
+.live-status { display: inline-flex; gap: 8px; align-items: center; margin: 8px 0 0; color: var(--ink-2); font-size: 13px; }
+.live-status[hidden] { display: none; }
+
+/* Shown only when the preview did not load and the stage uses a mock. */
+.center.has-badge { gap: 12px; }
+.mock-badge {
+  display: inline-flex; gap: 6px; align-items: center; margin: 0; padding: 4px 10px; border-radius: 999px;
+  border: 1px dashed var(--line-2); color: var(--ink-2); font-size: 12px; font-weight: 500;
+}
+.mock-badge .ms { font-size: 16px; }
+/* The box model is a layer on top: it never changes the size or place of the frame. Slot captions
+   go beside the component when there is room, else inside their slot (caption-layout.js). */

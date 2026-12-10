@@ -1,0 +1,2 @@
+{ "name": "nx-utils", "projectType": "library", "sourceRoot": "libs/nx-utils/src",
+  "targets": { "build": { "executor": "@nx/js:tsc" } } }
