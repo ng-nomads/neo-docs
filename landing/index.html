@@ -106,9 +106,15 @@ p code, li code, td code { font-size: 0.9em; color: var(--ink); white-space: now
 /* Header: transparent, not sticky. */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; }
 .brand { display: flex; align-items: center; min-height: 48px; }
+/* "by Ngnomads": a subset of Dancing Script (SIL OFL 1.1) with the letters of the byline. */
+@font-face { font-family: 'Byline Script'; src: url('assets/byline.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.site-name { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.site-name .brand { min-height: 32px; }
+.byline { font: 700 17px/24px 'Byline Script', cursive; text-decoration: none; white-space: nowrap; margin-left: 41px; }
+.byline:hover { text-decoration: underline; text-underline-offset: 3px; }
 .brand img { height: 32px; width: auto; }
 .nav { display: flex; align-items: center; gap: 4px; }
-.nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 12px; border-radius: var(--radius-sm); }
+.nav a { white-space: nowrap; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 12px; border-radius: var(--radius-sm); }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
 
 /* Buttons */
@@ -256,12 +262,15 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="wrap top">
-  <a class="brand" href="#main" aria-label="neo-docs home">
-    <picture>
-      <source srcset="assets/neo-docs-logo-dark.svg" media="(prefers-color-scheme: dark)">
-      <img src="assets/neo-docs-logo.svg" alt="neo-docs" width="127" height="32">
-    </picture>
-  </a>
+  <div class="site-name">
+    <a class="brand" href="#main" aria-label="neo-docs home">
+      <picture>
+        <source srcset="assets/neo-docs-logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/neo-docs-logo.svg" alt="neo-docs" width="127" height="32">
+      </picture>
+    </a>
+    <a class="byline" href="https://ngnomads.dev/">by Ngnomads</a>
+  </div>
   <nav class="nav" aria-label="Page">
     <a href="#features">Features</a>
     <a href="#start">Get started</a>
@@ -297,10 +306,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <source srcset="assets/anatomy-hero-dark-phone.png" media="(max-width: 720px) and (prefers-color-scheme: dark)" width="1460" height="760">
           <source srcset="assets/anatomy-hero-light-phone.png" media="(max-width: 720px)" width="1460" height="760">
           <source srcset="assets/anatomy-hero-dark.png" media="(prefers-color-scheme: dark)">
-          <img src="assets/anatomy-hero-light.png" width="1080" height="711" alt="The anatomy view of a text input. The live field is in the centre. Handwritten notes such as Name the field and Pick a field style sit around it, each with controls, and hand-drawn arrows point at the parts they change.">
+          <img src="assets/anatomy-hero-light.png" width="1080" height="543" alt="The anatomy view of a Material button. The live button is in the centre. The handwritten notes Add an icon, Pick a style, Write the label and Pause the button sit around it, each with controls, and hand-drawn arrows point at the parts they change.">
         </picture>
       </div>
-      <figcaption>The anatomy of a text input. Each note sets the part its arrow points to.</figcaption>
+      <figcaption>The anatomy of a Material button. Each note sets the part its arrow points to.</figcaption>
     </figure>
   </div>
 
@@ -613,6 +622,16 @@ npx neo-docs build    <span class="c"># static site in ./dist/neo-docs</span></c
           <div class="code">
             <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-dashboard" aria-label="Copy the site.dashboard example">Copy</button></div>
 <pre tabindex="0" id="o-dashboard"><code>{ <span class="k">"site"</span>: { <span class="k">"dashboard"</span>: false } }</code></pre>
+          </div>
+          </div>
+        </details>
+        <details class="opt">
+          <summary><code>site.llms</code><span>Turn off the files for AI tools. Default: on.</span></summary>
+          <div class="opt-body">
+          <p>The build writes <code>llms.txt</code>, <code>llms-full.txt</code> and two files per component in <code>llms/</code>. See <a href="https://github.com/ng-nomads/neo-docs/blob/main/docs/llms.md">the output structure</a>.</p>
+          <div class="code">
+            <div class="code-head"><span>neo-docs.config.json</span><button class="copy" aria-live="polite" type="button" data-copy="o-llms" aria-label="Copy the site.llms example">Copy</button></div>
+<pre tabindex="0" id="o-llms"><code>{ <span class="k">"site"</span>: { <span class="k">"llms"</span>: false } }</code></pre>
           </div>
           </div>
         </details>
