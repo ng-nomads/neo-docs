@@ -11,7 +11,8 @@
  * - Accepts only a local Host header (no DNS rebinding) and paths inside the site folder.
  * - `dataRoot` (installed neo-docs): data/ and preview/ come from this folder in the project, the
  *   shell from the package folder, which is only read (install/work-folders.cjs).
- * - `/llms.txt`, `/llms-full.txt` and `/llms/*` are made from the data for each request (tools/llms/).
+ * - `/llms.txt`, `/llms-full.txt` and `/llms/*` are made from the data for each request (tools/llms/),
+ *   404 when `isLlmsOn()` is false (`site.llms`).
  */
 const { listenOnFreePort } = require('./listen-port.cjs');
 const fs = require('fs');
@@ -66,7 +67,7 @@ function sendFile(request, response, file, urlPath, body) {
 
 /** A file for AI tools, from the data of now. */
 function answerLlms(options, request, response, urlPath) {
-  const text = llmsFiles(path.join(options.dataRoot || options.root, 'data')).get(decodeURIComponent(urlPath).slice(1));
+  const text = options.isLlmsOn() ? llmsFiles(path.join(options.dataRoot || options.root, 'data')).get(decodeURIComponent(urlPath).slice(1)) : undefined;
   if (text === undefined) { response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
   response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', ...cacheHeaders(urlPath) });
   response.end(request.method === 'HEAD' ? undefined : text);
@@ -90,9 +91,10 @@ function answerRequest(options, request, response) {
 /**
  * `layout`: { layoutFile(), onSaved(file) } for the layout editor (layout-endpoint.cjs).
  * `themeHead`: a function that returns the theme HTML for the head (dev-theme-head.cjs).
+ * `isLlmsOn`: a function that returns the `site.llms` option. Each request asks it.
  */
-function startSiteServer({ root, dataRoot = null, host, port, isStrict, events, layout, themeHead }) {
-  const options = { root: path.resolve(root), dataRoot: dataRoot && path.resolve(dataRoot), events, layout, themeHead };
+function startSiteServer({ root, dataRoot = null, host, port, isStrict, events, layout, themeHead, isLlmsOn = () => true }) {
+  const options = { root: path.resolve(root), dataRoot: dataRoot && path.resolve(dataRoot), events, layout, themeHead, isLlmsOn };
   const server = http.createServer((request, response) => {
     try { answerRequest(options, request, response); } catch (error) {
       if (!response.headersSent) response.writeHead(500, { 'Content-Type': 'text/plain' });

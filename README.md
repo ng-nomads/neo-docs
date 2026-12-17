@@ -10,7 +10,7 @@ Docs for Angular libraries, with the live component in the centre.
 
 **[Live demo](https://neodocs.ngnomads.dev/demo/)** · [Website](https://neodocs.ngnomads.dev/) · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
 
-![The neo-docs anatomy view of a text input: the live field in the centre, handwritten notes with controls around it](https://neodocs.ngnomads.dev/assets/anatomy-hero-light.png)
+![The neo-docs anatomy view of a Material button: the live button in the centre, handwritten notes with controls around it](https://neodocs.ngnomads.dev/assets/anatomy-hero-light.png)
 
 neo-docs makes a docs site for an Angular library. It reads the source and writes the API tables, the examples, a playground and a live anatomy view of each component. It also checks the docs and writes a static site that any host can serve.
 
@@ -112,9 +112,20 @@ The site uses relative links, so it works in a sub-path such as `https://<group>
 | `llms/<component>.llms.txt` | One component: import, selector, inputs, outputs, slots, types and examples. |
 | `llms/<component>.example.ts` | A standalone component that uses it. |
 
-`<component>` is the id in the address of its page, for example `llms/nn-button.llms.txt`. The example is the first one of your `*.examples.md` file. Without one, neo-docs generates it from the API.
+```text
+dist/neo-docs/
+├── index.html
+├── llms.txt
+├── llms-full.txt
+└── llms/
+    ├── nn-button.llms.txt
+    ├── nn-button.example.ts
+    └── …
+```
 
-`dev` serves the same files, for example `http://localhost:8888/llms.txt`. With more than one library, the component files are in `llms/<library>/`.
+They are on by default. To turn them off, set `"site": { "llms": false }`. `dev` serves the same files, for example `http://localhost:8888/llms.txt`.
+
+Read more: [Files for AI tools](docs/llms.md), with the structure for more than one library.
 
 ## Make an anatomy
 
@@ -185,6 +196,7 @@ Each key is optional. Put it in the same file.
 | `guides` | Choose the markdown pages that become guides. | README, CONTRIBUTING, CHANGELOG, `docs/**/*.md` | `"guides": { "exclude": ["**/CLAUDE.md"] }` |
 | `relations.exclude` | Hide package items in the relation trees and diagrams. | nothing hidden | `"relations": { "exclude": ["rxjs*"] }` |
 | `site.dashboard` | Turn the dashboard off. | on | `"site": { "dashboard": false }` |
+| `site.llms` | Turn off the files for AI tools (`llms.txt`, `llms-full.txt`, `llms/`). See [docs/llms.md](docs/llms.md). | on | `"site": { "llms": false }` |
 | `libraries` | Document some libraries of a monorepo, not all. See [docs/monorepos.md](docs/monorepos.md). | all | `"libraries": { "exclude": ["@ng-nomads/ui-testing"] }` |
 | `analyze` | Show the Bundle page: the production bundle of your app. See [Bundle analyzer](#bundle-analyzer). | off | `"analyze": { "enabled": true }` |
 

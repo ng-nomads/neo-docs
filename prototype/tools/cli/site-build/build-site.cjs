@@ -6,7 +6,7 @@
  * 2. the preview (production of tools/build-preview.cjs: scripts inline and minified, fonts
  *    self-hosted), with its own Angular output folder, so a running `neo-docs dev` is not touched;
  * 3. the shell: minified, content-hashed assets (bundle-shell.cjs), self-hosted shell fonts;
- * 4. the files for AI tools: llms.txt, llms-full.txt and llms/ (tools/llms/);
+ * 4. the files for AI tools: llms.txt, llms-full.txt and llms/ (tools/llms/), unless `site.llms` is false;
  * 5. `_headers` (Netlify, Cloudflare Pages): long cache for hashed files, CORS for preview/.
  * With `analyze.enabled: true` it also runs the bundle analysis of the app (analyze/site/bundle-data.cjs).
  * Then it checks the output: no dev client, no event stream, no layout editor, no font host, and
@@ -123,7 +123,7 @@ const esbuildOf = (config) => requireTool('esbuild', config.isMultiLibrary ? con
 async function finishSite(config, { siteRoot, outDir, timer, slugs = null, variant = '' }) {
   const dataDir = path.join(outDir, 'data');
   await buildSitePreview(config, { outDir, timer, slugs, variant });
-  timer.measure('files for AI tools (llms)', () => writeLlmsFiles(dataDir, outDir, { projectRoot: config.libraryRoot }));
+  if (config.llms) timer.measure('files for AI tools (llms)', () => writeLlmsFiles(dataDir, outDir, { projectRoot: config.libraryRoot }));
   const libraryFiles = timer.measure('library data files (hashes)', () => addLibraryFiles({ dataDir, outDir }));
   const esbuild = esbuildOf(config);
   await timer.measure('bundle analysis (analyze.enabled)', () => addBuildBundle(config, dataDir));

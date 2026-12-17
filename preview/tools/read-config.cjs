@@ -11,6 +11,7 @@ const { readQualityConfig } = require('./read-quality-config.cjs');
 const { readGroupsConfig } = require('./read-groups-config.cjs');
 const { readThemeConfig } = require('../../prototype/tools/theme/read-theme-config.cjs');
 const { readDashboardOption } = require('../../prototype/tools/site-options/dashboard-option.cjs');
+const { readLlmsOption } = require('../../prototype/tools/site-options/llms-option.cjs');
 const { readGuidesConfig } = require('../../prototype/tools/extract/guides/guides-config.cjs');
 const { readRelationsConfig } = require('../../prototype/tools/config/relations-config.cjs');
 const { readAnalyzeConfig } = require('../../prototype/tools/analyze/config/analyze-config.cjs');
@@ -141,6 +142,7 @@ function readConfig() {
     theme: readThemeConfig(raw.site && raw.site.theme, resolve),
     /** The library-team dashboard and the inventory it needs (site-options/dashboard-option.cjs). Default true. */
     dashboard: readDashboardOption(raw.site && raw.site.dashboard),
+    llms: readLlmsOption(raw.site && raw.site.llms),
     /** The library guides: include, exclude, order, enabled (extract/guides/guides-config.cjs). */
     guides: readGuidesConfig(raw.guides),
     /** The relation views: `exclude` hides package items (config/relations-config.cjs). Default: nothing hidden. */

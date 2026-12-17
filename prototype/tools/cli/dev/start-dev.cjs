@@ -135,6 +135,11 @@ function queueChanges(dev, files, needs) {
     });
 }
 
+/** `site.llms` of the config of now. A config error counts as off: the page shows the error. */
+function isLlmsOn() {
+  try { return readConfig().llms; } catch { return false; }
+}
+
 async function startDev({ siteRoot, host = '127.0.0.1', port = 8888, isStrictPort = false, isShellOnly = false }) {
   const dev = { events: createDevEvents(), queued: {}, isBusy: false, isRestart: false, isShellOnly, isQualityPending: false, session: null };
   dev.onChanges = (files, needs) => queueChanges(dev, files, needs);
@@ -142,7 +147,7 @@ async function startDev({ siteRoot, host = '127.0.0.1', port = 8888, isStrictPor
     layoutFile: () => (dev.session ? dev.session.config : readConfig()).layout,
     onSaved: (file) => dev.onChanges([file], { layout: true }),
   };
-  const started = await startSiteServer({ root: siteRoot, dataRoot: SITE_DATA, host, port, isStrict: isStrictPort, events: dev.events, layout, themeHead: createThemeHead(readConfig) });
+  const started = await startSiteServer({ root: siteRoot, dataRoot: SITE_DATA, host, port, isStrict: isStrictPort, events: dev.events, layout, themeHead: createThemeHead(readConfig), isLlmsOn });
   if (started.port !== port) console.log(`neo-docs dev: port ${port} is in use, so the server uses port ${started.port}.`);
   console.log(`neo-docs dev: http://localhost:${started.port}/ (site ${relative(siteRoot)})`);
   dev.port = started.port;
