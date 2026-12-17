@@ -8,6 +8,7 @@ import { esc } from '../core/dom.js';
 import { inputKind, LIB, parseDefault, requiredSample } from '../core/library-state.js';
 
 function isChanged(input, value) {
+  if (value === null && input.default === 'null') return false;
   const base = parseDefault(input);
   if (inputKind(input) === 'json') return JSON.stringify(value) !== JSON.stringify(base);
   return value !== base && !(value === '' && (base === '' || base == null));
