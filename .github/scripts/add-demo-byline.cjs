@@ -16,9 +16,15 @@ if (!BRAND.test(html) || !html.includes('</head>')) throw new Error(`No brand li
 // The font is a subset of Dancing Script (SIL OFL 1.1) with the letters of the byline. The landing page has the file.
 const style = `<style>
 @font-face { font-family: 'Byline Script'; src: url('/assets/byline.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-.site-name { display: flex; flex-direction: column; align-items: flex-start; flex: none; }
-.byline { font: 700 16px/24px 'Byline Script', cursive; color: var(--primary, #0f766e); text-decoration: none; white-space: nowrap; margin: -6px 0 0 34px; }
-.byline:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-name { --mark: 44px; display: flex; flex-direction: column; align-items: flex-start; flex: none; }
+/* Blue, not the theme colour: the same hover as on the other ng-nomads sites. */
+.site-name { --byline-hover: light-dark(#0062c4, #a8c7ff); }
+.site-name .brand { margin-left: 0; align-items: flex-start; height: var(--mark); min-height: 0; }
+.site-name .brand-mark { width: var(--mark); height: var(--mark); }
+.site-name .brand-name { font-size: 20px; line-height: 25px; }
+.site-name .brand:hover { color: var(--byline-hover); }
+.byline { position: relative; margin: -19px 0 0 55px; font: 700 15px/19px 'Byline Script', cursive; letter-spacing: 0.09em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.byline:hover { color: var(--byline-hover); }
 </style>
 `;
 const byline = '<a class="byline" href="https://ngnomads.dev/">by Ngnomads</a>';
