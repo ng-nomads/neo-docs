@@ -1,0 +1,6 @@
+{
+  "nn-button": {
+    "add-an-icon": { "dx": 0, "dy": 0, "wire": { "tip": { "edge": "top", "at": 0.5 } } },
+    "pick-a-style": { "dx": 0, "dy": 0, "wire": { "tip": { "edge": "left", "at": 0.6 } } }
+  }
+}

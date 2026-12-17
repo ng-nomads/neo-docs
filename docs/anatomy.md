@@ -6,13 +6,13 @@ Quick links: [the tag reference](ANATOMY-TAGS.md), [how to write examples](examp
 
 ## What the reader sees
 
-![The anatomy of nn-button: the live button in the centre, two handwritten notes with controls, and an arrow from each note to the button](images/anatomy-example.png)
+![The anatomy of nn-button: the live button in the centre, four handwritten notes with controls, and an arrow from each note to the part it changes](images/anatomy-example.png)
 
 - **The live component** is in the centre. It is your real component, built with your own Angular.
 - **Notes** are around it. Each note has a handwritten title and the controls of its inputs. A switch, a set of buttons, a list, a number box or a text box: the type of the input decides the control.
 - **An arrow** joins each note to the part of the component that the note changes.
 - **A change in a control** changes the live component at once.
-- **The foot of the stage** shows how many inputs the notes cover, for example "3 of 3 inputs shown". The link next to it opens the Playground with all inputs.
+- **The foot of the stage** shows how many inputs the notes cover, for example "6 of 6 inputs shown". The link next to it opens the Playground with all inputs.
 
 ## Three cases
 
@@ -192,12 +192,27 @@ The first key is the component id. The second is the note key: the title in lowe
 
 ## Worked example: nn-button
 
-The button of `examples/ui-kit` is this component, with two tags and no docs file.
+The button of `examples/ui-kit` is an Angular Material button in a small component. It has four tag titles and no docs file.
 
 **1. Tag the inputs** in [button.component.ts](../examples/ui-kit/src/lib/button/button.component.ts):
 
 ```ts
 export class ButtonComponent {
+  /**
+   * The icon next to the text.
+   * @anatomy Add an icon
+   */
+  readonly icon = input<ButtonIcon>('none');
+  /**
+   * The side of the text that the icon is on.
+   * @anatomy Add an icon
+   */
+  readonly iconPosition = input<ButtonIconPosition>('start');
+  /**
+   * The text of the button. You can also put the text between the tags.
+   * @anatomy Write the label
+   */
+  readonly label = input('');
   /**
    * The look of the button.
    * @anatomy Pick a style
@@ -218,23 +233,32 @@ export class ButtonComponent {
 }
 ```
 
-**2. Write the first example** in [button.examples.md](../examples/ui-kit/src/lib/button/button.examples.md). It gives the start state, a filled button with the content `Save changes`:
+**2. Write the first example** in [button.examples.md](../examples/ui-kit/src/lib/button/button.examples.md). It gives the start state. The front matter names two inner parts, so the arrows find them:
 
 ````md
+---
+anatomy:
+  parts:
+    label: .mdc-button__label
+    icon: mat-icon
+---
+
 ## Main action
 
 Use one filled button for the main action of a screen.
 
 ```html example
-<nn-button variant="filled">Save changes</nn-button>
+<nn-button label="Save changes" icon="save" variant="filled" />
 ```
 ````
 
 **3. Run `npx neo-docs dev`** and open the page of the button. The result is the picture at the top of this guide:
 
-- The note "Pick a style" has two controls: `variant` and `size`, both sets of buttons, because each type is a union of 3 short words.
-- The note "Pause the button" has one switch for `disabled`.
-- Neither note names a part, so each arrow uses the guess. `variant` matches no rule, so "Pick a style" points at `root`, the box of the component. `disabled` is a boolean with a state name, so "Pause the button" looks for `input`, `choice` and `button`, and finds the `button` element.
+- "Add an icon" has `icon`, a list, and `iconPosition`, a set of buttons. The name `icon` aims at the part `icon`. When the reader picks `end`, the arrow follows the icon.
+- "Write the label" has a text box for `label`. It aims at the part `label`.
+- "Pick a style" has `variant`, a list because it has 5 options, and `size`, a set of buttons because it has 3 short ones. `variant` matches no rule, so the arrow points at `root`, the box of the component.
+- "Pause the button" has one switch for `disabled`. It is a boolean with a state name, so the arrow looks for `input`, `choice` and `button`, and finds the `button` element.
+- Two arrow tips have a fixed place in [neo-docs.layout.json](../examples/ui-kit/neo-docs.layout.json). See [Edit layout](#move-notes-and-arrows-edit-layout).
 - `pressed` is an output. Outputs are not notes. They show in the Events tab of the Playground.
 
 The live page is at [the demo](https://neodocs.ngnomads.dev/demo/#/nn-button/overview).
