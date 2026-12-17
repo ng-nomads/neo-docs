@@ -11,12 +11,14 @@
  * - Accepts only a local Host header (no DNS rebinding) and paths inside the site folder.
  * - `dataRoot` (installed neo-docs): data/ and preview/ come from this folder in the project, the
  *   shell from the package folder, which is only read (install/work-folders.cjs).
+ * - `/llms.txt`, `/llms-full.txt` and `/llms/*` are made from the data for each request (tools/llms/).
  */
 const { listenOnFreePort } = require('./listen-port.cjs');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const { answerLayoutSave } = require('./layout-endpoint.cjs');
+const { isLlmsPath, llmsFiles } = require('../../../llms/llms-files.cjs');
 const { THEME_PLACEHOLDER } = require('../../../theme/theme-head.cjs');
 
 /** Dev-only site files: each module imports what it needs from the shell modules. */
@@ -62,6 +64,14 @@ function sendFile(request, response, file, urlPath, body) {
   response.end(request.method === 'HEAD' ? undefined : content);
 }
 
+/** A file for AI tools, from the data of now. */
+function answerLlms(options, request, response, urlPath) {
+  const text = llmsFiles(path.join(options.dataRoot || options.root, 'data')).get(decodeURIComponent(urlPath).slice(1));
+  if (text === undefined) { response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
+  response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', ...cacheHeaders(urlPath) });
+  response.end(request.method === 'HEAD' ? undefined : text);
+}
+
 function answerRequest(options, request, response) {
   if (!isLocalHost(request.headers.host)) { response.writeHead(403).end('Local requests only.'); return; }
   const route = new URL(request.url, 'http://localhost').pathname;
@@ -69,6 +79,7 @@ function answerRequest(options, request, response) {
   if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
   const urlPath = new URL(request.url, 'http://localhost').pathname;
   if (urlPath === '/__neo-docs/events') { options.events.attach(request, response); return; }
+  if (isLlmsPath(urlPath)) { answerLlms(options, request, response, urlPath); return; }
   const file = (options.dataRoot && /^\/(data|preview)(\/|$)/.test(urlPath) && fileOf(options.dataRoot, urlPath)) || fileOf(options.root, urlPath);
   if (!file) { response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
   const isIndex = file === path.join(options.root, 'index.html');

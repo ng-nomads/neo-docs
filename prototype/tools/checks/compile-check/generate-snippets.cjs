@@ -4,28 +4,13 @@
  */
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 const { readConfig } = require('../../../../preview/tools/read-config.cjs');
+const { loadGenerator } = require('../../llms/load-generator.cjs');
 
-const SITE_ROOT = path.join(__dirname, '../../..');
-/** The shell modules the snippets need. esbuild bundles them (and what they import) for Node. */
-const ENTRY = `
-export { LIB, inputKind, valuesOf } from './js/core/library-state.js';
-export { typescriptFor } from './js/code-generator/print-usage.js';
-`;
-
-/** The site's code generator, run in a vm with the library data as window.NEO_LIBRARY. */
+/** The site's code generator with the library data of the config. */
 function loadSite() {
   const config = readConfig();
-  const esbuild = require(path.join(config.libraryRoot, 'node_modules/esbuild'));
-  const bundle = esbuild.buildSync({
-    stdin: { contents: ENTRY, resolveDir: SITE_ROOT, sourcefile: 'snippet-entry.js' },
-    bundle: true, format: 'iife', globalName: 'site', platform: 'neutral', write: false, logLevel: 'silent',
-  });
-  const context = { console, window: { NEO_LIBRARY: JSON.parse(fs.readFileSync(config.data, 'utf8')) } };
-  vm.createContext(context);
-  vm.runInContext(`${bundle.outputFiles[0].text}\nthis.site = site;`, context, { filename: 'snippet-entry.js' });
-  return context.site;
+  return loadGenerator(JSON.parse(fs.readFileSync(config.data, 'utf8')), { projectRoot: config.libraryRoot });
 }
 
 /** The value a reader gets by changing the control once. */

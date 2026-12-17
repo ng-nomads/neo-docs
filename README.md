@@ -101,6 +101,21 @@ pages:
 
 The site uses relative links, so it works in a sub-path such as `https://<group>.gitlab.io/<project>/`.
 
+## Files for AI tools
+
+`build` also writes plain text files that an AI assistant can read. You write nothing: neo-docs makes them from the TypeScript source, and they change with your code.
+
+| File | Content |
+| --- | --- |
+| `llms.txt` | The index, in the [llms.txt](https://llmstxt.org) format: a link and a short text per component. |
+| `llms-full.txt` | Every public component and directive, in one file at the root of the site. |
+| `llms/<component>.llms.txt` | One component: import, selector, inputs, outputs, slots, types and examples. |
+| `llms/<component>.example.ts` | A standalone component that uses it. |
+
+`<component>` is the id in the address of its page, for example `llms/nn-button.llms.txt`. The example is the first one of your `*.examples.md` file. Without one, neo-docs generates it from the API.
+
+`dev` serves the same files, for example `http://localhost:8888/llms.txt`. With more than one library, the component files are in `llms/<library>/`.
+
 ## Make an anatomy
 
 The top of a component page is the anatomy: the live component, handwritten notes with controls, and an arrow from each note to the part it changes. You do not need to tag anything. Tags are optional.

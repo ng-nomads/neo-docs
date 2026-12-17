@@ -13,7 +13,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const TEXT_FILE = /\.(html|js|css|json|map|txt|svg)$/;
+const TEXT_FILE = /\.(html|js|ts|css|json|map|txt|svg)$/;
 const MIN_LENGTH = 4;
 const PATH_REST = '(?:[\\\\/][^\\s"\'`*;<>()\\]\\[,|]*)?';
 

@@ -37,6 +37,7 @@
     "prototype/tools/extract/**/*",
     "prototype/tools/analyze/**/*",
     "prototype/tools/install/**/*",
+    "prototype/tools/llms/**/*",
     "prototype/tools/quality/**/*",
     "prototype/tools/site-options/**/*",
     "prototype/tools/theme/**/*",

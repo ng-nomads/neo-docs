@@ -6,7 +6,8 @@
  * 2. the preview (production of tools/build-preview.cjs: scripts inline and minified, fonts
  *    self-hosted), with its own Angular output folder, so a running `neo-docs dev` is not touched;
  * 3. the shell: minified, content-hashed assets (bundle-shell.cjs), self-hosted shell fonts;
- * 4. `_headers` (Netlify, Cloudflare Pages): long cache for hashed files, CORS for preview/.
+ * 4. the files for AI tools: llms.txt, llms-full.txt and llms/ (tools/llms/);
+ * 5. `_headers` (Netlify, Cloudflare Pages): long cache for hashed files, CORS for preview/.
  * With `analyze.enabled: true` it also runs the bundle analysis of the app (analyze/site/bundle-data.cjs).
  * Then it checks the output: no dev client, no event stream, no layout editor, no font host, and
  * no folder of the build machine (home, workspace root, library roots, tmp: machine-folders.cjs).
@@ -29,6 +30,7 @@ const { writeHashed } = require('./hashed-file.cjs');
 const { lazyDataFiles } = require('./lazy-data.cjs');
 const { addLibraryFiles } = require('./libraries/library-files.cjs');
 const { createPhaseTimer } = require('../../profile/phase-timer.cjs');
+const { writeLlmsFiles } = require('../../llms/llms-files.cjs');
 const { addBuildBundle } = require('../../analyze/site/bundle-data.cjs');
 const { buildGroups, hashGroupStyles } = require('../../../../preview/tools/workspace/build-workspace.cjs');
 const { groupOutput } = require('../../../../preview/tools/profiles/preview-groups.cjs');
@@ -46,6 +48,8 @@ const HEADERS = `# Cache and CORS rules for hosts that read _headers (Netlify, C
   Access-Control-Allow-Origin: *
 /preview/*
   Access-Control-Allow-Origin: *
+/llms/*
+  Content-Type: text/plain; charset=utf-8
 /index.html
   Cache-Control: no-cache
 `;
@@ -119,6 +123,7 @@ const esbuildOf = (config) => requireTool('esbuild', config.isMultiLibrary ? con
 async function finishSite(config, { siteRoot, outDir, timer, slugs = null, variant = '' }) {
   const dataDir = path.join(outDir, 'data');
   await buildSitePreview(config, { outDir, timer, slugs, variant });
+  timer.measure('files for AI tools (llms)', () => writeLlmsFiles(dataDir, outDir, { projectRoot: config.libraryRoot }));
   const libraryFiles = timer.measure('library data files (hashes)', () => addLibraryFiles({ dataDir, outDir }));
   const esbuild = esbuildOf(config);
   await timer.measure('bundle analysis (analyze.enabled)', () => addBuildBundle(config, dataDir));

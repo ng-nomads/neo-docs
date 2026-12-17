@@ -77,6 +77,7 @@ Read `prototype/js/main.js` first: it is the one entry of the page and shows wha
 | What the dev server serves or watches | `prototype/tools/cli/dev/server/`, `prototype/tools/cli/dev/watch/` |
 | The extract worker of `neo-docs dev` (kept program, kept parses) | `prototype/tools/extract/session/` |
 | Time and memory: the phase table, the bench, the budgets | `prototype/tools/profile/`, `docs/PERFORMANCE.md` (`NEO_DOCS_PROFILE=1`, `npm run bench`) |
+| The files for AI tools (`llms.txt`, `llms-full.txt`, `llms/`) | `prototype/tools/llms/` (`llms-files.cjs` is the entry); the example comes from `prototype/js/code-generator/` |
 | What is read from the library | `prototype/tools/extract/` (`main.cjs` is the entry) |
 | The library inventory (every declaration, its kind, the relation graph, the dashboard counts) | `prototype/tools/extract/inventory/`: `declarations/` (find, kind, record, ids), `relations/` (edges, template use, package scope); lazy file in the build: `cli/site-build/lazy-data.cjs`; schema in `docs/PLAN.md` 3.5 |
 | Sample values from types, from the template (`any` inputs) and from stories | `prototype/tools/extract/types/type-sample.cjs`, `types/template-sample.cjs`, `extract/stories/` |
