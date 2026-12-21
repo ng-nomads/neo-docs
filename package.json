@@ -1,7 +1,7 @@
 {
   "name": "@ng-nomads/neo-docs",
   "version": "0.5.0",
-  "description": "Docs site generator for Angular component libraries: live component anatomy, API docs, playground, dashboard.",
+  "description": "Make a docs site for your Angular component library.",
   "keywords": [
     "angular",
     "angular-library",
