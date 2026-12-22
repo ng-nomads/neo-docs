@@ -1,41 +1,45 @@
-<p align="center"><img src="brand/neo-docs-logo.svg" alt="neo-docs" width="360"></p>
-
 # @ng-nomads/neo-docs
 
-Docs for Angular libraries, with the live component in the centre.
-
 [![npm version](https://img.shields.io/npm/v/@ng-nomads/neo-docs)](https://www.npmjs.com/package/@ng-nomads/neo-docs)
-[![License: MIT](https://img.shields.io/npm/l/@ng-nomads/neo-docs)](LICENSE)
+[![License: MIT](https://img.shields.io/npm/l/@ng-nomads/neo-docs)](https://github.com/ng-nomads/neo-docs/blob/main/LICENSE)
 [![CI](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/ng-nomads/neo-docs/actions/workflows/ci.yml)
 
-**[Live demo](https://neodocs.ngnomads.dev/demo/)** · [Website](https://neodocs.ngnomads.dev/) · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
+A docs site generator for Angular libraries, for library authors: API tables, examples, a playground and a live anatomy view, all made from your source.
+
+Site: [neodocs.ngnomads.dev](https://neodocs.ngnomads.dev/) · **[Live demo](https://neodocs.ngnomads.dev/demo/)** · [npm](https://www.npmjs.com/package/@ng-nomads/neo-docs)
 
 ![The neo-docs anatomy view of a Material button: the live button in the centre, handwritten notes with controls around it](https://neodocs.ngnomads.dev/assets/anatomy-hero-light.png)
 
+<p align="center"><img src="https://raw.githubusercontent.com/ng-nomads/neo-docs/main/brand/neo-docs-logo.svg" alt="neo-docs" width="360"></p>
+
 neo-docs makes a docs site for an Angular library. It reads the source and writes the API tables, the examples, a playground and a live anatomy view of each component. It also checks the docs and writes a static site that any host can serve.
-
-## Install
-
-```sh
-npm i -D @ng-nomads/neo-docs
-```
-
-Run it once without an install:
-
-```sh
-npx @ng-nomads/neo-docs build
-```
 
 ## Quick start
 
+Run these in the repo of your Angular library. You need Node 22.12 or later.
+
 ```sh
+npm i -D @ng-nomads/neo-docs
 npx neo-docs dev      # live site on http://localhost:8888/, with live reload
 npx neo-docs build    # static site in dist/neo-docs
 ```
 
-- `dev` uses port 8888. Use `--port <n>` for another port. When the port is busy, neo-docs uses the next free port.
-- `build` writes the site to `dist/neo-docs` when the package is installed. Use `--out <folder>` for another folder.
-- Use `--config <file>` to read another config file.
+You get a docs site with an API table, examples, a playground and an anatomy view for each component. To try it without an install, run `npx @ng-nomads/neo-docs build`.
+
+## Contents
+
+- [Zero config](#zero-config)
+- [Publish in CI](#publish-in-ci): GitHub, GitLab and other hosts
+- [Files for AI tools](#files-for-ai-tools)
+- [Make an anatomy](#make-an-anatomy)
+- [Config](#config)
+- [Commands (CLI reference)](#commands)
+- [Bundle analyzer](#bundle-analyzer)
+- [Monorepos](#monorepos) and [Theming](#theming)
+- [Features](#features) and [Requirements](#requirements)
+- [Contributing](#contributing)
+
+## Zero config
 
 You need no config. neo-docs finds every library in `angular.json`, in an Nx `project.json` or in the package workspaces. Add `neo-docs.config.json` to change the defaults. There is no `init` command. Write the file by hand.
 
@@ -125,7 +129,7 @@ dist/neo-docs/
 
 They are on by default. To turn them off, set `"site": { "llms": false }`. `dev` serves the same files, for example `http://localhost:8888/llms.txt`.
 
-Read more: [Files for AI tools](docs/llms.md), with the structure for more than one library.
+Read more: [Files for AI tools](https://github.com/ng-nomads/neo-docs/blob/main/docs/llms.md), with the structure for more than one library.
 
 ## Make an anatomy
 
@@ -160,7 +164,7 @@ The top of a component page is the anatomy: the live component, handwritten note
 
 Every input is in the API table and in the Playground, tagged or not. Outputs are never notes. They are in the API table and in the Events tab of the Playground.
 
-Read more: [How the anatomy works](docs/anatomy.md) and [Write examples](docs/examples.md).
+Read more: [How the anatomy works](https://github.com/ng-nomads/neo-docs/blob/main/docs/anatomy.md) and [Write examples](https://github.com/ng-nomads/neo-docs/blob/main/docs/examples.md).
 
 ## Config
 
@@ -191,18 +195,18 @@ Each key is optional. Put it in the same file.
 | --- | --- | --- | --- |
 | `preview.styles`, `preview.fonts` | Give the components their global styles and fonts. | none | `"preview": { "styles": ["projects/ui-kit/src/styles.scss"] }` |
 | `examples` | Change where the example files are. A glob. | `**/*.examples.md` | `"examples": "docs/**/*.examples.md"` |
-| `site.theme` | Set the colours of the site. See [docs/theming.md](docs/theming.md). | system mode, preset `azure` | `"site": { "theme": { "seed": "#0f766e" } }` |
+| `site.theme` | Set the colours of the site. See [docs/theming.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/theming.md). | system mode, preset `azure` | `"site": { "theme": { "seed": "#0f766e" } }` |
 | `quality` | Show lint, test and coverage results on the pages. | off | `"quality": { "lint": { "enabled": true }, "tests": { "enabled": true } }` |
 | `guides` | Choose the markdown pages that become guides. | README, CONTRIBUTING, CHANGELOG, `docs/**/*.md` | `"guides": { "exclude": ["**/CLAUDE.md"] }` |
 | `relations.exclude` | Hide package items in the relation trees and diagrams. | nothing hidden | `"relations": { "exclude": ["rxjs*"] }` |
 | `site.dashboard` | Turn the dashboard off. | on | `"site": { "dashboard": false }` |
-| `site.llms` | Turn off the files for AI tools (`llms.txt`, `llms-full.txt`, `llms/`). See [docs/llms.md](docs/llms.md). | on | `"site": { "llms": false }` |
-| `libraries` | Document some libraries of a monorepo, not all. See [docs/monorepos.md](docs/monorepos.md). | all | `"libraries": { "exclude": ["@ng-nomads/ui-testing"] }` |
+| `site.llms` | Turn off the files for AI tools (`llms.txt`, `llms-full.txt`, `llms/`). See [docs/llms.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/llms.md). | on | `"site": { "llms": false }` |
+| `libraries` | Document some libraries of a monorepo, not all. See [docs/monorepos.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/monorepos.md). | all | `"libraries": { "exclude": ["@ng-nomads/ui-testing"] }` |
 | `analyze` | Show the Bundle page: the production bundle of your app. See [Bundle analyzer](#bundle-analyzer). | off | `"analyze": { "enabled": true }` |
 
 `relations.exclude` removes package items from the relation trees and diagrams. A pattern is a package (`@angular/common`), a glob (`@angular/*`, `rxjs*`) or one item (`@angular/core#ElementRef`, `*#Ng*`). Your own library items always stay. The dashboard shows how many items are hidden.
 
-A config can also name one library with `library` (`root`, `entry`, `sourceDir` and `importName`, all four). The selectors can use any prefix, for example `nn-button`. All options are in [docs/PLAN.md](docs/PLAN.md).
+A config can also name one library with `library` (`root`, `entry`, `sourceDir` and `importName`, all four). The selectors can use any prefix, for example `nn-button`. All options are in [docs/PLAN.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/PLAN.md).
 
 ## Commands
 
@@ -269,11 +273,11 @@ Stop CI on a budget error:
 
 ## Monorepos
 
-For a repo with more than one library or more than one entry point, leave out `library` or use `libraries`. See [docs/monorepos.md](docs/monorepos.md).
+For a repo with more than one library or more than one entry point, leave out `library` or use `libraries`. See [docs/monorepos.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/monorepos.md).
 
 ## Theming
 
-Light and dark mode, presets, a seed colour and tokens. See [docs/theming.md](docs/theming.md).
+Light and dark mode, presets, a seed colour and tokens. See [docs/theming.md](https://github.com/ng-nomads/neo-docs/blob/main/docs/theming.md).
 
 ## Features
 
@@ -296,7 +300,7 @@ Light and dark mode, presets, a seed colour and tokens. See [docs/theming.md](do
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/ng-nomads/neo-docs/blob/main/CONTRIBUTING.md).
 
 ## License
 
