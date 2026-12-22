@@ -1,0 +1,61 @@
+// Error and info card base styles.
+.neo-card {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  padding: 14px 16px;
+  border: 1px solid #e3b6b1;
+  border-radius: 12px;
+  background: #fff8f6;
+  color: #3a1d1a;
+  font-size: 13px;
+  line-height: 1.45;
+
+  &.is-info {
+    border-color: #c8cbd6;
+    background: #f7f8fb;
+    color: #2b2a3e;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+}
+
+.neo-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 14px;
+
+  .neo-card-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: currentColor;
+    font-size: 12px;
+    font-weight: 700;
+
+    &::first-line {
+      color: #fff;
+    }
+  }
+}
+
+.neo-card-tag {
+  font-family: ui-monospace, Menlo, monospace !important;
+  opacity: 0.8;
+}
+
+.neo-card-message {
+  margin: 0 0 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 5%);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace !important;
+}

@@ -17,12 +17,9 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { readConfig, HOME, FONT_CACHE, ROOT } = require('../../../../preview/tools/read-config.cjs');
+const { readConfig, HOME, FONT_CACHE } = require('../../../../preview/tools/read-config.cjs');
 const { requireTool } = require('../../install/load-module.cjs');
 const { buildPreview } = require('../../../../preview/tools/build-preview.cjs');
-const { listFiles } = require('../../../../preview/tools/generate/write-if-changed.cjs');
-const { libraryRootsOf } = require('../../../../preview/tools/strip-paths.cjs');
-const { findMachineFolders } = require('./machine-folders.cjs');
 const { runExtraction } = require('../library-steps.cjs');
 const { removeDataScripts } = require('./guides-build.cjs');
 const { bundleShell } = require('./bundle-shell.cjs');
@@ -33,69 +30,11 @@ const { createPhaseTimer } = require('../../profile/phase-timer.cjs');
 const { writeLlmsFiles } = require('../../llms/llms-files.cjs');
 const { addBuildBundle } = require('../../analyze/site/bundle-data.cjs');
 const { buildGroups, hashGroupStyles } = require('../../../../preview/tools/workspace/build-workspace.cjs');
+const { BUILD_MARK, HEADERS, resetOutput, hashPreviewStyles } = require('./output/output-files.cjs');
+const { findForbidden, findMachinePaths } = require('./output/output-check.cjs');
 const { groupOutput } = require('../../../../preview/tools/profiles/preview-groups.cjs');
 
-const BUILD_MARK = '.neo-docs-build';
 const BUILD_DIST = path.join(HOME, '.cache/build-dist');
-/** Dev-only code: the dev client and the layout editor (js/stage/layout-edit/ with its arrow handles, never in index.html). */
-const FORBIDDEN = [/__neo-docs/, /EventSource/, /layout-edit/, /wire-grip/, /data-act="edit-layout"/, /fonts\.googleapis\.com/, /fonts\.gstatic\.com/];
-const HEADERS = `# Cache and CORS rules for hosts that read _headers (Netlify, Cloudflare Pages).
-# Hashed files never change. preview/ needs CORS for the sandboxed preview (PLAN.md 5.1).
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/preview/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
-/preview/*
-  Access-Control-Allow-Origin: *
-/llms/*
-  Content-Type: text/plain; charset=utf-8
-/index.html
-  Cache-Control: no-cache
-`;
-
-/** Empties the output folder, but only a folder that a build made (or a new or empty one). */
-function resetOutput(outDir) {
-  if (fs.existsSync(outDir) && fs.readdirSync(outDir).length && !fs.existsSync(path.join(outDir, BUILD_MARK))) {
-    throw new Error(`${outDir} is not a neo-docs build folder. Pick a new or empty folder.`);
-  }
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, BUILD_MARK), 'Made by neo-docs build. The next build empties this folder.\n');
-}
-
-/** preview/styles.css -> preview/styles.<hash>.css, and the preview page links the new name. */
-function hashPreviewStyles(outDir) {
-  const preview = path.join(outDir, 'preview');
-  const indexFile = path.join(preview, 'index.html');
-  let html = fs.readFileSync(indexFile, 'utf8');
-  for (const name of fs.readdirSync(preview).filter((file) => file.endsWith('.css'))) {
-    const hashed = writeHashed(preview, '.', name, fs.readFileSync(path.join(preview, name)));
-    fs.rmSync(path.join(preview, name));
-    html = html.split(`href="${name}"`).join(`href="${hashed}"`);
-  }
-  fs.writeFileSync(indexFile, html);
-}
-
-/**
- * Guide text: sanitized markdown HTML (no script, link or style tag can be in it), so a URL in it is
- * text for the reader, not code that loads. The trial README names the Google Fonts URLs, for example.
- */
-const GUIDE_TEXT = /^(data\/guides\.json|assets\/guides\.[0-9a-f]{10}\.js|assets\/guides\/.*\.js|data\/libraries\/[^/]+\/guides\.json|assets\/libraries\/[^/]+\/guides(\.[0-9a-f]{10}\.js|\/.*\.js))$/;
-
-/** Text files of the output that name a dev or remote thing. */
-function findForbidden(outDir) {
-  return listFiles(outDir).filter((file) => /\.(html|js|css|json)$/.test(file) && !GUIDE_TEXT.test(file.split(path.sep).join('/'))).flatMap((file) => {
-    const text = fs.readFileSync(path.join(outDir, file), 'utf8');
-    return FORBIDDEN.filter((pattern) => pattern.test(text)).map((pattern) => `${file}: ${pattern.source}`);
-  });
-}
-
-/** Text files of the output that hold the home folder, the workspace root, a library root or the tmp folder of this machine. */
-function findMachinePaths(outDir) {
-  return findMachineFolders(outDir, [ROOT, process.cwd(), HOME, ...libraryRootsOf(readConfig())]);
-}
-
 /** The data files of a build: its own data folder, so a running `neo-docs dev` is not touched. */
 const overridesOf = (dataDir) => ({ data: path.join(dataDir, 'library.json'), sidecarData: path.join(dataDir, 'sidecars.js'), layoutData: path.join(dataDir, 'layout.js') });
 

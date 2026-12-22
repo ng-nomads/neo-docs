@@ -11,28 +11,10 @@
  * `any`, `unknown`, functions, class instances with methods and types from .d.ts files (Date,
  * HTMLElement, TemplateRef) cannot be sampled: the result is undefined. Depth is limited.
  */
+const { sentenceOf, singularOf, makeText } = require('./sample-text.cjs');
+
 const NO_SAMPLE = undefined;
 const DEFAULT_SETTINGS = { string: 'Sample text', number: 1, boolean: false, listLength: 3, depth: 3 };
-
-/** "primaryLabel" -> "Primary label". */
-function sentenceOf(name) {
-  const words = String(name).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-/** "items" -> "item": the name of one element of a list. */
-const singularOf = (name) => (name ? String(name).replace(/ies$/, 'y').replace(/s$/, '') : name);
-
-/** A string that fits the field name. Media fields stay empty, so no broken picture or icon fetch shows. */
-function makeText(settings, name, index) {
-  const suffix = index === undefined ? '' : ` ${index + 1}`;
-  if (!name) return `${settings.string}${suffix}`;
-  if (/svg|(image|img|src|url|avatar|thumbnail|picture|photo)$/i.test(name)) return '';
-  if (/icon$/i.test(name)) return 'info';
-  if (/(href|link)$/i.test(name)) return '#';
-  if (/(^|[a-z])(id|key|uid)$/i.test(name)) return `${sentenceOf(name).toLowerCase().replace(/ /g, '-')}-${index === undefined ? 1 : index + 1}`;
-  return `${sentenceOf(name)}${suffix}`;
-}
 
 function flagsOf(context) {
   const flags = context.typescript.TypeFlags;

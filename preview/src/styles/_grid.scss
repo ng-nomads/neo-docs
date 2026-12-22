@@ -1,0 +1,71 @@
+// Single example host and the variant grid.
+// One example (?example=<id>): the generated host fills the width, so forms and lists lay out as in an app.
+.neo-example {
+  padding: 4px 8px;
+
+  > * {
+    display: block;
+  }
+}
+
+html.neo-is-grid {
+  background: transparent;
+
+  body {
+    padding: 1px;
+  }
+}
+
+// The variant grid (?variants=<entry id>): real renders on white cells with a mono caption, in the
+// paper/Azure family of the shell (thin cool-grey lines, Azure only on focus inside the component).
+.neo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+
+  &.is-wide {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.neo-cell {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  // The same canvas as a single preview: colour and opacity from the config, ?canvas= or the shell slider.
+  background: color-mix(in srgb, var(--neo-preview-canvas, #fff) calc(var(--neo-preview-canvas-opacity, 1) * 100%), transparent);
+  overflow: hidden;
+}
+
+.neo-cell-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  padding: 16px 14px;
+
+  > * {
+    max-width: 100%;
+  }
+}
+
+.neo-grid.is-wide .neo-cell-stage {
+  place-items: center stretch;
+}
+
+.neo-cell-caption {
+  padding: 7px 12px;
+  border-top: 1px solid #eceff4;
+  background: #f7f9fc;
+  color: #4b5565;
+  font: 400 11.5px/16px ui-monospace, 'Roboto Mono', Menlo, monospace !important;
+  overflow-wrap: anywhere;
+}
+
+.neo-grid-note {
+  margin: 10px 2px 0;
+  color: #6b7280;
+  font-size: 12px;
+}

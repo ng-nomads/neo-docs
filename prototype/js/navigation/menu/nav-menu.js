@@ -7,21 +7,16 @@
  * Keys: Up and Down move over the groups (and select them) or over the entries; Right goes to the
  * entries, Left back to the groups; Esc closes and gives the focus back to the button.
  */
-import { $, $$, closest } from '../../core/dom.js';
+import { $, closest } from '../../core/dom.js';
 import { BY_ID, state } from '../../core/library-state.js';
-import { closePopup, isPopupOpen, moveFocus, showPopup } from '../../core/popup/popup.js';
+import { closePopup, isPopupOpen, showPopup } from '../../core/popup/popup.js';
 import { EXAMPLES_KEY, topKeyOf } from '../model/nav-model.js';
-import { groupTabs, itemsHtml, panelHtml, sheetSwitchHtml } from './nav-panel.js';
+import { onPanelKey } from './nav-keys.js';
+import { MENU, links, panel, selectGroup, selectedTab, setStep, trigger } from './menu-parts.js';
+import { groupTabs, panelHtml, sheetSwitchHtml } from './nav-panel.js';
 import { isGuideScreen, selectSheetGuideGroup, showSheetGuides } from './sheet-guides.js';
 
 export const NARROW = matchMedia('(max-width: 900px)');
-
-const MENU = { key: '', go: /** @type {(id: string) => void} */ (() => {}), browse: /** @type {(key: string) => void} */ (() => {}) };
-
-const panel = () => $('#navPanel');
-const trigger = () => $('#navOpen');
-const tabs = () => $$('.nav-tab', panel());
-const links = () => $$('.nav-items .nav-link', panel());
 
 /** The group of the open page: the top group of the entry, or Examples on a pattern page. */
 function currentKey() {
@@ -30,56 +25,12 @@ function currentKey() {
   return entry ? topKeyOf(entry) : (groupTabs()[0] || { key: '' }).key;
 }
 
-/** Selects a group: the tab state and the entries on the right. The focus does not move. */
-function selectGroup(key) {
-  if (key === MENU.key || !$('#navItems')) return;
-  MENU.key = key;
-  tabs().forEach((tab) => {
-    const isSelected = tab.dataset.group === key;
-    tab.setAttribute('aria-selected', String(isSelected));
-    tab.tabIndex = isSelected ? 0 : -1;
-    if (isSelected) $('#navItems').setAttribute('aria-labelledby', tab.id);
-  });
-  $('#navItems').innerHTML = itemsHtml(key);
-}
-
-function setStep(step) {
-  panel().dataset.step = step;
-}
-
 /** The scrim under the panel, and the icon of the narrow button: "menu" when closed, "close" when open. */
 function setOpenLook(isOpen) {
   $('#navScrim').hidden = !isOpen;
   $('.top-link-icon', trigger()).textContent = isOpen ? 'close' : 'menu';
 }
 
-const selectedTab = () => tabs().find((tab) => tab.getAttribute('aria-selected') === 'true');
-
-function onTabKey(event) {
-  if (/^(ArrowDown|ArrowUp|Home|End)$/.test(event.key)) {
-    event.preventDefault();
-    moveFocus(tabs(), event.key);
-    const focused = /** @type {HTMLElement} */ (document.activeElement);
-    if (focused.dataset.guideGroup) selectSheetGuideGroup(panel(), focused.dataset.guideGroup); else selectGroup(focused.dataset.group);
-    return true;
-  }
-  if (event.key === 'ArrowRight' && links().length) { event.preventDefault(); setStep('items'); links()[0].focus(); return true; }
-  return false;
-}
-
-function onLinkKey(event) {
-  if (event.key === 'ArrowLeft') { event.preventDefault(); setStep('groups'); selectedTab()?.focus(); return true; }
-  if (moveFocus(links(), event.key)) { event.preventDefault(); return true; }
-  return false;
-}
-
-/** The key handler of the open panel: the tab list and the entry links move on their own. */
-function onPanelKey(event) {
-  const target = event.target;
-  if (target.matches('.nav-tab')) return onTabKey(event);
-  if (target.matches('.nav-items .nav-link')) return onLinkKey(event);
-  return false;
-}
 
 /**
  * Opens the menu at a group (the group of the open page by default).

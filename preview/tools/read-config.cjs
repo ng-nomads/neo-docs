@@ -15,22 +15,13 @@ const { readLlmsOption } = require('../../prototype/tools/site-options/llms-opti
 const { readGuidesConfig } = require('../../prototype/tools/extract/guides/guides-config.cjs');
 const { readRelationsConfig } = require('../../prototype/tools/config/relations-config.cjs');
 const { readAnalyzeConfig } = require('../../prototype/tools/analyze/config/analyze-config.cjs');
-const { readLibraryPlan } = require('../../prototype/tools/config/library-plan.cjs');
-const { libraryArguments } = require('../../prototype/tools/config/library-filter.cjs');
 const { hasProjectPackage } = require('../../prototype/tools/install/load-module.cjs');
 const { workFolders, defaultConfigFile, isInstalled, ensureWorkFolder } = require('../../prototype/tools/install/work-folders.cjs');
+const { readCanvas } = require('./config/read-canvas.cjs');
 
 /** The preview app of the package: src/, angular.json, tsconfig.json. Only read when installed. */
 const PREVIEW = path.join(__dirname, '..');
 
-/** `preview.canvas`: { "color": "#fff", "opacity": 1 }. A wrong value stops the build with a clear line. */
-function readCanvas(raw = {}) {
-  const color = raw.color ?? '#fff';
-  const opacity = raw.opacity ?? 1;
-  if (typeof color !== 'string' || /[;{}<>]/.test(color)) throw new Error('preview.canvas.color must be one CSS colour, for example "#fff".');
-  if (typeof opacity !== 'number' || opacity < 0 || opacity > 1) throw new Error('preview.canvas.opacity must be a number from 0 to 1.');
-  return { color, opacity };
-}
 
 function configFile() {
   const flag = process.argv.indexOf('--config');
@@ -53,32 +44,6 @@ const FONT_CACHE = FOLDERS.fontCache;
 /** Installed: the dev site folder (data/, preview/); the checkout keeps them in prototype/. */
 const SITE_DATA = FOLDERS.site;
 
-/**
- * The preview tsconfig paths: the config `library.tsconfigPaths` (an optional override, it wins), then
- * a source path for each entry point it does not name (docs/MULTI-LIBRARY.md 2.4, phase 0 step 5).
- */
-function previewPaths(raw, libraryRoot, plan) {
-  const override = Object.fromEntries(Object.entries((raw.library && raw.library.tsconfigPaths) || {}).map(([key, list]) => [key, list.map((item) => path.join(libraryRoot, item))]));
-  const generated = plan.libraries.flatMap((library) => library.entryPoints).filter((entryPoint) => !override[entryPoint.importPath]);
-  return { ...override, ...Object.fromEntries(generated.map((entryPoint) => [entryPoint.importPath, [entryPoint.entryFile]])) };
-}
-
-/**
- * The library fields of the config. Form A (`library`): today's values. Forms B and C (no `library`):
- * the workspace root and the first library of the plan (the default library), so the preview, the
- * quality step and the shell of today work on it until they read site.json (MULTI-LIBRARY.md 10).
- */
-function libraryFields(raw, file) {
-  let plan = null;
-  const only = libraryArguments(process.argv);
-  const planOf = () => plan || (plan = readLibraryPlan(raw, { configFile: file, only }));
-  if (raw.library) {
-    const libraryRoot = path.resolve(path.dirname(file), raw.library.root);
-    return { libraryRoot, importName: raw.library.importName, sourceDir: path.join(libraryRoot, raw.library.sourceDir), entryFile: path.join(libraryRoot, raw.library.entry), planOf, only };
-  }
-  const [first] = planOf().libraries;
-  return { libraryRoot: planOf().workspaceRoot, importName: first.name, sourceDir: first.sourceDir, entryFile: first.entryPoints[0].entryFile, planOf, only };
-}
 
 function readConfig() {
   const file = configFile();

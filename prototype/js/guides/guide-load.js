@@ -12,8 +12,10 @@
  * (site.json `guides.file`), a library page the guides of its library (`files.guides`). Each source
  * keeps its own index and pages here, so two `readme` guides never mix.
  */
-import { LIB } from '../core/library-state.js';
-import { dataUrl, isMultiLibrary, isSitePage, libraryRecord, loadedSlug, siteIndex } from '../core/site-scope.js';
+import { isMultiLibrary } from '../core/site-scope.js';
+import { LOAD, addScript, indexUrl } from './loading/load-state.js';
+
+export { guideCount } from './loading/load-state.js';
 
 /** @typedef {{ depth: number, text: string, id: string }} GuideHeading */
 /**
@@ -21,58 +23,6 @@ import { dataUrl, isMultiLibrary, isSitePage, libraryRecord, loadedSlug, siteInd
  *   headings: GuideHeading[], hasMermaid: boolean }} Guide
  */
 /** @typedef {{ count: number, groups: { path: string[], slugs: string[] }[], guides: Guide[], pageUrls?: Record<string, string> }} GuideIndex */
-
-const DEFAULT_URL = 'data/guides.js';
-
-/**
- * `version`: dev reload adds it to the URLs, so a new file is not taken from the cache.
- * `indexes` and `pages`: per source (the URL of its index file).
- */
-const LOAD = {
-  indexes: /** @type {Map<string, GuideIndex>} */ (new Map()),
-  pages: /** @type {Map<string, string>} */ (new Map()),
-  loading: /** @type {Map<string, Promise<GuideIndex>>} */ (new Map()),
-  version: 0,
-};
-
-/**
- * The URL of the guide index of the page on screen: the workspace guides on a site page, else the
- * guides of the library on screen.
- *
- * @returns {string}
- */
-function indexUrl() {
-  if (isMultiLibrary()) {
-    const file = isSitePage() ? siteIndex().guides.file : (libraryRecord(loadedSlug()) || { files: {} }).files.guides;
-    return file ? dataUrl(file) : '';
-  }
-  const meta = /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[name="neo-data-guides"]'));
-  return (meta && meta.content) || DEFAULT_URL;
-}
-
-/**
- * The number of guides of the page on screen (library.json, or site.json for the workspace), with no load.
- *
- * @returns {number}
- */
-export const guideCount = () => (isMultiLibrary() && isSitePage() ? siteIndex().guides.count || 0 : (LIB.stats && LIB.stats.guides) || 0);
-
-/**
- * Adds a classic script and waits for it.
- *
- * @param {string} url
- * @returns {Promise<void>}
- */
-function addScript(url) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = LOAD.version ? `${url}${url.includes('?') ? '&' : '?'}v=${LOAD.version}` : url;
-    script.async = true;
-    script.onload = () => { script.remove(); resolve(); };
-    script.onerror = () => { script.remove(); reject(new Error(`The guides file did not load (${url}).`)); };
-    document.head.append(script);
-  });
-}
 
 /**
  * The index when it is loaded, else null. It does not start a load.

@@ -49,7 +49,7 @@ Read `prototype/js/main.js` first: it is the one entry of the page and shows wha
 | A note control (text box, switch, list) on the stage | `prototype/js/stage/notes/` (`note-controls.js`, `select-list.js`), CSS in `prototype/css/stage/note-controls.css` |
 | Which inputs a note groups | `prototype/js/stage/notes/anatomy-groups.js` |
 | A stage layer (box model, slots, captions, canvas) | `prototype/js/stage/layers/`, CSS in `prototype/css/stage/layers.css` |
-| The wires between notes and the component | `prototype/js/stage/wires/`: `wires.js` (draw, start side, saved wire settings), `wire-route.js` (tip edge, route around the component), `wire-curve.js` (hand-drawn curve, bend), `wire-anchor.js` (saved tip anchors: edge + fraction) |
+| The wires between notes and the component | `prototype/js/stage/wires/`: `wires.js` (draw, start side, saved wire settings), `wire-route.js` (tip edge, route around the component; code in `route/`), `wire-curve.js` (hand-drawn curve, bend), `wire-anchor.js` (saved tip anchors: edge + fraction) |
 | The live preview frame and its messages | `prototype/js/stage/live/`; the preview app itself is `preview/src/app/` |
 | The mocks shown when the preview does not load | `prototype/js/stage/mocks/` |
 | Saved note positions and arrows / the layout editor (dev only) | `prototype/js/stage/note-layout/`, `prototype/js/stage/layout-edit/` (arrow handles in `layout-edit/wire-edit/`); the file shape and checks in `preview/tools/generate/layout-file.cjs` |

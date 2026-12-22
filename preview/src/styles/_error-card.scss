@@ -1,0 +1,55 @@
+// Friendly error card parts and the host note.
+// The friendly error card (report/error-card.component.ts): reason, fix, snippet, link, raw error in a fold.
+.neo-card-reason {
+  opacity: 0.9;
+}
+
+.neo-card-fix {
+  margin-top: 8px !important;
+  font-weight: 500;
+}
+
+.neo-card-snippet {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 5%);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace !important;
+  user-select: all;
+}
+
+.neo-card-link {
+  margin: 2px 0 8px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.neo-card-details {
+  margin-top: 6px;
+  font-size: 12px;
+
+  summary {
+    cursor: pointer;
+    opacity: 0.75;
+  }
+
+  .neo-card-message {
+    margin-top: 6px;
+  }
+}
+
+// "Shown inside <parent>": the stage shows the entry inside its parent (a render help).
+.neo-host-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}

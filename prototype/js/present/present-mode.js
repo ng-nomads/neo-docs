@@ -6,15 +6,15 @@
  * bottom that fades after 2 s without pointer moves. Fullscreen when the browser allows it, else
  * the full window. Keys and steps: present-keys.js and present-steps.js.
  */
-import { $, esc } from '../core/dom.js';
+import { $ } from '../core/dom.js';
 import { displayName, state } from '../core/library-state.js';
-import { bindPresentBar, presentHelpHtml } from './present-keys.js';
+import { bindPresentBar } from './present-keys.js';
+import { presentHtml } from './present-html.js';
 import { startSteps } from './present-steps.js';
 import { go } from '../shell/app.js';
 import { onValues } from '../shell/page-events.js';
-import { boxModelToggleHtml } from '../stage/layers/inspector.js';
-import { bindCanvasControl, canvasControlHtml } from '../stage/layers/canvas-control.js';
-import { bindStage, redrawStage, stageHtml } from '../stage/stage.js';
+import { bindCanvasControl } from '../stage/layers/canvas-control.js';
+import { bindStage, redrawStage } from '../stage/stage.js';
 
 const PRESENT = { returnView: 'overview', isFullscreenOurs: false, idleTimer: 0 };
 const PRESENT_IDLE_MS = 2000;
@@ -43,22 +43,6 @@ export function enterPresent(id = state.id) {
 export function exitPresent() {
   if (document.fullscreenElement) { PRESENT.isFullscreenOurs = false; document.exitFullscreen().catch(() => {}); }
   go(state.id, PRESENT.returnView === 'present' ? 'overview' : PRESENT.returnView);
-}
-
-function presentBarHtml() {
-  const button = (act, icon, label, key) => `<button type="button" class="pr-btn" data-present="${act}" title="${label} (${key})"><span class="ms" aria-hidden="true">${icon}</span><span class="pr-btn-text">${label}</span></button>`;
-  return `<div class="present-bar" role="toolbar" aria-label="Presentation">
-    ${button('back', 'arrow_back', 'Back', '←')}${button('next', 'arrow_forward', 'Next', '→')}
-    <span class="pr-sep" aria-hidden="true"></span>${canvasControlHtml()}${boxModelToggleHtml()}
-    <span class="pr-sep" aria-hidden="true"></span>${button('fullscreen', 'fullscreen', 'Full screen', 'F')}${button('help', 'keyboard', 'Keys', '?')}${button('exit', 'close', 'Exit', 'Esc')}</div>`;
-}
-
-function presentHtml(entry) {
-  return `<div class="present" id="present" role="region" aria-label="Presenting ${esc(displayName(entry))}">
-    <header class="present-head"><h1 class="present-name">${esc(displayName(entry))}</h1><code class="present-sel">${esc(entry.selector)}</code>
-      <p class="present-step" id="presentStep" aria-live="polite"></p></header>
-    <div class="present-canvas">${stageHtml(entry, 'show')}</div>
-    ${presentBarHtml()}${presentHelpHtml()}</div>`;
 }
 
 /**

@@ -1,0 +1,41 @@
+// Preview page chrome: canvas, body, stage and highlight box.
+html {
+  margin: 0;
+  // Colour and opacity come from the config (preview.canvas), ?canvas= or the shell slider (boot/canvas.ts).
+  background: color-mix(in srgb, var(--neo-preview-canvas, #fff) calc(var(--neo-preview-canvas-opacity, 1) * 100%), transparent);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  padding: 12px 8px 16px;
+  overflow: hidden;
+}
+
+.neo-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  > * {
+    max-width: 100%;
+  }
+
+  &.is-wide > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.neo-highlight {
+  position: fixed;
+  pointer-events: none;
+  border: 1.5px solid rgb(0 98 196 / 85%);
+  border-radius: 6px;
+  background: rgb(0 98 196 / 5%);
+  z-index: 10000;
+}
