@@ -1,6 +1,6 @@
 {
   "name": "@ng-nomads/neo-docs",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Make a docs site for your Angular component library.",
   "keywords": [
     "angular",
