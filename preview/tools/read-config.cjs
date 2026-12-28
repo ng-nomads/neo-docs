@@ -18,6 +18,7 @@ const { readAnalyzeConfig } = require('../../prototype/tools/analyze/config/anal
 const { hasProjectPackage } = require('../../prototype/tools/install/load-module.cjs');
 const { workFolders, defaultConfigFile, isInstalled, ensureWorkFolder } = require('../../prototype/tools/install/work-folders.cjs');
 const { readCanvas } = require('./config/read-canvas.cjs');
+const { libraryFields, previewPaths } = require('./config/library-fields.cjs');
 
 /** The preview app of the package: src/, angular.json, tsconfig.json. Only read when installed. */
 const PREVIEW = path.join(__dirname, '..');

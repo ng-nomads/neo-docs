@@ -14,7 +14,7 @@ const probe = require('./layout-probe.cjs');
 
 const SITE = path.join(OUT, 'layout-wire-site');
 const CLI = path.join(__dirname, '../../../cli/neo-docs.cjs');
-const { KEY, grip, wireOf, draftWire } = require('./layout-wire-helpers.cjs');
+const { KEY, grip, wireOf, draftWire, dragTipUnder } = require('./layout-wire-helpers.cjs');
 const { checkDrags, checkKeysAndResets } = require('./layout-wire-drags.cjs');
 
 /** Edits the tip and the bend, saves, reloads. Returns the saved wire. */
