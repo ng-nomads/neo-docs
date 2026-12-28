@@ -264,6 +264,15 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
 }
 /* Small phones: the GitHub button shows only its icon. The text stays for screen readers. */
 @media (max-width: 430px) { .top .btn { font-size: 0; gap: 0; padding: 0 13px; } .top .btn svg { margin: 0; } }
+/* What next: each card is one link. */
+.next-steps .num { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-weight: 500; flex: none; }
+.next-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+.next-steps a { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; min-height: 44px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink-2); text-decoration: none; font-size: 15px; line-height: 1.55; }
+.next-steps a:hover, .next-steps a:focus-visible { border-color: var(--accent); border-radius: var(--radius); color: var(--ink-2); }
+.next-steps strong { color: var(--ink); font-weight: 600; font-size: 18px; }
+.next-steps code { white-space: normal; overflow-wrap: anywhere; }
+/* The header has no room for this link on narrow windows. */
+@media (max-width: 820px) { .nav a[href="#next"] { display: none; } }
 </style>
 </head>
 <body>
@@ -282,6 +291,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     <a href="#start">Get started</a>
     <a href="#config">Config</a>
     <a href="#theme">Theming</a>
+    <a href="#next">What next</a>
     <a class="keep" href="./demo/">Live demo</a>
     <a href="https://www.npmjs.com/package/@ng-nomads/neo-docs" target="_blank" rel="noopener">npm</a>
     <a class="btn" href="https://github.com/ng-nomads/neo-docs" target="_blank" rel="noopener">
@@ -687,6 +697,18 @@ npx neo-docs build    <span class="c"># static site in ./dist/neo-docs</span></c
   }
 }</code></pre>
       </div>
+    </div>
+  </section>
+
+  <section id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">What next</h2>
+      <ol class="next-steps">
+        <li><a href="#start"><span class="num" aria-hidden="true">1</span><strong>Get started</strong><span>Install the package and run the docs site on your computer.</span></a></li>
+        <li><a href="#make"><span class="num" aria-hidden="true">2</span><strong>Make an anatomy</strong><span>Show the parts of a component on a live view.</span></a></li>
+        <li><a href="https://github.com/ng-nomads/neo-docs#readme" target="_blank" rel="noopener"><span class="num" aria-hidden="true">3</span><strong>Read the full docs</strong><span>See all commands and settings in the README.</span></a></li>
+        <li><a href="https://github.com/ng-nomads/neo-docs/issues" target="_blank" rel="noopener"><span class="num" aria-hidden="true">4</span><strong>Ask or report</strong><span>Open an issue on GitHub with your question or problem.</span></a></li>
+      </ol>
     </div>
   </section>
 </main>
