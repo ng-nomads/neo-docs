@@ -34,6 +34,6 @@ export const SITE = {
    * The MCP server package for the "Use with AI" dialog: always the scoped name with a pinned version.
    * `npx neo-docs` would download an unrelated package with that name.
    */
-  mcpPackage: '@ng-nomads/neo-docs@1.0.3',
+  mcpPackage: '@ng-nomads/neo-docs@1.0.4',
   mcpServerName: 'neo-docs',
 };
