@@ -1,16 +1,16 @@
 @use '@angular/material' as mat;
 
-/* The Material 3 theme of the sample library, with the teal of the other components. */
+/* The Material 3 theme of the sample library, with the azure blue of the other components. */
 html {
   color-scheme: light;
   @include mat.theme(
-    (color: mat.$cyan-palette, typography: Roboto, density: 0),
+    (color: mat.$azure-palette, typography: Roboto, density: 0),
     $overrides: (
-      primary: #0f766e,
+      primary: #005cbb,
       on-primary: #ffffff,
-      secondary-container: #cbe8e4,
-      on-secondary-container: #0b4f4a,
-      outline: #6f7977,
+      secondary-container: #d7e3ff,
+      on-secondary-container: #00315f,
+      outline: #74777f,
     )
   );
 }

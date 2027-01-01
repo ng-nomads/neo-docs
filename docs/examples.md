@@ -35,7 +35,7 @@ readonly name = signal('Ada');
 
 The page of the component shows each example as a live card with its code:
 
-![The example Read what the user types: a title, a description, the live field and a paragraph, and the Component code with a Copy button](images/examples-example.png)
+![The example Required field with a hint: a title, the live email field with its hint, and the Component code with a Copy button](images/examples-example.png)
 
 ## Find and name the file
 

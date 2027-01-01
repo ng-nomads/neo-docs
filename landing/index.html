@@ -169,8 +169,9 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .intro { color: var(--ink-2); font-size: 18px; margin: 0 0 40px; max-width: 680px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
 .grid p, .parts p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
-.feature { border-top: 1px solid var(--line-2); padding-top: 20px; }
-.feature svg { width: 24px; height: 24px; color: var(--accent); margin-bottom: 12px; display: block; }
+.feature { border-top: 1px solid var(--line-2); padding-top: 20px; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-content: start; }
+.feature svg { grid-row: span 2; width: 40px; height: 40px; padding: 8px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); display: block; }
+.feature h3 { margin: 0 0 4px; }
 .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: part; }
 .parts > div { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; }
 .parts > div::before {

@@ -9,6 +9,6 @@
   "preview": { "styles": ["../ui-kit/src/styles/theme.scss"], "fonts": ["https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"] },
   "components": { "include": ["**"], "publicOnly": true },
   "guides": { "include": ["README.md", "docs/**/*.md"] },
-  "site": { "layout": "../ui-kit/neo-docs.layout.json", "theme": { "mode": "auto", "preset": "teal" } },
+  "site": { "layout": "../ui-kit/neo-docs.layout.json", "theme": { "mode": "auto", "preset": "azure" } },
   "analyze": { "enabled": true }
 }

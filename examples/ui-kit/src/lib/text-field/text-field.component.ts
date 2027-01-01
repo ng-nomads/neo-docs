@@ -14,7 +14,7 @@ import { Component, input, model } from '@angular/core';
     .field { display: grid; gap: 4px; font: 400 14px/1.3 system-ui, sans-serif; color: #1f2933; }
     .label { font-weight: 500; }
     input { padding: 10px 12px; border: 1px solid #9aa5b1; border-radius: 8px; font: inherit; }
-    input:focus { outline: 2px solid #0f766e; outline-offset: 1px; }
+    input:focus { outline: 2px solid #005cbb; outline-offset: 1px; }
     input:disabled { background: #f1f5f9; }
     .hint { color: #52606d; font-size: 12px; }
   `,

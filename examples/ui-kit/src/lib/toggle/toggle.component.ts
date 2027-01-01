@@ -13,7 +13,7 @@ import { Component, input, model } from '@angular/core';
     .toggle { display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; padding: 4px; cursor: pointer; font: 400 14px/1 system-ui, sans-serif; color: #1f2933; }
     .toggle:disabled { opacity: 0.45; cursor: not-allowed; }
     .track { width: 40px; height: 22px; border-radius: 999px; background: #9aa5b1; position: relative; transition: background 0.15s; }
-    .track.on { background: #0f766e; }
+    .track.on { background: #005cbb; }
     .thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
     .on .thumb { transform: translateX(18px); }
   `,
